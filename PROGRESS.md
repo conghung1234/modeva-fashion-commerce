@@ -7,10 +7,21 @@ UI đối soát riêng và khôi phục lost ACK. Không sửa migration0001, kh
 restore Atlas, không relabel SIM hoặc tự paid/Completed/refund. QR gốc giữ nguyên.
 
 Local đã Passed lint/typecheck,181unit, production build và import graph maintenance.
-Kiểm tài liệu Passed456Markdown/343ID/18046links. Local Docker chưa có daemon: DB/browser/backup/HTTPS smoke dùng owned CI target.
+Kiểm tài liệu Passed456Markdown/343ID/18045links. Local Docker chưa có daemon: DB/browser/backup/HTTPS smoke dùng owned CI target.
 Cần xác minh CI đúng commit, Render Live đúng SHA và quyền tài khoản đã chọn;
 không lấy kết quả Prompt7 làm bằng chứng source mới. Kết quả công bố ghi trong
 receipt xác minh riêng;9QA blocker rộng hơn vẫn giữ ngoài phạm vi này.
+
+## Sửa đóng gói runtime sau lần công bố đầu
+
+7914686 đã push một commit tính năng. Render dep-dcoheeom7kps739ek1r0 build_failed
+ở runtime import check vì zod đã bị Next bundle nên không có package độc lập.
+Giữ bản web cũ, chưa cấp quyền tài chính. Bản sửa đóng gói riêng zod/jsonc-parser
+vào maintenance, không bỏ kiểm import. Local graph/package isolation Passed;
+CI52118041842 đạt181unit/298integration, dừng ở checkout DTO exact-keys vì
+manualMomo:null xuất hiện cả khi chưa có case; payment browser chưa chạy. Sửa
+projection chỉ thêm trường optional khi có case, giữ test allowlist cũ. Cần công bố bản
+sửa quan trọng riêng, không rewrite/force-push lịch sử đã công bố.
 
 ---
 

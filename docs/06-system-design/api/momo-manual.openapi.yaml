@@ -26,6 +26,7 @@ paths:
       operationId: writeManualMomoReview
       description: Strict JSON up to64KiB, no duplicate names. Exact Origin, X-Modeva-Intent web and non-cross-site required. Current financial identity/assignment before replay. Mode is server-selected. Transaction + store fence commits source/case and immutable command audit together. No core order/payment/money posting.
       parameters:
+        - {name: X-Modeva-Momo-Mode, in: header, required: true, description: UI context precondition only; must equal the server configured mode. Does not grant authority or select mode., schema: {enum: [sandbox, live]}}
         - {name: Idempotency-Key, in: header, required: true, schema: {type: string, pattern: '^[A-Za-z0-9_-]{8,100}$'}}
         - {name: If-Match, in: header, required: true, description: 'Quoted vN. Order version for prepare; financial case version for every subsequent action. Original replay precedes stale version checks.', schema: {type: string, pattern: '^"v[1-9][0-9]{0,17}"$'}}
       requestBody:

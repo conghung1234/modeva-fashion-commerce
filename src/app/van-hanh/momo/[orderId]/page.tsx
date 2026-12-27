@@ -14,6 +14,6 @@ export default async function Page({params}:{params:Promise<{orderId:string}>}){
  try{
   const {orderId}=await params,panel=await manualMomoWorkspace(await getDatabase(),(await sessionEnvelope()).sessionRef,orderId);
   if(!panel.enabled||!panel.order)return <AccessDenied/>;
-  return <AccountShell active="/van-hanh/momo" email={account.displayLogin}><Link className="back-link" href="/van-hanh/momo">Về danh sách đối soát</Link><h1>Đối soát {panel.order.code}</h1><ManualMomoWorkspace orderId={orderId} orderVersion={panel.order.version} initial={panel} binding={opaqueBucket("momo-browser",`${account.id}:${actor.user.authVersion}`,authConfiguration().secret)}/></AccountShell>;
+  return <AccountShell active="/van-hanh/momo" email={account.displayLogin}><Link className="back-link" href="/van-hanh/momo">Về danh sách đối soát</Link><h1>Đối soát {panel.order.code}</h1><ManualMomoWorkspace orderId={orderId} orderVersion={panel.order.version} initial={panel} binding={opaqueBucket("momo-browser",`${account.id}:${actor.user.authVersion}:${panel.mode}`,authConfiguration().secret)}/></AccountShell>;
  }catch(e){if(e instanceof AccountError&&[400,403,404].includes(e.status))return <AccessDenied/>;throw e;}
 }

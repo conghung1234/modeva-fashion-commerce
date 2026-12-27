@@ -91,6 +91,9 @@ Current authorization trước replay; cùng key khác input409. If-Match order 
 prepare, case cho bước sau; đổi phân công/metadata không làm sai commercial
 snapshot nhưng assignment hiện hành vẫn bắt buộc. Hai confirm chỉ một thắng.
 
+Browser binding gồm identity/authVersion/mode. POST bắt header
+`X-Modeva-Momo-Mode` khớp mode server; không dùng header để chọn mode hoặc cấp
+quyền. Trang cũ sau đổi env không được gửi ý định sandbox sang live.
 Browser lưu key/version/context binding và SHA256 input trong sessionStorage
 trước dispatch, không lưu sao kê. Mất ACK/reload giữ key; GET `?intent=...` đọc
 original result rồi tải panel mới.403/404/409/503 không chứng minh chưa commit;
@@ -105,7 +108,9 @@ Local: `pnpm momo:maintenance install`; designate/revoke nhận JSON riêng tron
 không chạy seed/migrate core/reset/restore Atlas. Existing ledger phải đúng
 validator/index/checksum; khởi tạo bị gián đoạn phải xử lý drift có review riêng.
 
-Docker đóng gói graph JS maintenance bằng TypeScript compiler, kiểm import trong
+Docker đóng gói graph JS maintenance bằng TypeScript compiler; zod/jsonc-parser
+được copy riêng vì Next đã bundle chúng vào server chunks. MongoDB/argon2 dùng
+external package đã có trong standalone. Build kiểm import trong
 runtime image. Bình thường startup không ghi setup. Env riêng
 `MODEVA_MOMO_SETUP_INSTRUCTION` chỉ dùng một lần: inspect chọn email và log
 found/userId/version/authVersion/active/credentialPresent, không mật khẩu/token;
