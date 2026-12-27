@@ -357,7 +357,26 @@ h1,h2{font-weight:600;letter-spacing:-.04em}em{font-style:normal;font-weight:600
 @media(max-width:1000px){.site-footer .footer-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.footer-brand{grid-column:1/-1}.footer-brand .footer-links{flex-direction:row;flex-wrap:wrap;gap:14px 22px}}
 @media(max-width:600px){.site-footer .footer-content{grid-template-columns:minmax(0,1fr);gap:30px}.footer-brand{grid-column:auto}.site-footer h2{margin-bottom:16px}.footer-details{font-size:13px;gap:14px}.footer-bottom{margin-top:26px;padding-top:20px}}
 
-.momo-panel{margin-block:1.5rem}.momo-layout{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:2rem;align-items:start}.momo-qr{width:100%;height:auto;max-width:320px;display:block;margin-inline:auto}.momo-layout dd{margin:0 0 1rem;overflow-wrap:anywhere}.momo-layout input{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-block:.5rem 1rem}.momo-layout ol{padding-left:1.5rem}.momo-layout li{margin-block:.6rem}.momo-panel p{overflow-wrap:anywhere}@media(max-width:650px){.momo-layout{grid-template-columns:minmax(0,1fr);gap:1rem}}
+/* Adapt to the payment panel width, including narrow desktop cart sidebars. */
+.momo-panel{margin-block:1.5rem;container-type:inline-size}
+.momo-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+.momo-layout>div{min-width:0}
+.momo-qr{width:100%;height:auto;max-width:280px;display:block;margin-inline:auto}
+.momo-layout dl{margin:0 0 1rem}
+.momo-layout dt{font-size:13px;color:var(--muted)}
+.momo-layout dd{margin:0 0 .75rem;overflow-wrap:anywhere}
+.momo-layout input{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-block:.5rem .75rem}
+.momo-layout .button{width:100%;margin-block:0}
+.momo-layout [role=status]:empty{display:none}
+.momo-help{margin-top:1rem;font-size:14px;line-height:1.65}
+.momo-help summary{cursor:pointer;font-weight:600}
+.momo-help ol{padding-left:1.25rem;margin-block:.5rem 0}
+.momo-help li{margin-block:.5rem}
+.momo-panel p{overflow-wrap:anywhere}
+@container(min-width:600px){.momo-layout{grid-template-columns:260px minmax(0,1fr);gap:1.5rem}}
+
+.cart-payment-layout>aside{min-width:0}
+@media(min-width:1100px){.cart-payment-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 
 /* Cart product previews and payment actions. */
 .cart-product{display:grid;grid-template-columns:80px minmax(0,1fr);gap:18px;align-items:start}

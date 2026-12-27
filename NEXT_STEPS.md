@@ -1,3 +1,18 @@
+# Thu gọn khung thanh toán MoMo - 2026-12-27
+
+Chủ website gửi ảnh chữ bị ép thành cột dài trong sidebar giỏ hàng. Đã đổi
+MoMo sang layout theo chiều rộng panel: khung hẹp xếp dọc, khung đủ600px mới
+chia hai cột, QR giới hạn280px/tỷ lệ gốc; hướng dẫn có thể mở/đóng. Các cảnh báo,
+số tiền/nội dung chuyển khoản và xác nhận thủ công giữ nguyên. Không đổi DB/API
+hay chạy lại lệnh bổ sung kho. [Chi tiết và kiểm chứng](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).
+
+Local đã Passed lint/typecheck,183unit và production build. Preview component thật với CSS build tại320/390/768/1024/1440px không tràn ngang; cột thông tin ít nhất231px, nút sao chép53px cao, hướng dẫn mở đủ3bước. Preview chỉ có dữ liệu mẫu trong bộ nhớ, không kết nối DB. CI/Render của source mới còn chờ công bố.
+
+Kiểm tra local, CI đúng SHA và Render cần hoàn tất riêng cho bản sửa giao diện;
+kết quả cc884f0 là baseline trước sửa, không dùng làm Passed cho source mới.
+
+---
+
 # Giỏ hàng, tên màu và thanh toán trong giỏ - 2026-12-27
 
 Chủ website yêu cầu mọi sản phẩm có thể thêm giỏ/thanh toán, ảnh nhỏ/đơn giá/thành

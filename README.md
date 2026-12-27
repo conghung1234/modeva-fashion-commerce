@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+The MoMo panel now adapts to its own width, stacks the QR and details in narrow cart sidebars, and keeps transfer instructions expandable.
+
 Cart now shows product thumbnails, full color names, unit/line totals and separate add/remove actions. Checkout and MoMo payment continue inside the cart, with the existing owned-order and stock guards. See [scope and verification](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).
 
 Manual MoMo reconciliation now has a separate owner-designated reviewer, private statement evidence, duplicate protection and durable command recovery. It does not post into simulated payments or complete orders. Setup, financial limits and validation scope: [manual confirmation guide](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Live account activation and CI/deploy are verified separately against the published commit; no bank authenticity or actual funds are claimed.

@@ -7,6 +7,22 @@
 | Quyết định | DEC-165 / CART-EXPERIENCE-1 |
 | Nguồn | Chủ website yêu cầu tất cả sản phẩm thêm giỏ/thanh toán được, có ảnh/tiền/nút riêng; bỏ “giỏ nháp”; thay mã màu bằng tên đầy đủ |
 
+## Thu gọn khung MoMo theo chiều rộng thực tế - 2026-12-27
+
+Theo ảnh lỗi do chủ website gửi, cột QR cố định chiếm gần hết khung thanh toán
+trong sidebar giỏ hàng ở desktop; breakpoint theo viewport không nhận ra khung
+đang hẹp. Khối MoMo nay mặc định một cột, QR tối đa 280px; chỉ chia 260px/khối
+thông tin khi chính panel có ít nhất 600px chiều rộng nội dung (container query).
+Desktop từ 1100px dành cột rộng hơn cho phần thanh toán. Thông tin có min-width:0, nút sao chép đủ hàng ngang. Hướng dẫn chuyển khoản giữ
+nguyên nội dung trong details/summary mở được bằng bàn phím; cảnh báo thử nghiệm
+và yêu cầu cửa hàng xác nhận vẫn luôn hiển thị. Ảnh QR giữ nguyên byte/tỷ lệ,
+không thay API, số tiền, nội dung chuyển khoản, báo chuyển tiền hoặc quyền đối soát.
+
+Kiểm chứng: kiểm tra giao diện component thật trong khung giỏ hẹp/khung rộng,
+chạy lại kiểm tra hiện có cho MoMo và thanh toán qua CI đúng source. Không thêm
+bộ test mới cho thay đổi trình bày này; không ghi dữ liệu Atlas để thử giao diện.
+Kết quả local, CI và Render được ghi riêng theo phiên bản công bố.
+
 ## Chẩn đoán và quyết định được chủ duyệt
 
 Đã đọc đủ bốn trang catalogue online:160 sản phẩm/638SKU,617 biến thể in_stock,

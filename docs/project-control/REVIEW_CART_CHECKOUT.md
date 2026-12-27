@@ -29,3 +29,17 @@ test do thay chuỗi diện rộng đã được hoàn nguyên; không đổi ki
 TSC/lint phát hiện typing projection/unused import được sửa; QA freshness gate
 ban đầu từ chối hashes cũ đúng thiết kế. Local kiểm xong không chứng minh Mongo/
 browser/Render; chờ receipts đúng commit trước báo hoàn tất và áp nhập kho.
+
+## Bổ sung review lỗi bố cục MoMo - 2026-12-27
+
+Nguồn: hai ảnh chủ website gửi, cột chữ bên cạnh QR quá hẹp trong giỏ ở desktop.
+Counterexample: viewport lớn nhưng panel nhỏ nên media query650px không giúp.
+Disposition: container query trên panel, mặc định một cột; desktop dành cột rộng
+hơn cho thanh toán, QR260/280px theo bố cục, hướng dẫn details/summary. Không
+thay nội dung cảnh báo, số tiền, source QR, report/financial authority hoặc DB.
+Đã đọc assertions hiện có trong payments-browser và checkout-browser: byte hash
+QR, natural size, clipboard, lost ACK, owned order và không moneyEvents vẫn giữ.
+Không sửa test body/hash hoặc thêm test cho thay đổi trình bày nhỏ này. Preview
+SSR component thật + CSS production build kiểm tại320/390/768/1024/1440px: không
+tràn ngang, cột thông tin231..403px, copy button53px cao, mở đủ3 bước hướng dẫn.
+Đây là kiểm tra hiển thị local, chưa phải CI source mới hoặc UAT độc lập.
