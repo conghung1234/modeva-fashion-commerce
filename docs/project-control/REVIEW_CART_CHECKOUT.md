@@ -1,0 +1,31 @@
+# Review giỏ hàng và thanh toán
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Document ID | DOC-REVIEW-073 |
+| Ngày | 2026-12-27 |
+| Phạm vi | DEC-165 / giỏ có ảnh, tiền, thao tác riêng, inline MoMo, tên màu, +10 tồn mô phỏng cho3mẫu chủ duyệt |
+| Loại | Self-review, không phải independent QA/UAT |
+
+| Counterexample | Actual assertions/consumer | Disposition |
+|---|---|---|
+| Tưởng toàn catalogue hết hàng, rồi set stock vô hạn | Public160/638:617in_stock,21out;3mẫu all-out; owner chọn+10/variant | Giữ inventory checks; narrow simulated receipt, không reset Q/R/H hoặc relabel actual |
+| Mở sản phẩm/đăng nhập tự thêm nhầm biến thể | ProductDetail mặc định first in_stock nhưng không HTTP write; add test kiểm selected SKU + qty trong server cart | Hiện full size/màu, giữ URL selection khi có; chỉ add khi click |
+| Hình gallery atlas bị dùng nguyên tấm trong thumbnail | FashionImage chung + asset panel; browser naturalWidth và responsive checks | Dùng crop mapping gốc, không sửa màu ảnh; approved public media only |
+| Giá hiện tại lấn giá đã đồng ý | CartLabel tạm tính vs QuoteView server; CartPayment order snapshot | Không tính giá authoritative ở browser; quote/consent/reservation gốc giữ nguyên |
+| Xóa chỉ biến mất local, reload lại hiện | Cart UI test xóa từng dòng/all rồi reload và đọc cart API | PUT đúng version ngay khi xóa; source error giữ current server cart |
+| Qty/coupon chưa lưu làm thanh toán không được | New cart browser đổi qty2 rồi bấm Thanh toán, server cart qty2 + quote đúng | Tự lưu theo latest returned version trước quote; không tắt If-Match |
+| Chuyển QR ra ngoài giỏ làm khách không thấy bước thanh toán | Checkout browser route cart?thanh-toan + QR1142x1249/mobile/desktop + report lost ACK/count1/money0 | Render owned payment trong giỏ; không auto-capture mock hoặc tự xác nhận tiền |
+| Đổi orderId ở URL đọc PII | New cross-owner SSR test no orderCode/QR; read/reload order count1, money0 | readOwnOrder và current session trước projection; error page không fallback PII |
+| Báo giỏ nháp/BLU vẫn lẫn UI | Color unit + catalogue/product/cart/quote/payment consumers | Full Vietnamese labels, filter giữ code nội bộ; dictionary fallback rõ ràng |
+| Cấp quyền kho rộng hoặc giả phiên Warehouse | Maintenance module chỉ narrow source, actor system/null + explicit owner reference | Không HTTP route, không staff impersonation hoặc nới role grants; evidenceType simulated |
+| Restart deploy cộng thêm stock, hoặc audit hỏng vẫn tăng Q | Integration concurrent Applied/AlreadyApplied +12receive/audit1; before/after equality khi inject audit failure | Operation/source idempotency + fence; receipt/movement/balance/audit một transaction |
+| Cộng kho che ledger lệch | Unknown balance, owner sai, qty11 bị từ chối; live Q/R/H phải khớp sums trước áp | Fail closed, không tự sửa opening/coverage/ledger; nâng cấp source cần review riêng |
+
+Đã đọc các UI assertions đổi và giữ bảo vệ kinh tế: TC-QA-013,050,051,055,063,
+064,065,066,070,139,140,143. Chỉ cập nhật12 body hashes trong catalogue Phase13;
+Phase11/12 và runtime receipts cũ giữ nguyên. Một thay tên nhãn trên inventory
+test do thay chuỗi diện rộng đã được hoàn nguyên; không đổi kiểm thử ngoài phạm vi.
+TSC/lint phát hiện typing projection/unused import được sửa; QA freshness gate
+ban đầu từ chối hashes cũ đúng thiết kế. Local kiểm xong không chứng minh Mongo/
+browser/Render; chờ receipts đúng commit trước báo hoàn tất và áp nhập kho.

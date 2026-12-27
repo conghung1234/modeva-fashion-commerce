@@ -540,7 +540,7 @@
         "title": "detail selects only real SKU and rechecks availability without fake stock or cart",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "2d0c944961abfbcd60c5127107a1cad3733365d5325ad74bfaca26c2e9487ed1"
+        "bodySha256": "7ab5260e11a99c86c11ca8c99bb981050349534b542f830b613079ec15bb0a62"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2065,7 +2065,7 @@
         "title": "actual UI adds the selected SKU, saves quantity/coupon and previews delivery totals",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
-        "bodySha256": "fe6a34afcfbee62bc8356b349e268e9edc1eae45c4c9f5abbb058799ef16eb5c"
+        "bodySha256": "c43bdb056ed6b73f2da8a480ac6e42d0413c8ac6fd205172cb878faa4a327508"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2109,7 +2109,7 @@
         "title": "invalid coupon is explicit in the UI, removal re-quotes and draft line deletion persists",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
-        "bodySha256": "fe362a08fa1b82e4be0ee79e311aa76e91c2fb1b12b56b568eda39bef3639bf0"
+        "bodySha256": "ae5bac4c7af6d5e21cf18fd197428c2f07b2d123cd88b774a95996521527c4bf"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2267,7 +2267,7 @@
         "title": "a lost quote response retries the original key once and recovers without another quote operation",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart",
-        "bodySha256": "0e6e45d2d55b1206cf89b199ba54cb1177d16383ac8640dfb45c3edb050415b5"
+        "bodySha256": "dea001480236d6518a06102bc2e6b4869df6472c45b368cad0052d0474e84ad8"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2598,7 +2598,7 @@
         "title": "actual UI requires explicit consent to reviewed address/totals and opens a truthful Pending receipt",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "daa52dbf962d292643dd7b4bcfae4f9ed093aeb0c08cb1c1cfbebad822c1d199"
+        "bodySha256": "712155e662f85ac96ed7ac0ddf4ee0b666202fe4640316415e24928c65716995"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2641,7 +2641,7 @@
         "title": "lost checkout response locks the draft and recovers after reload using the same durable key once",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "bbddcdf4ccd7fe15716d9c40442b83bfa8ef908fa4058a01129de350a031ac65"
+        "bodySha256": "c9987782a6b57ce1580c163a518880fa58c36c0d30e56c11ecf51dd588e39615"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2682,7 +2682,7 @@
         "title": "a no-effect transport failure with an expired quote unlocks only after same-intent resolution and requires consent again",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "ebd73419015f789d4fe5fa48f2238970c8047aad7d0a666830f62ef2b93b8ea9"
+        "bodySha256": "2f66790e4fe3295cc83114b55f5b2067a7fb1581c8bcfc9f8f2189954fcbfbfe"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2724,7 +2724,7 @@
         "title": "Customer checkout creates account-owned history without a Guest order cookie or login merge",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "a74b4660568c5f899287bdf3b9832ad4ccd4ef41aca40d36f6a20dbe3f0a9c9f"
+        "bodySha256": "c7a9aacf9c35d77d81e1781b7df7dd15320732b953ac1e606e2834441fbc64aa"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2885,7 +2885,7 @@
         "title": "checkout consent and Pending detail stay usable at 320/390/768/1440 without page overflow",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout",
-        "bodySha256": "5e0804572df2f1bb2423c9ca44ac7e4f6fc1a7d6bbd17aa84b661e5a15c9c909"
+        "bodySha256": "839d158386bcfe79fa8362f34787c54f6ff75944bb362fd385971dd6dd723b20"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -5589,7 +5589,7 @@
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
         "title": "changing a saved address invalidates quote and consent while missing phone blocks a new preview",
-        "bodySha256": "95b36b84fa47f4095ba37e26790d36aabd7c11c42f264eaa08d5f69d4c0c785e",
+        "bodySha256": "4731ecd7e714e1e76af49620d0ad87832d66773460b29cc78691e91a6bdc53d5",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart"
       },
@@ -5631,7 +5631,7 @@
         "kind": "playwright",
         "file": "tests/cart-browser/cart.spec.ts",
         "title": "address-book empty and unavailable states preserve manual delivery and discard stale saved choices",
-        "bodySha256": "1c9ed1df9509e89685040fc48385ad1dedddb98843a5af7d7b2b5391cb86dfb7",
+        "bodySha256": "248cdb36c9368e34240291142d557974021af924e7125c9563aeeaf8745bab89",
         "report": "test-results/cart-e2e.json",
         "command": "pnpm test:cart"
       },
@@ -5755,7 +5755,7 @@
         "kind": "playwright",
         "file": "tests/checkout-browser/checkout.spec.ts",
         "title": "checkout preserves the selected delivery snapshot when the address book changes before and after ordering",
-        "bodySha256": "c977fffe0d03ae1c141eaaeef71fa4e5624237d9979af5b0a076165a79f06ffb",
+        "bodySha256": "45d603383b9540fbe41ca1cd24f495f4c62ebdf88443667a3d7c100ef4e001ee",
         "report": "test-results/checkout-e2e.json",
         "command": "pnpm test:checkout"
       },

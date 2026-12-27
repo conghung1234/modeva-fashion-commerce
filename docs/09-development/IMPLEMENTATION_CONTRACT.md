@@ -1,3 +1,12 @@
+## DEC-165 - Giỏ hàng và thanh toán trong giỏ
+
+Theo yêu cầu chủ website và lựa chọn+10 tồn mô phỏng/variant cho đúng3mẫu hết,
+[CART-EXPERIENCE-1](CART_CHECKOUT_EXPERIENCE.md) bổ sung SSR thumbnail/price,
+full tên màu, tự lưu trước quote và owned payment trong giỏ. Không đổi CartView
+API/model/stock constraints. Trusted narrow import tạo receipt/movements/audit
+simulated, không tạo role/session Warehouse hoặc sửa opening. Đây là ngoại lệ
+nhập thêm tồn mô phỏng được chủ duyệt, không cho phép seed/reset/restore Atlas.
+
 ## DEC-164 - Extension xác nhận khoản nhận MoMo
 
 Theo yêu cầu chủ cửa hàng ngày2026-12-27, [MOMO-MANUAL-1](MOMO_CONFIRMATION_GUIDE.md) bổ sung authority/source/case/audit riêng. [Model tùy chọn](../06-system-design/momo-ledger-model.json) là nguồn validator/indexes; [OpenAPI extension](../06-system-design/api/momo-manual.openapi.yaml) là nguồn HTTP. Không sửa migration0001,24 collection/368 field và112 API gốc. Không biến customer report/mock event thành biên nhận thật; không mở auto-complete/refund/ghi tiền vào ledger mô phỏng. Tài khoản được chỉ định qua kênh riêng, không công khai email hoặc credential. Các đoạn lịch sử bên dưới giữ đúng phạm vi cũ.

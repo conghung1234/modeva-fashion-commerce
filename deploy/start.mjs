@@ -9,4 +9,14 @@ if (process.env.MODEVA_MOMO_SETUP_INSTRUCTION) {
   } catch { console.error(JSON.stringify({error:"MOMO_MAINTENANCE_FAILED"})); process.exit(1); }
 }
 // Run in this process so the Node server receives SIGTERM directly.
+if (process.env.MODEVA_STOREFRONT_SETUP_INSTRUCTION) {
+  try {
+    const {runStorefrontStartup}=await import("../.maintenance/database/storefront-startup.js");
+    console.log(JSON.stringify({storefrontMaintenance:await runStorefrontStartup(process.env.MODEVA_STOREFRONT_SETUP_INSTRUCTION)}));
+    delete process.env.MODEVA_STOREFRONT_SETUP_INSTRUCTION;
+  } catch (error) {
+    const cause=error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:"UNAVAILABLE";
+    console.error(JSON.stringify({error:"STOREFRONT_MAINTENANCE_FAILED",cause})); process.exit(1);
+  }
+}
 await import("../server.js");

@@ -1,3 +1,4 @@
+import {cartLabels} from "../../database/cart-presentation";
 import { randomBytes } from "node:crypto";
 import { Long, ObjectId, type Db, type MongoClient, type Document } from "mongodb";
 import { beforeAll, afterAll, describe, it, expect } from "vitest";
@@ -126,4 +127,9 @@ describe("owned carts and noncommitting price snapshots",()=>{
     try{await bootstrapCommerce(client,db);expect(await db.collection("promotions").findOne({_id:demoCouponId})).toMatchObject({state:"stopped",committedUses:Long.ONE});}finally{await db.collection("promotions").updateOne({_id:demoCouponId},{$set:{state:"active",committedUses:Long.ZERO}});}
     const p=(await db.collection("policies").findOne({_id:pricingId}))!;await db.collection("policies").updateOne({_id:pricingId},{$set:{contentText:"SIM altered"}});try{await expect(bootstrapCommerce(client,db)).rejects.toMatchObject({status:409});const g=guest();await expect(q(g,await filled(g))).rejects.toMatchObject({status:409,code:"COVERAGE_REQUIRED"});}finally{await db.collection("policies").updateOne({_id:pricingId},{$set:{contentText:p.contentText}});}
   });
+  it("presents public thumbnail and price while withholding unpublished product media",async()=>{
+    const labels=await cartLabels(db,[{skuId:sku}]);expect(labels[0]).toMatchObject({skuId:sku,unitPriceVnd:"459000",image:{src:"/media/everyday-collection.png",panel:1}});
+    const product=(await db.collection("products").findOne({_id:new ObjectId(labels[0].productId!)}))!;await db.collection("products").updateOne({_id:product._id},{$set:{state:"draft"}});try{expect((await cartLabels(db,[{skuId:sku}]))[0]).toMatchObject({unitPriceVnd:null,image:null,productId:null});}finally{await db.collection("products").updateOne({_id:product._id},{$set:{state:product.state}});}
+  });
+
 });

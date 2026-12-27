@@ -68,11 +68,12 @@ export async function documentView(db: Db, d: Document, s?: ClientSession) {
 export function movementView(m: Document) {
   return { id: m._id.toHexString() as string, skuId: m.skuId.toHexString() as string, operationId: m.operationId.toHexString() as string, effectType: m.effectKey as string, deltaQ: m.deltaQ as number, deltaR: m.deltaR as number, deltaH: m.deltaH as number, qBefore: m.qBefore as number, qAfter: m.qAfter as number, rBefore: m.rBefore as number, rAfter: m.rAfter as number, hBefore: m.hBefore as number, hAfter: m.hAfter as number, occurredAt: m.occurredAt?.toISOString() ?? null, recordedAt: m.recordedAt.toISOString() as string, sourceRef: m.sourceRef as string };
 }
-async function appendEffect(db: Db, s: ClientSession, a: Actor | null, operationId: ObjectId, d: Document, l: Document, b: Document, dq: number, dh: number, effectKey: string) {
+export async function appendEffect(db: Db, s: ClientSession, a: Actor | null, operationId: ObjectId, d: Document, l: Document, b: Document, dq: number, dh: number, effectKey: string) {
   const qAfter = b.q + dq, hAfter = b.h + dh;
   requireCondition(qAfter >= b.r && hAfter >= 0 && qAfter <= 1000000 && hAfter <= 1000000, 409, "STATE_CONFLICT");
   await db.collection("stockMovements").insertOne({ ...record(`SIM-P09-04:${d.reference}`, a?.user._id ?? null), occurredAt: effectKey === "receive" ? d.occurredAt : null, skuId: l.skuId, operationId, effectKey, kind: "receipt", deltaQ: dq, deltaR: 0, deltaH: dh, balanceVersionBefore: b.version, balanceVersionAfter: b.version.add(Long.ONE), reservationId: null, qBefore: b.q, rBefore: b.r, hBefore: b.h, qAfter, rAfter: b.r, hAfter, documentId: d._id, documentLineId: l.lineId, correctsId: null }, { session: s });
-  await db.collection("inventory").updateOne({ _id: b._id, version: b.version }, { $set: { q: qAfter, h: hAfter, incoming: await incomingFromSources(db, l.skuId, s), lastOperationId: operationId }, $inc: { version: Long.ONE } }, { session: s });
+  const updated=await db.collection("inventory").updateOne({ _id: b._id, version: b.version }, { $set: { q: qAfter, h: hAfter, incoming: await incomingFromSources(db, l.skuId, s), lastOperationId: operationId }, $inc: { version: Long.ONE } }, { session: s });
+  requireCondition(updated.modifiedCount===1,412,"PRECONDITION_FAILED");
 }
 export async function writeStock(client: MongoClient, db: Db, ref: string, intent: Omit<Parameters<typeof mutate>[3], "kind">) {
   const action = intent.action; const schema = { create: receiptCreate, count: receiptCount, accept: receiptAccept, qualify: qualifyHeld }[action]; requireCondition(schema, 404, "NOT_FOUND");

@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Giỏ hàng có ảnh sản phẩm, tên màu đầy đủ, đơn giá/thành tiền và nút thêm/xóa riêng. Thanh toán MoMo tiếp tục ngay trong giỏ, giữ kiểm tra quyền xem đơn và tồn kho. Xem [phạm vi và kiểm chứng](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).
+
 Đối soát MoMo thủ công có người được chủ cửa hàng chỉ định riêng, chứng từ sao kê riêng tư, chống trùng và tra lại thao tác sau mất mạng. Không ghi vào sổ thanh toán mô phỏng hoặc tự hoàn tất đơn. Xem [cài đặt, giới hạn tài chính và kiểm thử](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Kích hoạt tài khoản, CI và Render được xác minh riêng theo commit công bố; không suy tính xác thực ngân hàng hoặc tiền thật từ kết quả test.
 
 

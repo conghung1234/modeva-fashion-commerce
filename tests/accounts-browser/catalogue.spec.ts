@@ -25,7 +25,7 @@ test("Customer searches and filters from the UI with persistent URL and honest e
 });
 test("detail selects only real SKU and rechecks availability without fake stock or cart", async ({ page }) => {
   await page.goto(`/san-pham/${linen}`); await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
-  await page.getByRole("button", { name: "M / CRM", exact: true }).click(); await expect(page.getByText("SIM-LIN-CRM-M", { exact: true })).toBeVisible(); await expect(page.getByText("Chưa xác định được tồn kho", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "M / Kem", exact: true }).click(); await expect(page.getByText("Đang chọn: Size M · Kem", { exact: true })).toBeVisible();await expect(page.getByRole("button",{name:"M / Kem",exact:true})).toHaveAttribute("aria-pressed","true"); await expect(page.getByText("Chưa xác định được tồn kho", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Kiểm tra lại tình trạng hàng" }).click(); await expect(page.getByRole("button", { name: "Kiểm tra lại tình trạng hàng" })).toBeEnabled();
   await page.locator("summary").click(); await expect(page.getByText("Bảng size của mẫu này đang được chuẩn bị.")).toBeVisible();
 });

@@ -20,7 +20,7 @@ COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node /app/.maintenance ./.maintenance
 COPY --chown=node:node deploy/runtime-config.mjs deploy/origin-config.mjs deploy/start.mjs ./deploy/
-RUN node --input-type=module -e "await import('./.maintenance/database/momo-startup.js')"
+RUN node --input-type=module -e "await import('./.maintenance/database/momo-startup.js'); await import('./.maintenance/database/storefront-startup.js')"
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=8s --start-period=30s --retries=3 \

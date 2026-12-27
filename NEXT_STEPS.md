@@ -1,3 +1,22 @@
+# Giỏ hàng, tên màu và thanh toán trong giỏ - 2026-12-27
+
+Chủ website yêu cầu mọi sản phẩm có thể thêm giỏ/thanh toán, ảnh nhỏ/đơn giá/thành
+tiền, nút xóa/thêm riêng và bỏ tên giỏ nháp. Đã kiểm toàn catalogue online160sản
+phẩm/638SKU:617in_stock,21out;3mẫu không còn variant khả dụng. Chủ đã chọn+10 tồn
+**mô phỏng** cho mỗi size/màu của ba mẫu này, không seed/reset/restore Atlas.
+
+[DEC-165 và kiểm chứng](docs/09-development/CART_CHECKOUT_EXPERIENCE.md): mặc định
+variant còn hàng, full tên màu cả filter/giỏ/quote/đơn; thumbnail crop gốc/tiền;
+auto-save trước quote và thanh toán MoMo trong /gio-hang?thanh-toan. Owned guard,
+quote/consent/reservation/idempotency và financial confirmation riêng giữ nguyên.
+Narrow operator receipt có ledger/source/audit và replay một lần; chỉ áp sau CI.
+
+Local đã Passed lint/typecheck183unit/build/import maintenance. Mongo/browser và
+Docker smoke chờ owned CI đúng commit; Render/nhập kho/online xác minh riêng.
+Không dùng kết quả MoMo cũ làm bằng chứng phiên bản này.
+
+---
+
 # Hoàn thiện xác nhận khoản nhận MoMo - 2026-12-27
 
 Người dùng yêu cầu ưu tiên phần còn thiếu về MoMo, kiểm thử, gom một commit,

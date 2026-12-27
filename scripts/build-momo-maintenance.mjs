@@ -17,6 +17,7 @@ function compile(source){
  });fs.writeFileSync(target,code);
 }
 compile(path.resolve("database/momo-startup.ts"));
+compile(path.resolve("database/storefront-startup.ts"));
 // Next bundles these pure JS packages into its own server chunks, so they are
 // absent from standalone/node_modules. Our independent graph needs its own copy.
 const require=createRequire(import.meta.url);

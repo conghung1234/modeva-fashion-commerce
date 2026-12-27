@@ -56,11 +56,11 @@ test("login retains query and fragment destinations, rejects external redirects 
 
 test("expired sessions preserve the chosen SKU and quantity without adding or ordering automatically",async({page})=>{
   await page.goto(`/san-pham/${product}`);await signIn(page);await expect(page).toHaveURL(`${origin}/san-pham/${product}`);
-  await page.getByRole("button",{name:"M / CRM",exact:true}).click();await page.getByLabel("Số lượng sản phẩm",{exact:true}).fill("3");
+  await page.getByRole("button",{name:"M / Kem",exact:true}).click();await page.getByLabel("Số lượng sản phẩm",{exact:true}).fill("3");
   const target=new URL(page.url()).pathname+new URL(page.url()).search;
   const before=await ownedDatabase(async db=>({carts:await db.collection("carts").countDocuments(),orders:await db.collection("orders").countDocuments()}));
   await expire(page);await page.getByRole("button",{name:"Thêm vào giỏ",exact:true}).click();await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe(target);await expect(page.getByText(/Phiên đăng nhập đã hết hạn/)).toBeVisible();
-  await signIn(page);await expect(page).toHaveURL(origin+target);await expect(page.getByRole("button",{name:"M / CRM",exact:true})).toHaveAttribute("aria-pressed","true");await expect(page.getByLabel("Số lượng sản phẩm",{exact:true})).toHaveValue("3");
+  await signIn(page);await expect(page).toHaveURL(origin+target);await expect(page.getByRole("button",{name:"M / Kem",exact:true})).toHaveAttribute("aria-pressed","true");await expect(page.getByLabel("Số lượng sản phẩm",{exact:true})).toHaveValue("3");
   expect(await ownedDatabase(async db=>({carts:await db.collection("carts").countDocuments(),orders:await db.collection("orders").countDocuments()}))).toEqual(before);
 });
 
@@ -68,9 +68,9 @@ test("an expired cart keeps only unsaved shopping choices for the same server-ow
   await page.goto("/gio-hang");await signIn(page);await expect(page).toHaveURL(/\/gio-hang$/);
   const create=await page.request.post("/api/v1/carts",{headers:{...headers,"Idempotency-Key":crypto.randomUUID()},data:{}});const cart=(await create.json()).data;
   const save=await page.request.put(`/api/v1/carts/${cart.id}/lines`,{headers:{...headers,"Idempotency-Key":crypto.randomUUID(),"If-Match":`"v${cart.version}"`},data:{lines:[{skuId:sku,qty:1}]}});expect(save.status()).toBe(200);await page.reload();
-  await page.getByLabel("Số lượng SIM-LIN-CRM-M",{exact:true}).fill("4");await expire(page);await page.getByRole("button",{name:"Lưu giỏ hàng",exact:true}).click();await expect(page).toHaveURL(/\/dang-nhap\?/);
+  await page.getByLabel("Số lượng Sơ mi linen phom thoải mái, size M, màu Kem",{exact:true}).fill("4");await expire(page);await page.getByRole("button",{name:"Cập nhật giỏ hàng",exact:true}).click();await expect(page).toHaveURL(/\/dang-nhap\?/);
   const draft=await page.evaluate(()=>JSON.parse(sessionStorage.getItem("modeva.cart.selection.v1")!));expect(Object.keys(draft).sort()).toEqual(["cartId","lines","coupon","until"].sort());expect(draft.lines).toEqual([{skuId:sku,qty:4}]);
-  await signIn(page);await expect(page).toHaveURL(/\/gio-hang$/);await expect(page.getByLabel("Số lượng SIM-LIN-CRM-M",{exact:true})).toHaveValue("4");await expect(page.getByText(/Đã giữ lựa chọn trước khi phiên hết hạn/)).toBeVisible();
+  await signIn(page);await expect(page).toHaveURL(/\/gio-hang$/);await expect(page.getByLabel("Số lượng Sơ mi linen phom thoải mái, size M, màu Kem",{exact:true})).toHaveValue("4");await expect(page.getByText(/Đã giữ lựa chọn trước khi phiên hết hạn/)).toBeVisible();
   expect((await(await page.request.get(`/api/v1/carts/${cart.id}`)).json()).data.lines).toEqual([{skuId:sku,qty:1}]);
   expect(await page.evaluate(()=>sessionStorage.getItem("modeva.cart.selection.v1"))).toBeNull();
 });
