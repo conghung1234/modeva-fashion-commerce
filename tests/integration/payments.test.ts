@@ -1,3 +1,5 @@
+import {installMomoLedger,designateMomoReviewer,writeManualMomo,readManualReview,manualMomoWorkspace,readMomoCommand,revokeMomoReviewer} from "../../database/momo-manual";
+import {bootstrapOrderWork} from "../../database/order-work-policy";
 import { ownMomoPanel, reportMomoTransfer, workMomoReport } from "../../database/momo-transfer";
 import { lostCommitAcknowledgement } from "./commit-ack";
 import { startOnlinePayment,readPayment,readPaymentOperation,ingestMockPayment,authorizeMockPayment } from "../../database/payments";
@@ -98,6 +100,60 @@ describe("durable online mock payments",()=>{
   it("MoMo report and audit roll back together on write failure",async()=>{
     const p=await pending(pickup,actors.get("customer")!),before=await snapshot();await expect(reportMomo(p,{},fault("auditLogs"))).rejects.toThrow("SIM-TEST");expect(await snapshot()).toEqual(before);
     expect((await ownMomoPanel(db,p.ctx,p.id)).report).toBeNull();
+  });
+
+  describe("manual MoMo receipt confirmation",()=>{
+    let authorityId:string;
+    const manager=()=>actors.get("manager")!.sessionRef;
+    const command=(p:{id:string},body:unknown,version="1",k=key(),connection=client,database=db,mode:"sandbox"|"live"="sandbox")=>writeManualMomo(connection,database,manager(),p.id,version,k,body,mode);
+    async function prepare(mode:"sandbox"|"live"="sandbox"){
+      const p=await pending(pickup,actors.get("customer")!);await reportMomo(p);await command(p,{action:"prepare",merchantOrderEvidence:mode==="live"?"SIM-TEST-ONLY merchant commercial evidence held independently of the simulated checkout.":""},p.version,key(),client,db,mode);return p;
+    }
+    async function receipt(p:{id:string;ctx:OrderContext},overrides:Record<string,unknown>={}){
+      const panel=await ownMomoPanel(db,p.ctx,p.id);const input={action:"receipt",transactionRef:`TXN-${key()}`,statementRef:"SIM-STORE-STATEMENT-0001",amountVnd:panel.amountVnd,memo:panel.memo,receivedAt:new Date().toISOString(),evidenceText:`SIM-TEST-ONLY bank statement excerpt from the shop, source ${key()}. No actual funds.`,attested:true,...overrides};
+      const r=await command(p,input)as{receiptId:string};return{input,id:r.receiptId};
+    }
+    beforeAll(async()=>{await bootstrapOrderWork(client,db);await installMomoLedger(db);const u=(await db.collection("users").findOne({loginKey:"manager@modeva.test"}))!;authorityId=(await designateMomoReviewer(client,db,{email:"manager@modeva.test",mode:"sandbox",expected:u.version.toString(),authorizationRef:"SIM-TEST-ONLY explicit owner designation",expiresAt:new Date(Date.now()+86400000).toISOString()}))!.id;});
+    it("separates customer claim, stored source and authorized confirmation without money posting or order completion",async()=>{
+      const p=await prepare(),source=await receipt(p),before=await db.collection("orders").findOne({_id:new ObjectId(p.id)}),c=await command(p,{action:"confirm",receiptId:source.id,reason:"SIM-TEST matched against independent statement."})as{status:string};expect(c.status).toBe("confirmed");
+      expect(await db.collection("orders").findOne({_id:new ObjectId(p.id)})).toEqual(before);expect(await db.collection("moneyEvents").countDocuments({orderId:new ObjectId(p.id)})).toBe(0);
+      expect((await ownMomoPanel(db,p.ctx,p.id)).review).toMatchObject({status:"confirmed",mode:"sandbox",receiptConfirmed:true});expect((await readOwnOrder(db,p.ctx,p.id)).manualMomo).toMatchObject({status:"confirmed"});
+      const claim=await db.collection("operations").findOne({sourceRef:"SIM-P06:momo-customer-report",orderId:new ObjectId(p.id)});expect(JSON.parse(claim!.inputSnapshot).receiptConfirmed).toBe(false);expect(claim!.state).toBe("needs_review");
+    });
+    it("rejects fake IDs, wrong amount/memo, future source time, mass assignment and mock receipt reuse",async()=>{
+      const p=await prepare();await expect(receipt(p,{amountVnd:"1"})).rejects.toMatchObject({code:"MOMO_RECEIPT_MISMATCH"});await expect(receipt(p,{memo:"different"})).rejects.toMatchObject({code:"MOMO_RECEIPT_MISMATCH"});await expect(receipt(p,{receivedAt:new Date(Date.now()+60000).toISOString()})).rejects.toMatchObject({code:"MOMO_SOURCE_TIME_CONFLICT"});await expect(receipt(p,{paid:true})).rejects.toMatchObject({status:422});
+      for(const receiptId of [new ObjectId().toHexString(),(await ownMomoPanel(db,p.ctx,p.id)).report!.id])await expect(command(p,{action:"confirm",receiptId,reason:"SIM-TEST forged source should be rejected."})).rejects.toMatchObject({code:"MOMO_RECEIPT_REQUIRED"});expect((await readManualReview(db,p.id))!.status).toBe("pending");
+    });
+    it("checks financial designation separately from Customer/Admin/Sales order read rights and current assignment",async()=>{
+      const p=await prepare();for(const actor of ["customer","admin","sales","warehouse"])await expect(writeManualMomo(client,db,actors.get(actor)!.sessionRef,p.id,"1",key(),{action:"request_information",reason:"SIM-TEST not a finance designation."})).rejects.toMatchObject({status:403});
+      expect(JSON.stringify(await ownMomoPanel(db,p.ctx,p.id))).not.toMatch(/SIM-STORE-STATEMENT|evidenceText|transactionRef|identityHash/);
+      const sales=(await db.collection("users").findOne({loginKey:"sales@modeva.test"}))!,designation=(await designateMomoReviewer(client,db,{email:sales.loginKey,mode:"sandbox",expected:sales.version.toString(),scope:"assigned",authorizationRef:"SIM-TEST-ONLY assigned financial coverage",expiresAt:new Date(Date.now()+86400000).toISOString()}))!;
+      await db.collection("orders").updateOne({_id:new ObjectId(p.id)},{$set:{assignedTo:sales._id},$inc:{version:Long.ONE}});
+      const k=key(),body={action:"request_information",reason:"SIM-TEST assignment-bound review note."};await writeManualMomo(client,db,actors.get("sales")!.sessionRef,p.id,"1",k,body);
+      await db.collection("orders").updateOne({_id:new ObjectId(p.id)},{$set:{assignedTo:null},$inc:{version:Long.ONE}});
+      await expect(writeManualMomo(client,db,actors.get("sales")!.sessionRef,p.id,"1",k,body)).rejects.toMatchObject({status:404});await expect(readMomoCommand(db,actors.get("sales")!.sessionRef,p.id,k)).rejects.toMatchObject({status:404});
+      await revokeMomoReviewer(client,db,designation.id,"1","SIM-TEST-ONLY assigned designation revoked");
+
+    });
+    it("recovers acknowledgement loss with the same command, denies changed input and races to one confirmation",async()=>{
+      const p=await prepare(),source=await receipt(p),body={action:"confirm",receiptId:source.id,reason:"SIM-TEST confirmation against original source."},k=key();await expect(command(p,body,"1",k,lostCommitAcknowledgement(client))).rejects.toThrow("lost commit acknowledgement");const saved=await readMomoCommand(db,manager(),p.id,k);expect(await command(p,body,"1",k)).toEqual(saved);await expect(command(p,{...body,reason:"Different reason changes original intent."},"1",k)).rejects.toMatchObject({code:"IDEMPOTENCY_CONFLICT"});
+      const other=await prepare(),r=await receipt(other),results=await Promise.allSettled([command(other,{...body,receiptId:r.id}),command(other,{...body,receiptId:r.id})]);expect(results.filter(x=>x.status==="fulfilled")).toHaveLength(1);expect(await db.collection("momoLedger").countDocuments({kind:"command",orderId:new ObjectId(other.id),payload:{$regex:'"action":"confirm"'}})).toBe(1);
+    });
+    it("rejects reused transaction/source across orders and duplicate candidate receipts without partial inserts",async()=>{
+      const a=await prepare(),r=await receipt(a),b=await prepare();const input={...r.input,memo:(await ownMomoPanel(db,b.ctx,b.id)).memo,receivedAt:new Date().toISOString()};await expect(command(b,input)).rejects.toMatchObject({code:11000});expect(await db.collection("momoLedger").countDocuments({kind:"receipt",orderId:new ObjectId(b.id)})).toBe(0);
+      await expect(receipt(a)).rejects.toMatchObject({code:11000});expect(await db.collection("momoLedger").countDocuments({kind:"receipt",orderId:new ObjectId(a.id)})).toBe(1);
+    });
+    it("rolls back confirmation and audit together and refuses stale order/case versions",async()=>{
+      const p=await prepare(),r=await receipt(p),col=db.collection("momoLedger"),before=await col.find({orderId:new ObjectId(p.id)}).sort({_id:1}).toArray();
+      const broken=new Proxy(db,{get(target,prop){if(prop!=="collection")return Reflect.get(target,prop,target);return(name:string)=>{const c=target.collection(name);if(name!=="momoLedger")return c;return new Proxy(c,{get(t,k){const v=Reflect.get(t,k,t);if(k==="insertOne")return()=>{throw Error("SIM-TEST audit failure");};return typeof v==="function"?v.bind(t):v;}});};}});
+      await expect(command(p,{action:"confirm",receiptId:r.id,reason:"SIM-TEST atomic audit check."},"1",key(),client,broken)).rejects.toThrow("SIM-TEST audit failure");expect(await col.find({orderId:new ObjectId(p.id)}).sort({_id:1}).toArray()).toEqual(before);
+      await expect(command(p,{action:"confirm",receiptId:r.id,reason:"SIM-TEST stale case version."},"99")).rejects.toMatchObject({status:412});await db.collection("orders").updateOne({_id:new ObjectId(p.id)},{$set:{"revisions.0.pricing.consentRef":"SIM-TEST-changed-commercial-consent"},$inc:{version:Long.ONE}});await expect(command(p,{action:"confirm",receiptId:r.id,reason:"SIM-TEST stale order snapshot."})).rejects.toMatchObject({code:"MOMO_ORDER_CHANGED"});
+    });
+    it("keeps live and sandbox evidence distinct and revokes replay immediately after designation is revoked",async()=>{
+      const u=(await db.collection("users").findOne({loginKey:"manager@modeva.test"}))!;await designateMomoReviewer(client,db,{email:u.loginKey,mode:"live",expected:u.version.toString(),expectedUserId:u._id.toHexString(),authorizationRef:"SIM-TEST-ONLY live-branch fixture, never actual receipt proof",expiresAt:new Date(Date.now()+86400000).toISOString()});
+      const sandbox=await prepare(),r=await receipt(sandbox),live=await prepare("live");await expect(command(live,{action:"confirm",receiptId:r.id,reason:"SIM-TEST no cross-domain receipts."},"1",key(),client,db,"live")).rejects.toMatchObject({code:"MOMO_RECEIPT_REQUIRED"});
+      const p=await prepare(),k=key(),body={action:"request_information",reason:"SIM-TEST request source details."};await command(p,body,"1",k);await revokeMomoReviewer(client,db,authorityId,"1","SIM-TEST-ONLY owner revoked finance designation");await expect(command(p,body,"1",k)).rejects.toMatchObject({code:"MOMO_AUTHORITY_REQUIRED"});await expect(readMomoCommand(db,manager(),p.id,k)).rejects.toMatchObject({code:"MOMO_AUTHORITY_REQUIRED"});expect((await manualMomoWorkspace(db,manager(),p.id)).enabled).toBe(false);
+    });
   });
 
 });

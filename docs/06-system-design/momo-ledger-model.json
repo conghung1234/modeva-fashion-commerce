@@ -1,0 +1,121 @@
+{
+  "version": "MOMO-MANUAL-1",
+  "collection": "momoLedger",
+  "optional": true,
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "additionalProperties": false,
+      "required": [
+        "_id",
+        "schemaVersion",
+        "kind",
+        "mode",
+        "key",
+        "version",
+        "orderId",
+        "actorId",
+        "recordedAt",
+        "sourceHash",
+        "payload"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "objectId"
+        },
+        "schemaVersion": {
+          "bsonType": "int",
+          "enum": [
+            1
+          ]
+        },
+        "kind": {
+          "enum": [
+            "schema",
+            "authority",
+            "case",
+            "receipt",
+            "command"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "sandbox",
+            "live"
+          ]
+        },
+        "key": {
+          "bsonType": "string",
+          "maxLength": 250
+        },
+        "version": {
+          "bsonType": "long",
+          "minimum": 1
+        },
+        "orderId": {
+          "bsonType": [
+            "objectId",
+            "null"
+          ]
+        },
+        "actorId": {
+          "bsonType": [
+            "objectId",
+            "null"
+          ]
+        },
+        "recordedAt": {
+          "bsonType": "date"
+        },
+        "sourceHash": {
+          "bsonType": [
+            "string",
+            "null"
+          ]
+        },
+        "payload": {
+          "bsonType": "string",
+          "maxLength": 24000
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "momo_key_uq",
+      "key": {
+        "key": 1
+      },
+      "unique": true
+    },
+    {
+      "name": "momo_receipt_source_uq",
+      "key": {
+        "mode": 1,
+        "sourceHash": 1
+      },
+      "unique": true,
+      "partialFilterExpression": {
+        "kind": "receipt"
+      }
+    },
+    {
+      "name": "momo_receipt_case_uq",
+      "key": {
+        "mode": 1,
+        "orderId": 1
+      },
+      "unique": true,
+      "partialFilterExpression": {
+        "kind": "receipt"
+      }
+    },
+    {
+      "name": "momo_order",
+      "key": {
+        "orderId": 1,
+        "recordedAt": 1
+      }
+    }
+  ]
+}

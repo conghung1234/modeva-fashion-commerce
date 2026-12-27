@@ -1,3 +1,6 @@
+import {installMomoLedger} from "../../database/momo-manual";
+import {momoLedgerChecksum} from "../../database/momo-ledger-schema";
+import {Long,ObjectId,Int32} from "mongodb";
 import fs from "node:fs";
 import path from "node:path";
 import {randomBytes} from "node:crypto";
@@ -27,4 +30,9 @@ describe("quiesced MongoDB Database Tools recovery guards",()=>{
  it("allows one restore to claim a fresh namespace while a competing restore cannot append duplicates",async()=>{
   const clone=target(),results=await Promise.allSettled([restoreDatabase(client,clone,folder,connection),restoreDatabase(client,clone,folder,connection)]);expect(results.filter(r=>r.status==="fulfilled")).toHaveLength(1);expect((await databaseFingerprint(client,clone)).fingerprint).toBe(readBackup(folder).manifest.fingerprint);expect(await clone.collection("products").countDocuments()).toBe(2);
  },120000);
+ it("includes the optional manual MoMo ledger and its private audit payload in verified restore",async()=>{
+  await installMomoLedger(db);await db.collection("momoLedger").insertOne({_id:new ObjectId(),schemaVersion:new Int32(1),kind:"command",mode:"sandbox",key:"command:SIM-BACKUP-FIXTURE",version:Long.ONE,orderId:null,actorId:null,recordedAt:new Date(),sourceHash:null,payload:JSON.stringify({digest:"a".repeat(64),action:"confirm",result:{status:"confirmed",privateEvidence:"SIM-TEST-ONLY financial audit source"}})});
+  const extra=path.resolve(".backups",`snapshot-${randomBytes(8).toString("hex")}`),before=await databaseFingerprint(client,db),clone=target();try{const manifest=await backupDatabase(client,db,extra,connection,name);expect(manifest.entries).toHaveLength(25);expect(manifest.momoLedgerChecksum).toBe(momoLedgerChecksum);expect(readBackup(extra).manifest.momoLedgerChecksum).toBe(momoLedgerChecksum);expect(await restoreDatabase(client,clone,extra,connection)).toMatchObject({result:"Passed",collections:25,fingerprint:before.fingerprint});expect(await databaseFingerprint(client,clone)).toEqual(before);expect(await clone.collection("momoLedger").countDocuments()).toBe(2);}finally{if(path.dirname(extra)===path.resolve(".backups")&&fs.existsSync(extra)){for(const name of ["manifest.json","snapshot.archive.gz"])fs.unlinkSync(path.join(extra,name));fs.rmdirSync(extra);}}
+ },120000);
+
 });

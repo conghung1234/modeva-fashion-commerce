@@ -1,9 +1,11 @@
+import {hasManualMomo} from "./momo-ledger-schema";
 import { Long,ObjectId,type Db,type Document,type ClientSession } from "mongodb";
 import { record } from "./account-policy";
 import { AccountError,requireCondition } from "./account-input";
 import { paymentView } from "./payment-ledger";
 import { codBeforeHandoff,codObligation,codSource } from "./cod-records";
 export async function cancellationMoney(db:Db,o:Document,s?:ClientSession){
+ if(await hasManualMomo(db,o._id,s))return{known:false,capturedVnd:null,unpaid:false};
  const ps=await db.collection("payments").find({orderId:o._id},{session:s}).toArray(),intents=await db.collection("operations").find({orderId:o._id,kind:"capture"},{session:s}).toArray();if(!ps.length)return{known:intents.length===0,capturedVnd:intents.length===0?"0":null,unpaid:intents.length===0};
  if(ps.length===1&&ps[0].sourceRef===codObligation){try{if(!s)return{known:false,capturedVnd:null,unpaid:false};await codBeforeHandoff(db,o,s);requireCondition(!await db.collection("operations").findOne({sourceRef:codSource,orderId:o._id},{session:s}),409,"MONEY_REVIEW_REQUIRED");return{known:true,capturedVnd:"0",unpaid:true};}catch(e){if(!(e instanceof AccountError))throw e;return{known:false,capturedVnd:null,unpaid:false};}}
  let total=0n;for(const p of ps){const op=intents.find(v=>v._id.equals(p.operationId)),v=await paymentView(db,p,s);const original=op&&JSON.parse(op.inputSnapshot);if(!op||op.sourceRef!=="SIM-P09-08:capture"||original?.orderRevision!==o.currentRevision.toString()||original?.paymentId!==p._id.toHexString()||original?.requestedVnd!==p.requestedVnd.toString()||p.sourceRef!=="SIM-P09-08:payment"||p.method!=="online_mock"||p.coverage!=="known"||!p.refundPendingVnd.equals(Long.ZERO)||!p.refundConfirmedVnd.equals(Long.ZERO)||!((v.status==="confirmed"&&op.state==="succeeded")||(v.status==="failed"&&op.state==="rejected")))return{known:false,capturedVnd:null,unpaid:false};total+=BigInt(v.capturedVnd!);}

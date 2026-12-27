@@ -1,0 +1,8 @@
+import {describe,it,expect} from "vitest";
+import {manualMomoInput,configuredMomoMode} from "../../database/momo-manual";
+describe("manual MoMo financial input boundary",()=>{
+ const receipt={action:"receipt",transactionRef:"TXN-00000001",statementRef:"SIM-STATEMENT-0001",amountVnd:"250000",memo:"MODEVA SIM-ORDER",receivedAt:"2026-12-27T00:00:00.000Z",evidenceText:"SIM-TEST-ONLY independent statement excerpt, no actual funds.",attested:true};
+ it("requires an explicit attestation, amount and independently identified source",()=>{expect(manualMomoInput.safeParse(receipt).success).toBe(true);for(const change of [{attested:false},{attested:undefined},{amountVnd:"0"},{amountVnd:"250000.00"},{amountVnd:"-1"},{evidenceText:"customer says paid"},{transactionRef:""},{receivedAt:"yesterday"}])expect(manualMomoInput.safeParse({...receipt,...change}).success).toBe(false);});
+ it("rejects browser financial authority, caller modes and direct paid transitions",()=>{for(const change of [{paid:true},{mode:"live"},{actorId:"a".repeat(24)},{evidenceType:"actual"},{status:"confirmed"}])expect(manualMomoInput.safeParse({...receipt,...change}).success).toBe(false);expect(manualMomoInput.safeParse({action:"confirm",receiptId:"mock-capture",reason:"forged source"}).success).toBe(false);});
+ it("fails closed for invalid configured provenance and restores the caller environment",()=>{const old=process.env.MODEVA_MOMO_MODE;try{delete process.env.MODEVA_MOMO_MODE;expect(configuredMomoMode()).toBe("sandbox");process.env.MODEVA_MOMO_MODE="live";expect(configuredMomoMode()).toBe("live");process.env.MODEVA_MOMO_MODE="true";expect(()=>configuredMomoMode()).toThrow();}finally{if(old===undefined)delete process.env.MODEVA_MOMO_MODE;else process.env.MODEVA_MOMO_MODE=old;}});
+});

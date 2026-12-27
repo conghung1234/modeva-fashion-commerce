@@ -1,3 +1,7 @@
+## DEC-164 - Chỉ định người đối soát MoMo
+
+[MOMO-MANUAL-1](../09-development/MOMO_CONFIRMATION_GUIDE.md) bổ sung purpose tài chính độc lập theo chỉ định trực tiếp của chủ cửa hàng. Authority gắn user/identity/authVersion/expiry và phạm vi store hoặc assigned; current authority trước đọc, ghi và replay. Không suy từ role Admin/Manager hoặc quyền COD; tài khoản được chọn không được thêm quyền vận hành chung. Nguồn sao kê do người phụ trách kiểm tra thủ công, không có MoMo API. DEC-163 phía dưới tiếp tục áp dụng cho thông báo của khách; source/money core mô phỏng giữ nguyên.
+
 ## DEC-163 — QR MoMo và báo chuyển khoản
 
 [Overlay MOMO-REPORT-1](../09-development/MOMO_TRANSFER_GUIDE.md): Customer chỉ báo

@@ -1,4 +1,5 @@
 "use client";
+import {ManualMomoStatus} from "./momo-manual";
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -34,13 +35,13 @@ export function MomoTransfer({ panel }: { panel: MomoPanel }) {
         <button type="button" className="button button-secondary" onClick={() => void copyMemo()}>Sao chép nội dung</button><p role="status">{copy}</p>
         <ol><li>Kiểm tra mã đơn, số tiền và tên người nhận trên ảnh.</li><li>Khi cửa hàng tiếp nhận thanh toán thật, dùng ảnh QR gốc và nhập đúng số tiền, nội dung chuyển khoản.</li><li>Gửi thông báo để cửa hàng kiểm tra chứng từ. Không chuyển lại khi chưa rõ kết quả.</li></ol>
       </div></div>}
-    <AccountFeedback error={error} />
-    {report ? <div role="status" className="notice"><strong>Đã gửi thông báo — chờ cửa hàng kiểm tra.</strong><p>Chưa xác nhận nhận tiền. Không chuyển khoản lại.</p><p>Số tiền tại lúc báo: {formatVnd(report.amountVnd)} · Nội dung: {report.memo}</p><p>Mã thông báo: {report.id}</p></div> : panel.canReport ? <><p>Nút này chỉ gửi thông báo thử nghiệm; không tự đánh dấu đã thanh toán hoặc hoàn tất đơn.</p><button type="button" className="button" disabled={busy} onClick={() => void send()}>{busy ? "Đang gửi thông báo…" : "Tôi đã chuyển khoản"}</button></> : <p>Trạng thái hoặc phương thức của đơn chưa cho phép gửi thông báo MoMo. Kiểm tra khoản thu hiện có trước khi thao tác.</p>}
+    <ManualMomoStatus review={panel.review??null}/><AccountFeedback error={error} />
+    {report ? <div role="status" className="notice"><strong>{panel.review?.receiptConfirmed?"Thông báo đã được cửa hàng đối soát.":"Đã gửi thông báo — chờ cửa hàng kiểm tra."}</strong><p>{panel.review?.receiptConfirmed?"Đã có kết quả đối soát của cửa hàng ở trên. Không chuyển khoản lại.":"Chưa xác nhận nhận tiền. Không chuyển khoản lại."}</p><p>Số tiền tại lúc báo: {formatVnd(report.amountVnd)} · Nội dung: {report.memo}</p><p>Mã thông báo: {report.id}</p></div> : panel.canReport ? <><p>Nút này chỉ gửi thông báo thử nghiệm; không tự đánh dấu đã thanh toán hoặc hoàn tất đơn.</p><button type="button" className="button" disabled={busy} onClick={() => void send()}>{busy ? "Đang gửi thông báo…" : "Tôi đã chuyển khoản"}</button></> : <p>Trạng thái hoặc phương thức của đơn chưa cho phép gửi thông báo MoMo. Kiểm tra khoản thu hiện có trước khi thao tác.</p>}
     <button type="button" className="text-link payment-refresh" disabled={busy} onClick={() => router.refresh()}>Kiểm tra lại thông báo</button>
   </section>;
 }
 
 export function MomoReportReview({ report }: { report: MomoReport | null }) {
   if (!report) return null;
-  return <section className="panel"><h2>Thông báo chuyển khoản MoMo</h2><p className="notice">Khách báo đã chuyển — chưa có bằng chứng nhận tiền.</p><p>{formatVnd(report.amountVnd)} · {report.memo}</p><p>Mã thông báo: {report.id} · {report.reportedAt}</p><p>Dữ liệu đơn thử nghiệm. Quyền đọc đơn không cấp quyền xác nhận tài chính. Chỉ người được giao quyền tài chính mới được xác nhận dựa trên chứng từ nhận tiền thật, có nguồn và nhật ký riêng. Luồng hiện tại chưa tiếp nhận chứng từ nhận tiền thật.</p></section>;
+  return <section className="panel"><h2>Thông báo chuyển khoản MoMo</h2><p className="notice">Khách báo đã chuyển — chưa có bằng chứng nhận tiền.</p><p>{formatVnd(report.amountVnd)} · {report.memo}</p><p>Mã thông báo: {report.id} · {report.reportedAt}</p><p>Dữ liệu đơn thử nghiệm. Quyền đọc đơn không cấp quyền xác nhận tài chính. Chỉ người được giao quyền tài chính mới được xác nhận dựa trên chứng từ nhận tiền thật, có nguồn và nhật ký riêng. Mở mục đối soát MoMo khi tài khoản đã được chủ cửa hàng chỉ định.</p></section>;
 }

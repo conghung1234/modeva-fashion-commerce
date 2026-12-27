@@ -7,4 +7,6 @@ export const momoTransfer = {
 } as const;
 export function momoMemo(orderCode: string) { return `MODEVA ${orderCode}`; }
 export type MomoReport = { id: string; state: "needs_review"; reportedAt: string; amountVnd: string; memo: string; evidenceType: "simulated"; receiptConfirmed: false };
-export type MomoPanel = { orderId: string; version: string; orderCode: string; amountVnd: string; memo: string; canReport: boolean; report: MomoReport | null; evidenceType: "simulated" };
+export type MomoPanel = { orderId: string; version: string; orderCode: string; amountVnd: string; memo: string; canReport: boolean; report: MomoReport | null; review?:ManualReview|null; evidenceType: "simulated" };
+
+export type ManualReview = {id:string;version:string;mode:"sandbox"|"live";status:"pending"|"confirmed"|"needs_information";amountVnd:string;orderCode:string;receiptConfirmed:boolean;reason:string|null};

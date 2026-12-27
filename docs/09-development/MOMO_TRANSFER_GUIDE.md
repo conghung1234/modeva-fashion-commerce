@@ -1,3 +1,7 @@
+## Cập nhật DEC-164 - 2026-12-27
+
+[Xác nhận khoản nhận thủ công](MOMO_CONFIRMATION_GUIDE.md) bổ sung sổ đối soát và quyền chỉ định riêng. Hướng dẫn MOMO-REPORT-1 bên dưới giữ cho thông báo khách; report gốc vẫn chưa xác minh và không phải receipt. Không dùng kết quả test làm chứng từ tiền thật.
+
 # QR MoMo cá nhân và thông báo chuyển khoản
 
 | Thuộc tính | Giá trị |

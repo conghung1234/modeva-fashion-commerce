@@ -1,8 +1,11 @@
 # MODEVA — Fashion & Everyday
 
+Đối soát MoMo thủ công có người được chủ cửa hàng chỉ định riêng, chứng từ sao kê riêng tư, chống trùng và tra lại thao tác sau mất mạng. Không ghi vào sổ thanh toán mô phỏng hoặc tự hoàn tất đơn. Xem [cài đặt, giới hạn tài chính và kiểm thử](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Kích hoạt tài khoản, CI và Render được xác minh riêng theo commit công bố; không suy tính xác thực ngân hàng hoặc tiền thật từ kết quả test.
+
+
 Phạm vi kiểm thử Prompt7, quyền truy cập và phần tài chính còn chờ được ghi trong [bàn giao website](docs/09-development/STOREFRONT_HANDOVER.md).
 
-Đã thêm QR MoMo gốc của chủ cửa hàng, nội dung dễ sao chép và thông báo chuyển khoản một lần/đơn có audit. Đơn vẫn là thử nghiệm: không chuyển tiền thật. Phần xác nhận nhận tiền thật chưa triển khai; xem [hợp đồng và phần Prompt6 còn thiếu](docs/09-development/MOMO_TRANSFER_GUIDE.md).
+Đã thêm QR MoMo gốc của chủ cửa hàng, nội dung dễ sao chép và thông báo chuyển khoản một lần/đơn có audit. Đơn vẫn là thử nghiệm: không chuyển tiền thật. Đối soát thủ công đã có trong MOMO-MANUAL-1; sổ thanh toán và đơn mô phỏng tiếp tục được giữ riêng.
 
 ![MODEVA logo](designs/brand/logo-selected.png)
 
@@ -213,7 +216,7 @@ Trạng thái hiển thị không chứng minh tác động kinh tế. Tiền ch
 
 ## Hướng phát triển
 
-Phase14 trình bày công việc đã có. Phase15 xuất tài liệu, Phase16 CV/phỏng vấn chờ chủ dự án; Phase17 tổng kiểm vẫn chưa làm. Các yêu cầu cải tiến trang chủ/tài khoản/chính sách/QR MoMo chưa triển khai và đang tạm hoãn. Đổi hàng trực tiếp, load và khôi phục offsite còn mở. [Bước tiếp](NEXT_STEPS.md).
+Phase14 trình bày công việc đã có. Phase15 xuất tài liệu, Phase16 CV/phỏng vấn chờ chủ dự án; Phase17 tổng kiểm vẫn chưa làm. Các cải tiến trang chủ/tài khoản/chính sách/QR đã được triển khai theo Prompt1–7; đối soát MoMo thủ công có hướng dẫn DEC-164 riêng. Đổi hàng trực tiếp, load và khôi phục offsite còn mở. [Bước tiếp](NEXT_STEPS.md).
 
 <a id="ai"></a>
 

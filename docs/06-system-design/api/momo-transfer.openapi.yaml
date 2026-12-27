@@ -13,7 +13,7 @@ paths:
       - $ref: '#/components/parameters/OrderId'
     get:
       operationId: readOwnMomoReportPanel
-      description: Current account + order.read_scope own + checkout source. No guest access; no-store. Server amount/memo and nullable report, receiptConfirmed always false.
+      description: Current account + order.read_scope own + checkout source. No guest access; no-store. Server amount/memo, nullable original report with receiptConfirmed always false, and nullable safe review under MOMO-MANUAL-1.
       responses:
         '200': {description: MomoPanel with evidenceType simulated}
         '401': {description: Current session required}

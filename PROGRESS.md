@@ -1,3 +1,19 @@
+# Hoàn thiện xác nhận khoản nhận MoMo - 2026-12-27
+
+Người dùng yêu cầu ưu tiên phần còn thiếu về MoMo, kiểm thử, gom một commit,
+push và kiểm CI/Render; đã chỉ định tài khoản qua kênh riêng. [DEC-164](docs/09-development/MOMO_CONFIRMATION_GUIDE.md)
+thêm quyền tài chính hẹp độc lập, sổ MoMo tùy chọn, source/case/audit transaction,
+UI đối soát riêng và khôi phục lost ACK. Không sửa migration0001, không seed/reset/
+restore Atlas, không relabel SIM hoặc tự paid/Completed/refund. QR gốc giữ nguyên.
+
+Local đã Passed lint/typecheck,181unit, production build và import graph maintenance.
+Kiểm tài liệu Passed456Markdown/343ID/18046links. Local Docker chưa có daemon: DB/browser/backup/HTTPS smoke dùng owned CI target.
+Cần xác minh CI đúng commit, Render Live đúng SHA và quyền tài khoản đã chọn;
+không lấy kết quả Prompt7 làm bằng chứng source mới. Kết quả công bố ghi trong
+receipt xác minh riêng;9QA blocker rộng hơn vẫn giữ ngoài phạm vi này.
+
+---
+
 # Prompt7 — kiểm thử tổng thể và bàn giao — 2026-12-25
 
 Người dùng đã giao Prompt7. [Bàn giao và mapping kiểm thử](docs/09-development/STOREFRONT_HANDOVER.md)

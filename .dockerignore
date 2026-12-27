@@ -13,6 +13,8 @@
 !public/**
 !qa/**
 !deploy/**
+!scripts/build-momo-maintenance.mjs
+!docs/06-system-design/momo-ledger-model.json
 !docs/06-system-design/mongo-data-model.json
 !docs/04-requirements-specification/access-policy.json
 !docs/06-system-design/api/foundation-decisions.json

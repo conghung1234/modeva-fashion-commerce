@@ -36,3 +36,4 @@ tmp/
 *.tsbuildinfo
 next-env.d.ts
 .pnpm-store/
+.maintenance/

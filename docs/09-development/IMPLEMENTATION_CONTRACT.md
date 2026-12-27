@@ -1,3 +1,7 @@
+## DEC-164 - Extension xác nhận khoản nhận MoMo
+
+Theo yêu cầu chủ cửa hàng ngày2026-12-27, [MOMO-MANUAL-1](MOMO_CONFIRMATION_GUIDE.md) bổ sung authority/source/case/audit riêng. [Model tùy chọn](../06-system-design/momo-ledger-model.json) là nguồn validator/indexes; [OpenAPI extension](../06-system-design/api/momo-manual.openapi.yaml) là nguồn HTTP. Không sửa migration0001,24 collection/368 field và112 API gốc. Không biến customer report/mock event thành biên nhận thật; không mở auto-complete/refund/ghi tiền vào ledger mô phỏng. Tài khoản được chỉ định qua kênh riêng, không công khai email hoặc credential. Các đoạn lịch sử bên dưới giữ đúng phạm vi cũ.
+
 # Bổ sung Prompt6 — DEC-163 / MOMO-REPORT-1
 
 [Hợp đồng QR và thông báo](MOMO_TRANSFER_GUIDE.md) triển khai owner QR nguyên byte,

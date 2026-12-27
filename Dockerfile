@@ -6,7 +6,7 @@ RUN npm install --global pnpm@11.25.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
-RUN pnpm build
+RUN pnpm build && node scripts/build-momo-maintenance.mjs
 
 FROM node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS runtime
 WORKDIR /app
@@ -18,7 +18,9 @@ LABEL org.opencontainers.image.source="https://github.com/conghung1234/modeva-fa
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
+COPY --from=build --chown=node:node /app/.maintenance ./.maintenance
 COPY --chown=node:node deploy/runtime-config.mjs deploy/origin-config.mjs deploy/start.mjs ./deploy/
+RUN node --input-type=module -e "await import('./.maintenance/database/momo-startup.js')"
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=8s --start-period=30s --retries=3 \

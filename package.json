@@ -106,7 +106,8 @@
     "backup:verify": "tsx database/backup-cli.ts verify",
     "backup:restore": "tsx database/backup-cli.ts restore",
     "verify:release": "node scripts/release-validation.mjs",
-    "verify:release-evidence": "node scripts/release-validation.mjs --check"
+    "verify:release-evidence": "node scripts/release-validation.mjs --check",
+    "momo:maintenance": "tsx database/momo-maintenance.ts"
   },
   "dependencies": {
     "argon2": "0.45.3",

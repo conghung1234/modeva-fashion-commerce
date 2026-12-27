@@ -1,8 +1,11 @@
 # MODEVA — Fashion & Everyday
 
+Manual MoMo reconciliation now has a separate owner-designated reviewer, private statement evidence, duplicate protection and durable command recovery. It does not post into simulated payments or complete orders. Setup, financial limits and validation scope: [manual confirmation guide](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Live account activation and CI/deploy are verified separately against the published commit; no bank authenticity or actual funds are claimed.
+
+
 Prompt7 regression and handover scope, access rules and outstanding financial activation are documented in the [storefront handover](docs/09-development/STOREFRONT_HANDOVER.md).
 
-Owner-supplied personal MoMo QR now appears on owned orders with a copyable memo and a deduplicated, audited customer notification. Orders remain simulated: do not transfer real money. Real receipt confirmation is not implemented; see the [contract and remaining Prompt6 work](docs/09-development/MOMO_TRANSFER_GUIDE.md).
+Owner-supplied personal MoMo QR now appears on owned orders with a copyable memo and a deduplicated, audited customer notification. Orders remain simulated: do not transfer real money. Manual receipt reconciliation is covered by MOMO-MANUAL-1; simulated checkout and payment posting remain separate.
 
 ![MODEVA logo](designs/brand/logo-selected.png)
 

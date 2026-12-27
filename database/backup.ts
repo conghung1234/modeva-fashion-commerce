@@ -1,3 +1,4 @@
+import { momoLedgerName,momoLedgerChecksum,verifyMomoLedger } from "./momo-ledger-schema";
 import fs from "node:fs";
 import path from "node:path";
 import {createHash,randomBytes} from "node:crypto";
@@ -9,7 +10,7 @@ import {migrateDatabase,requireReplicaSet} from "./migrations";
 const maxBytes=64*1024*1024,names=collectionDefinitions.map(c=>c.name).sort();
 const sha=(bytes:Buffer|string)=>createHash("sha256").update(bytes).digest("hex");
 type Entry={name:string;documents:number;sha256:string};
-export type BackupManifest={format:"MODEVA-MONGODUMP-1";migrationVersion:string;migrationChecksum:string;sourceDatabase:string;startedAt:string;completedAt:string;consistency:"operator-quiesced";entries:Entry[];fingerprint:string;archiveBytes:number;archiveSha256:string};
+export type BackupManifest={format:"MODEVA-MONGODUMP-1";migrationVersion:string;migrationChecksum:string;sourceDatabase:string;startedAt:string;completedAt:string;consistency:"operator-quiesced";entries:Entry[];fingerprint:string;archiveBytes:number;archiveSha256:string;momoLedgerChecksum?:string};
 export type ToolConnection={uri:string;container?:string};
 function fail(code:string):never{throw new Error(code);}
 function privateFolder(folder:string){
@@ -20,14 +21,15 @@ function privateFolder(folder:string){
 }
 export async function databaseFingerprint(client:MongoClient,db:Db){
  await migrateDatabase(client,db,true);
- if(JSON.stringify((await db.listCollections({}, {nameOnly:true}).toArray()).map(c=>c.name).sort())!==JSON.stringify(names))fail("BACKUP_COLLECTION_SCOPE_MISMATCH");
+ const withMomo=await verifyMomoLedger(db),scopeNames=withMomo?[...names,momoLedgerName].sort():names;
+ if(JSON.stringify((await db.listCollections({}, {nameOnly:true}).toArray()).map(c=>c.name).sort())!==JSON.stringify(scopeNames))fail("BACKUP_COLLECTION_SCOPE_MISMATCH");
  return client.withSession(async session=>{
   const entries=await session.withTransaction(async()=>{
    const rows:Entry[]=[];
-   for(const name of names){const hash=createHash("sha256");let documents=0;for await(const row of db.collection(name).find({}, {session,promoteValues:false}).sort({_id:1})){hash.update(BSON.EJSON.stringify(row,{relaxed:false})+"\n");documents++;}rows.push({name,documents,sha256:hash.digest("hex")});}
+   for(const name of scopeNames){const hash=createHash("sha256");let documents=0;for await(const row of db.collection(name).find({}, {session,promoteValues:false}).sort({_id:1})){hash.update(BSON.EJSON.stringify(row,{relaxed:false})+"\n");documents++;}rows.push({name,documents,sha256:hash.digest("hex")});}
    return rows;
   },{readConcern:{level:"snapshot"},writeConcern:{w:"majority"}});
-  if(!entries)fail("BACKUP_FINGERPRINT_FAILED");return{entries,fingerprint:sha(JSON.stringify(entries))};
+  if(!entries)fail("BACKUP_FINGERPRINT_FAILED");return{entries,fingerprint:sha(JSON.stringify(entries)),...(withMomo?{momoLedgerChecksum}:{})};
  });
 }
 function mongoTool(tool:"mongodump"|"mongorestore",connection:ToolConnection,args:string[],input?:Buffer){
@@ -64,7 +66,9 @@ export function readBackup(folder:string){
  const manifestFile=path.join(target,"manifest.json"),archiveFile=path.join(target,"snapshot.archive.gz");
  for(const [file,max]of [[manifestFile,65536],[archiveFile,maxBytes]]as const){const info=fs.lstatSync(file);if(!info.isFile()||info.isSymbolicLink()||info.size>max)fail("BACKUP_FILE_INVALID");}
  const m=JSON.parse(fs.readFileSync(manifestFile,"utf8")) as BackupManifest;
- if(m.format!=="MODEVA-MONGODUMP-1"||m.migrationVersion!==migrationVersion||m.migrationChecksum!==migrationChecksum||m.consistency!=="operator-quiesced"||!Array.isArray(m.entries)||JSON.stringify(m.entries.map(e=>e.name))!==JSON.stringify(names)||!/^[a-z][a-z0-9_]{2,62}$/.test(m.sourceDatabase)||!Number.isFinite(Date.parse(m.startedAt))||!Number.isFinite(Date.parse(m.completedAt))||Date.parse(m.completedAt)<Date.parse(m.startedAt))fail("BACKUP_MANIFEST_INVALID");
+ const expectedNames=m.momoLedgerChecksum===undefined?names:[...names,momoLedgerName].sort();
+ if(m.momoLedgerChecksum!==undefined&&m.momoLedgerChecksum!==momoLedgerChecksum)fail("BACKUP_MANIFEST_INVALID");
+ if(m.format!=="MODEVA-MONGODUMP-1"||m.migrationVersion!==migrationVersion||m.migrationChecksum!==migrationChecksum||m.consistency!=="operator-quiesced"||!Array.isArray(m.entries)||JSON.stringify(m.entries.map(e=>e.name))!==JSON.stringify(expectedNames)||!/^[a-z][a-z0-9_]{2,62}$/.test(m.sourceDatabase)||!Number.isFinite(Date.parse(m.startedAt))||!Number.isFinite(Date.parse(m.completedAt))||Date.parse(m.completedAt)<Date.parse(m.startedAt))fail("BACKUP_MANIFEST_INVALID");
  if(m.entries.some(e=>!Number.isSafeInteger(e.documents)||e.documents<0||!/^[a-f0-9]{64}$/.test(e.sha256))||m.fingerprint!==sha(JSON.stringify(m.entries)))fail("BACKUP_MANIFEST_INVALID");
  const archive=fs.readFileSync(archiveFile);if(archive.length!==m.archiveBytes||sha(archive)!==m.archiveSha256)fail("BACKUP_CONTENT_MISMATCH");return{manifest:m,archive};
 }
@@ -74,7 +78,7 @@ export async function restoreDatabase(client:MongoClient,target:Db,folder:string
  await requireReplicaSet(target);if((await target.listCollections({}, {nameOnly:true}).toArray()).length)fail("RESTORE_TARGET_OCCUPIED");const started=Date.now();
  const config=collectionDefinitions.find(d=>d.name==="storeConfig")!;
  await target.createCollection(config.name,{validator:config.validator,validationLevel:"strict",validationAction:"error"});
- mongoTool("mongorestore",connection,["--archive","--gzip","--stopOnError","--numParallelCollections=1",...names.map(n=>`--nsInclude=${manifest.sourceDatabase}.${n}`),`--nsFrom=${manifest.sourceDatabase}.*`,`--nsTo=${target.databaseName}.*`],archive);
+ mongoTool("mongorestore",connection,["--archive","--gzip","--stopOnError","--numParallelCollections=1",...manifest.entries.map(({name:n})=>`--nsInclude=${manifest.sourceDatabase}.${n}`),`--nsFrom=${manifest.sourceDatabase}.*`,`--nsTo=${target.databaseName}.*`],archive);
  const restored=await databaseFingerprint(client,target);if(restored.fingerprint!==manifest.fingerprint)fail("RESTORE_VERIFICATION_MISMATCH");
- return{result:"Passed",targetDatabase:target.databaseName,fingerprint:restored.fingerprint,collections:names.length,documents:manifest.entries.reduce((n,e)=>n+e.documents,0),elapsedMs:Date.now()-started,recoveryPoint:{startedAt:manifest.startedAt,completedAt:manifest.completedAt},limit:"Measured quiesced logical DB restore only; no production RPO/RTO SLA, live-write/oplog/PITR, external assets or provider backup claim"};
+ return{result:"Passed",targetDatabase:target.databaseName,fingerprint:restored.fingerprint,collections:manifest.entries.length,documents:manifest.entries.reduce((n,e)=>n+e.documents,0),elapsedMs:Date.now()-started,recoveryPoint:{startedAt:manifest.startedAt,completedAt:manifest.completedAt},limit:"Measured quiesced logical DB restore only; no production RPO/RTO SLA, live-write/oplog/PITR, external assets or provider backup claim"};
 }

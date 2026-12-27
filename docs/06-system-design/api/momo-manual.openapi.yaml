@@ -1,0 +1,103 @@
+openapi: 3.1.1
+info:
+  title: MODEVA MOMO-MANUAL-1 financial extension
+  version: 1.0.0
+  description: DEC-164. Owner-designated manual reconciliation, separate from legacy simulated payment posting. No MoMo API authenticity guarantee.
+servers: [{url: /api/v1}]
+security: [{sessionCookie: []}]
+paths:
+  /ops/orders/{orderId}/momo-review:
+    parameters:
+      - {name: orderId, in: path, required: true, schema: {type: string, pattern: '^[a-f0-9]{24}$'}}
+    get:
+      operationId: readManualMomoWorkspaceOrCommand
+      description: Current session, active identity-bound financial designation, mode and current order assignment checked on every read, including command recovery. No general customer PII. No-store. Unknown or repeated query fields rejected400.
+      parameters:
+        - {name: intent, in: query, schema: {type: string, pattern: '^[A-Za-z0-9_-]{8,100}$'}}
+      responses:
+        '200': {description: 'data workspace enabled/order{id,version,code}/mode/review/receipts, or the immutable original command result for intent. Receipt fields are finance-only. See MOMO_CONFIRMATION_GUIDE.'}
+        '400': {description: Invalid query or ID}
+        '401': {description: Current session required}
+        '403': {description: Missing or revoked financial designation}
+        '404': {description: Order outside current assignment or command not found}
+        '409': {description: Extension setup required}
+        '503': {description: Unavailable; preserve original intent}
+    post:
+      operationId: writeManualMomoReview
+      description: Strict JSON up to64KiB, no duplicate names. Exact Origin, X-Modeva-Intent web and non-cross-site required. Current financial identity/assignment before replay. Mode is server-selected. Transaction + store fence commits source/case and immutable command audit together. No core order/payment/money posting.
+      parameters:
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string, pattern: '^[A-Za-z0-9_-]{8,100}$'}}
+        - {name: If-Match, in: header, required: true, description: 'Quoted vN. Order version for prepare; financial case version for every subsequent action. Original replay precedes stale version checks.', schema: {type: string, pattern: '^"v[1-9][0-9]{0,17}"$'}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/Prepare'
+                - $ref: '#/components/schemas/Receipt'
+                - $ref: '#/components/schemas/Confirm'
+                - $ref: '#/components/schemas/RequestInformation'
+      responses:
+        '200': {description: 'data safe review for prepare/confirm/request_information; receiptId+review for receipt; immutable original result on same-key/same-input replay.'}
+        '400': {description: Malformed JSON/header/key/query}
+        '401': {description: Current session required}
+        '403': {description: Origin or financial designation denied}
+        '404': {description: Order outside current assignment or missing financial case}
+        '409': {description: Changed input under same key, changed commercial snapshot, source reused/mismatched, missing receipt, or already confirmed}
+        '412': {description: Stale target version}
+        '422': {description: Invalid source, future/too-early timestamp, missing attestation or live merchant evidence}
+        '428': {description: Missing target version}
+        '503': {description: Outcome unknown; preserve original key/body and recover via GET intent}
+components:
+  securitySchemes:
+    sessionCookie: {type: apiKey, in: cookie, name: __Host-modeva_session}
+  schemas:
+    Prepare:
+      type: object
+      additionalProperties: false
+      required: [action, merchantOrderEvidence]
+      properties:
+        action: {const: prepare}
+        merchantOrderEvidence: {type: string, maxLength: 4000, description: At least30 trimmed characters in live mode; independent merchant commercial terms attestation. Never relabels simulated checkout.}
+    Receipt:
+      type: object
+      additionalProperties: false
+      required: [action, transactionRef, statementRef, amountVnd, memo, receivedAt, evidenceText, attested]
+      properties:
+        action: {const: receipt}
+        transactionRef: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{7,79}$'}
+        statementRef: {type: string, minLength: 8, maxLength: 200}
+        amountVnd: {type: string, pattern: '^[1-9][0-9]{0,11}$'}
+        memo: {type: string, minLength: 1, maxLength: 200}
+        receivedAt: {type: string, format: date-time}
+        evidenceText: {type: string, minLength: 30, maxLength: 4000}
+        attested: {const: true}
+    Confirm:
+      type: object
+      additionalProperties: false
+      required: [action, receiptId, reason]
+      properties:
+        action: {const: confirm}
+        receiptId: {type: string, pattern: '^[a-f0-9]{24}$'}
+        reason: {type: string, minLength: 8, maxLength: 500}
+    RequestInformation:
+      type: object
+      additionalProperties: false
+      required: [action, reason]
+      properties:
+        action: {const: request_information}
+        reason: {type: string, minLength: 8, maxLength: 500, description: Customer-visible request; never enter private bank evidence.}
+    PublicReview:
+      type: object
+      additionalProperties: false
+      required: [id, version, mode, status, amountVnd, orderCode, receiptConfirmed, reason]
+      properties:
+        id: {type: string}
+        version: {type: string}
+        mode: {enum: [sandbox, live]}
+        status: {enum: [pending, confirmed, needs_information]}
+        amountVnd: {type: string}
+        orderCode: {type: string}
+        receiptConfirmed: {type: boolean}
+        reason: {type: [string, 'null'], description: Only public request_information reason; otherwise null.}

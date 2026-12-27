@@ -1,3 +1,5 @@
+import {hasManualMomo} from "./momo-ledger-schema";
+import { readManualReview } from "./momo-ledger-view";
 import { ObjectId, type ClientSession, type Db, type Document, type MongoClient } from "mongodb";
 import { z } from "zod";
 import { requireCondition } from "./account-input";
@@ -28,14 +30,14 @@ async function ownOrder(db: Db, ctx: OrderContext, id: string, s?: ClientSession
   return { d, origin, revision };
 }
 async function allowed(db: Db, d: Document, method: string, s?: ClientSession) {
-  if (method !== "online_mock" || d.state !== "Pending") return false;
+  if (method !== "online_mock" || d.state !== "Pending" || await hasManualMomo(db,d._id,s)) return false;
   // An existing mock attempt or cancellation must not invite a second payment route.
   return !await db.collection("operations").findOne({ orderId: d._id, $or: [{ kind: "capture" }, { kind: "cancel_order" }] }, { session: s });
 }
 export async function ownMomoPanel(db: Db, ctx: OrderContext, id: string): Promise<MomoPanel> {
   const { d, origin, revision } = await ownOrder(db, ctx, id);
   const report = reportView(await db.collection("operations").findOne(reportFilter(d._id)));
-  return { orderId: id, version: d.version.toString(), orderCode: d.orderCode, amountVnd: revision.pricing.payableVnd.toString(), memo: momoMemo(d.orderCode), canReport: !report && await allowed(db, d, origin.method), report, evidenceType: "simulated" };
+  return { orderId: id, version: d.version.toString(), orderCode: d.orderCode, amountVnd: revision.pricing.payableVnd.toString(), memo: momoMemo(d.orderCode), canReport: !report && await allowed(db, d, origin.method), report, review: await readManualReview(db,id), evidenceType: "simulated" };
 }
 export async function workMomoReport(db: Db, ref: string | undefined, id: string) {
   // Uses current assignment, current identity and the existing purpose-limited order reader. No Admin financial bypass.
