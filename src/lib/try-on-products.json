@@ -1,0 +1,1122 @@
+{
+  "200000000000000000000001": {
+    "assetKey": "SIM-LINEN-01",
+    "group": "demo-shirts",
+    "panel": 0,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "200000000000000000000002": {
+    "assetKey": "SIM-COTTON-01",
+    "group": "demo-tees",
+    "panel": 0,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "210000000000000000000001": {
+    "assetKey": "DEMO-SHIRTS-2",
+    "group": "demo-shirts",
+    "panel": 1,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "210000000000000000000002": {
+    "assetKey": "DEMO-SHIRTS-3",
+    "group": "demo-shirts",
+    "panel": 2,
+    "primary": "BWS",
+    "secondary": "CRM"
+  },
+  "210000000000000000000003": {
+    "assetKey": "DEMO-SHIRTS-4",
+    "group": "demo-shirts",
+    "panel": 3,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "210000000000000000000004": {
+    "assetKey": "DEMO-SHIRTS-5",
+    "group": "demo-shirts",
+    "panel": 4,
+    "primary": "SND",
+    "secondary": "CRM"
+  },
+  "210000000000000000000005": {
+    "assetKey": "DEMO-SHIRTS-6",
+    "group": "demo-shirts",
+    "panel": 5,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "210000000000000000000006": {
+    "assetKey": "DEMO-SHIRTS-7",
+    "group": "demo-shirts",
+    "panel": 6,
+    "primary": "WHT",
+    "secondary": "CRM"
+  },
+  "210000000000000000000007": {
+    "assetKey": "DEMO-SHIRTS-8",
+    "group": "demo-shirts",
+    "panel": 7,
+    "primary": "PNK",
+    "secondary": "CRM"
+  },
+  "210000000000000000000008": {
+    "assetKey": "DEMO-TEES-2",
+    "group": "demo-tees",
+    "panel": 1,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "210000000000000000000009": {
+    "assetKey": "DEMO-TEES-3",
+    "group": "demo-tees",
+    "panel": 2,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "21000000000000000000000a": {
+    "assetKey": "DEMO-TEES-4",
+    "group": "demo-tees",
+    "panel": 3,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "21000000000000000000000b": {
+    "assetKey": "DEMO-TEES-5",
+    "group": "demo-tees",
+    "panel": 4,
+    "primary": "RST",
+    "secondary": "CRM"
+  },
+  "21000000000000000000000c": {
+    "assetKey": "DEMO-TEES-6",
+    "group": "demo-tees",
+    "panel": 5,
+    "primary": "CNS",
+    "secondary": "CRM"
+  },
+  "21000000000000000000000d": {
+    "assetKey": "DEMO-TEES-7",
+    "group": "demo-tees",
+    "panel": 6,
+    "primary": "WHT",
+    "secondary": "CRM"
+  },
+  "21000000000000000000000e": {
+    "assetKey": "DEMO-TEES-8",
+    "group": "demo-tees",
+    "panel": 7,
+    "primary": "LAV",
+    "secondary": "CRM"
+  },
+  "21000000000000000000000f": {
+    "assetKey": "DEMO-KNITWEAR-1",
+    "group": "demo-knitwear",
+    "panel": 0,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "210000000000000000000010": {
+    "assetKey": "DEMO-KNITWEAR-2",
+    "group": "demo-knitwear",
+    "panel": 1,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "210000000000000000000011": {
+    "assetKey": "DEMO-KNITWEAR-3",
+    "group": "demo-knitwear",
+    "panel": 2,
+    "primary": "SGE",
+    "secondary": "CRM"
+  },
+  "210000000000000000000012": {
+    "assetKey": "DEMO-KNITWEAR-4",
+    "group": "demo-knitwear",
+    "panel": 3,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "210000000000000000000013": {
+    "assetKey": "DEMO-KNITWEAR-5",
+    "group": "demo-knitwear",
+    "panel": 4,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "210000000000000000000014": {
+    "assetKey": "DEMO-KNITWEAR-6",
+    "group": "demo-knitwear",
+    "panel": 5,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "210000000000000000000015": {
+    "assetKey": "DEMO-KNITWEAR-7",
+    "group": "demo-knitwear",
+    "panel": 6,
+    "primary": "CAM",
+    "secondary": "CRM"
+  },
+  "210000000000000000000016": {
+    "assetKey": "DEMO-KNITWEAR-8",
+    "group": "demo-knitwear",
+    "panel": 7,
+    "primary": "LAV",
+    "secondary": "CRM"
+  },
+  "210000000000000000000017": {
+    "assetKey": "DEMO-OUTERWEAR-1",
+    "group": "demo-outerwear",
+    "panel": 0,
+    "primary": "CAM",
+    "secondary": "CRM"
+  },
+  "210000000000000000000018": {
+    "assetKey": "DEMO-OUTERWEAR-2",
+    "group": "demo-outerwear",
+    "panel": 1,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "210000000000000000000019": {
+    "assetKey": "DEMO-OUTERWEAR-3",
+    "group": "demo-outerwear",
+    "panel": 2,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "21000000000000000000001a": {
+    "assetKey": "DEMO-OUTERWEAR-4",
+    "group": "demo-outerwear",
+    "panel": 3,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "21000000000000000000001b": {
+    "assetKey": "DEMO-OUTERWEAR-5",
+    "group": "demo-outerwear",
+    "panel": 4,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "21000000000000000000001c": {
+    "assetKey": "DEMO-OUTERWEAR-6",
+    "group": "demo-outerwear",
+    "panel": 5,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "21000000000000000000001d": {
+    "assetKey": "DEMO-OUTERWEAR-7",
+    "group": "demo-outerwear",
+    "panel": 6,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "21000000000000000000001e": {
+    "assetKey": "DEMO-OUTERWEAR-8",
+    "group": "demo-outerwear",
+    "panel": 7,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "21000000000000000000001f": {
+    "assetKey": "DEMO-TROUSERS-1",
+    "group": "demo-trousers",
+    "panel": 0,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "210000000000000000000020": {
+    "assetKey": "DEMO-TROUSERS-2",
+    "group": "demo-trousers",
+    "panel": 1,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "210000000000000000000021": {
+    "assetKey": "DEMO-TROUSERS-3",
+    "group": "demo-trousers",
+    "panel": 2,
+    "primary": "BEI",
+    "secondary": "CRM"
+  },
+  "210000000000000000000022": {
+    "assetKey": "DEMO-TROUSERS-4",
+    "group": "demo-trousers",
+    "panel": 3,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "210000000000000000000023": {
+    "assetKey": "DEMO-TROUSERS-5",
+    "group": "demo-trousers",
+    "panel": 4,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "210000000000000000000024": {
+    "assetKey": "DEMO-TROUSERS-6",
+    "group": "demo-trousers",
+    "panel": 5,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "210000000000000000000025": {
+    "assetKey": "DEMO-TROUSERS-7",
+    "group": "demo-trousers",
+    "panel": 6,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "210000000000000000000026": {
+    "assetKey": "DEMO-TROUSERS-8",
+    "group": "demo-trousers",
+    "panel": 7,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "210000000000000000000027": {
+    "assetKey": "DEMO-SKIRTS-1",
+    "group": "demo-skirts",
+    "panel": 0,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "210000000000000000000028": {
+    "assetKey": "DEMO-SKIRTS-2",
+    "group": "demo-skirts",
+    "panel": 1,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "210000000000000000000029": {
+    "assetKey": "DEMO-SKIRTS-3",
+    "group": "demo-skirts",
+    "panel": 2,
+    "primary": "BEI",
+    "secondary": "CRM"
+  },
+  "21000000000000000000002a": {
+    "assetKey": "DEMO-SKIRTS-4",
+    "group": "demo-skirts",
+    "panel": 3,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "21000000000000000000002b": {
+    "assetKey": "DEMO-SKIRTS-5",
+    "group": "demo-skirts",
+    "panel": 4,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "21000000000000000000002c": {
+    "assetKey": "DEMO-SKIRTS-6",
+    "group": "demo-skirts",
+    "panel": 5,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "21000000000000000000002d": {
+    "assetKey": "DEMO-SKIRTS-7",
+    "group": "demo-skirts",
+    "panel": 6,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "21000000000000000000002e": {
+    "assetKey": "DEMO-SKIRTS-8",
+    "group": "demo-skirts",
+    "panel": 7,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "21000000000000000000002f": {
+    "assetKey": "DEMO-DRESSES-1",
+    "group": "demo-dresses",
+    "panel": 0,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "210000000000000000000030": {
+    "assetKey": "DEMO-DRESSES-2",
+    "group": "demo-dresses",
+    "panel": 1,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "210000000000000000000031": {
+    "assetKey": "DEMO-DRESSES-3",
+    "group": "demo-dresses",
+    "panel": 2,
+    "primary": "SGE",
+    "secondary": "CRM"
+  },
+  "210000000000000000000032": {
+    "assetKey": "DEMO-DRESSES-4",
+    "group": "demo-dresses",
+    "panel": 3,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "210000000000000000000033": {
+    "assetKey": "DEMO-DRESSES-5",
+    "group": "demo-dresses",
+    "panel": 4,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "210000000000000000000034": {
+    "assetKey": "DEMO-DRESSES-6",
+    "group": "demo-dresses",
+    "panel": 5,
+    "primary": "ROS",
+    "secondary": "CRM"
+  },
+  "210000000000000000000035": {
+    "assetKey": "DEMO-DENIM-1",
+    "group": "demo-denim",
+    "panel": 0,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "210000000000000000000036": {
+    "assetKey": "DEMO-DENIM-2",
+    "group": "demo-denim",
+    "panel": 1,
+    "primary": "IND",
+    "secondary": "CRM"
+  },
+  "210000000000000000000037": {
+    "assetKey": "DEMO-DENIM-3",
+    "group": "demo-denim",
+    "panel": 2,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "210000000000000000000038": {
+    "assetKey": "DEMO-DENIM-4",
+    "group": "demo-denim",
+    "panel": 3,
+    "primary": "LBL",
+    "secondary": "CRM"
+  },
+  "210000000000000000000039": {
+    "assetKey": "DEMO-DENIM-5",
+    "group": "demo-denim",
+    "panel": 4,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "21000000000000000000003a": {
+    "assetKey": "DEMO-DENIM-6",
+    "group": "demo-denim",
+    "panel": 5,
+    "primary": "WHT",
+    "secondary": "CRM"
+  },
+  "510000000000000000000001": {
+    "assetKey": "COLL-MEN-SHIRTS-1",
+    "group": "men-shirts",
+    "panel": 0,
+    "primary": "WHT",
+    "secondary": "CRM"
+  },
+  "510000000000000000000002": {
+    "assetKey": "COLL-MEN-SHIRTS-2",
+    "group": "men-shirts",
+    "panel": 1,
+    "primary": "SND",
+    "secondary": "CRM"
+  },
+  "510000000000000000000003": {
+    "assetKey": "COLL-MEN-SHIRTS-3",
+    "group": "men-shirts",
+    "panel": 2,
+    "primary": "IND",
+    "secondary": "CRM"
+  },
+  "510000000000000000000004": {
+    "assetKey": "COLL-MEN-SHIRTS-4",
+    "group": "men-shirts",
+    "panel": 3,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "510000000000000000000005": {
+    "assetKey": "COLL-MEN-SHIRTS-5",
+    "group": "men-shirts",
+    "panel": 4,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "510000000000000000000006": {
+    "assetKey": "COLL-MEN-SHIRTS-6",
+    "group": "men-shirts",
+    "panel": 5,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "510000000000000000000007": {
+    "assetKey": "COLL-MEN-SHIRTS-7",
+    "group": "men-shirts",
+    "panel": 6,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000008": {
+    "assetKey": "COLL-MEN-SHIRTS-8",
+    "group": "men-shirts",
+    "panel": 7,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "510000000000000000000009": {
+    "assetKey": "COLL-MEN-SHIRTS-9",
+    "group": "men-shirts",
+    "panel": 8,
+    "primary": "CNS",
+    "secondary": "CRM"
+  },
+  "51000000000000000000000a": {
+    "assetKey": "COLL-MEN-TEES-1",
+    "group": "men-tees",
+    "panel": 0,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "51000000000000000000000b": {
+    "assetKey": "COLL-MEN-TEES-2",
+    "group": "men-tees",
+    "panel": 1,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "51000000000000000000000c": {
+    "assetKey": "COLL-MEN-TEES-3",
+    "group": "men-tees",
+    "panel": 2,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "51000000000000000000000d": {
+    "assetKey": "COLL-MEN-TEES-4",
+    "group": "men-tees",
+    "panel": 3,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "51000000000000000000000e": {
+    "assetKey": "COLL-MEN-TEES-5",
+    "group": "men-tees",
+    "panel": 4,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "51000000000000000000000f": {
+    "assetKey": "COLL-MEN-TEES-6",
+    "group": "men-tees",
+    "panel": 5,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "510000000000000000000010": {
+    "assetKey": "COLL-MEN-TEES-7",
+    "group": "men-tees",
+    "panel": 6,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000011": {
+    "assetKey": "COLL-MEN-TEES-8",
+    "group": "men-tees",
+    "panel": 7,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "510000000000000000000012": {
+    "assetKey": "COLL-MEN-TEES-9",
+    "group": "men-tees",
+    "panel": 8,
+    "primary": "SND",
+    "secondary": "CRM"
+  },
+  "510000000000000000000013": {
+    "assetKey": "COLL-MEN-TROUSERS-1",
+    "group": "men-trousers",
+    "panel": 0,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "510000000000000000000014": {
+    "assetKey": "COLL-MEN-TROUSERS-2",
+    "group": "men-trousers",
+    "panel": 1,
+    "primary": "BEI",
+    "secondary": "CRM"
+  },
+  "510000000000000000000015": {
+    "assetKey": "COLL-MEN-TROUSERS-3",
+    "group": "men-trousers",
+    "panel": 2,
+    "primary": "IND",
+    "secondary": "CRM"
+  },
+  "510000000000000000000016": {
+    "assetKey": "COLL-MEN-TROUSERS-4",
+    "group": "men-trousers",
+    "panel": 3,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000017": {
+    "assetKey": "COLL-MEN-TROUSERS-5",
+    "group": "men-trousers",
+    "panel": 4,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "510000000000000000000018": {
+    "assetKey": "COLL-MEN-TROUSERS-6",
+    "group": "men-trousers",
+    "panel": 5,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000019": {
+    "assetKey": "COLL-MEN-TROUSERS-7",
+    "group": "men-trousers",
+    "panel": 6,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "51000000000000000000001a": {
+    "assetKey": "COLL-MEN-TROUSERS-8",
+    "group": "men-trousers",
+    "panel": 7,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "51000000000000000000001b": {
+    "assetKey": "COLL-MEN-TROUSERS-9",
+    "group": "men-trousers",
+    "panel": 8,
+    "primary": "SND",
+    "secondary": "CRM"
+  },
+  "51000000000000000000001c": {
+    "assetKey": "COLL-MEN-JACKETS-1",
+    "group": "men-jackets",
+    "panel": 0,
+    "primary": "BEI",
+    "secondary": "CRM"
+  },
+  "51000000000000000000001d": {
+    "assetKey": "COLL-MEN-JACKETS-2",
+    "group": "men-jackets",
+    "panel": 1,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "51000000000000000000001e": {
+    "assetKey": "COLL-MEN-JACKETS-3",
+    "group": "men-jackets",
+    "panel": 2,
+    "primary": "IND",
+    "secondary": "CRM"
+  },
+  "51000000000000000000001f": {
+    "assetKey": "COLL-MEN-JACKETS-4",
+    "group": "men-jackets",
+    "panel": 3,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "510000000000000000000020": {
+    "assetKey": "COLL-MEN-JACKETS-5",
+    "group": "men-jackets",
+    "panel": 4,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "510000000000000000000021": {
+    "assetKey": "COLL-MEN-JACKETS-6",
+    "group": "men-jackets",
+    "panel": 5,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000022": {
+    "assetKey": "COLL-MEN-JACKETS-7",
+    "group": "men-jackets",
+    "panel": 6,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "510000000000000000000023": {
+    "assetKey": "COLL-MEN-JACKETS-8",
+    "group": "men-jackets",
+    "panel": 7,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "510000000000000000000024": {
+    "assetKey": "COLL-MEN-JACKETS-9",
+    "group": "men-jackets",
+    "panel": 8,
+    "primary": "CNS",
+    "secondary": "CRM"
+  },
+  "510000000000000000000025": {
+    "assetKey": "COLL-MEN-ACTIVE-1",
+    "group": "men-active",
+    "panel": 0,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000026": {
+    "assetKey": "COLL-MEN-ACTIVE-2",
+    "group": "men-active",
+    "panel": 1,
+    "primary": "SGE",
+    "secondary": "CRM"
+  },
+  "510000000000000000000027": {
+    "assetKey": "COLL-MEN-ACTIVE-3",
+    "group": "men-active",
+    "panel": 2,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "510000000000000000000028": {
+    "assetKey": "COLL-MEN-ACTIVE-4",
+    "group": "men-active",
+    "panel": 3,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000029": {
+    "assetKey": "COLL-MEN-ACTIVE-5",
+    "group": "men-active",
+    "panel": 4,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "51000000000000000000002a": {
+    "assetKey": "COLL-MEN-ACTIVE-6",
+    "group": "men-active",
+    "panel": 5,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "51000000000000000000002b": {
+    "assetKey": "COLL-MEN-ACTIVE-7",
+    "group": "men-active",
+    "panel": 6,
+    "primary": "RST",
+    "secondary": "CRM"
+  },
+  "51000000000000000000002c": {
+    "assetKey": "COLL-MEN-ACTIVE-8",
+    "group": "men-active",
+    "panel": 7,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "51000000000000000000002d": {
+    "assetKey": "COLL-MEN-ACTIVE-9",
+    "group": "men-active",
+    "panel": 8,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "51000000000000000000002e": {
+    "assetKey": "COLL-WOMEN-BLOUSES-1",
+    "group": "women-blouses",
+    "panel": 0,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "51000000000000000000002f": {
+    "assetKey": "COLL-WOMEN-BLOUSES-2",
+    "group": "women-blouses",
+    "panel": 1,
+    "primary": "PNK",
+    "secondary": "CRM"
+  },
+  "510000000000000000000030": {
+    "assetKey": "COLL-WOMEN-BLOUSES-3",
+    "group": "women-blouses",
+    "panel": 2,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "510000000000000000000031": {
+    "assetKey": "COLL-WOMEN-BLOUSES-4",
+    "group": "women-blouses",
+    "panel": 3,
+    "primary": "LAV",
+    "secondary": "CRM"
+  },
+  "510000000000000000000032": {
+    "assetKey": "COLL-WOMEN-BLOUSES-5",
+    "group": "women-blouses",
+    "panel": 4,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "510000000000000000000033": {
+    "assetKey": "COLL-WOMEN-BLOUSES-6",
+    "group": "women-blouses",
+    "panel": 5,
+    "primary": "SGE",
+    "secondary": "CRM"
+  },
+  "510000000000000000000034": {
+    "assetKey": "COLL-WOMEN-BLOUSES-7",
+    "group": "women-blouses",
+    "panel": 6,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "510000000000000000000035": {
+    "assetKey": "COLL-WOMEN-BLOUSES-8",
+    "group": "women-blouses",
+    "panel": 7,
+    "primary": "WHT",
+    "secondary": "CRM"
+  },
+  "510000000000000000000036": {
+    "assetKey": "COLL-WOMEN-BLOUSES-9",
+    "group": "women-blouses",
+    "panel": 8,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000037": {
+    "assetKey": "COLL-WOMEN-DRESSES-1",
+    "group": "women-dresses",
+    "panel": 0,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "510000000000000000000038": {
+    "assetKey": "COLL-WOMEN-DRESSES-2",
+    "group": "women-dresses",
+    "panel": 1,
+    "primary": "ROS",
+    "secondary": "CRM"
+  },
+  "510000000000000000000039": {
+    "assetKey": "COLL-WOMEN-DRESSES-3",
+    "group": "women-dresses",
+    "panel": 2,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "51000000000000000000003a": {
+    "assetKey": "COLL-WOMEN-DRESSES-4",
+    "group": "women-dresses",
+    "panel": 3,
+    "primary": "LAV",
+    "secondary": "CRM"
+  },
+  "51000000000000000000003b": {
+    "assetKey": "COLL-WOMEN-DRESSES-5",
+    "group": "women-dresses",
+    "panel": 4,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "51000000000000000000003c": {
+    "assetKey": "COLL-WOMEN-DRESSES-6",
+    "group": "women-dresses",
+    "panel": 5,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "51000000000000000000003d": {
+    "assetKey": "COLL-WOMEN-DRESSES-7",
+    "group": "women-dresses",
+    "panel": 6,
+    "primary": "PNK",
+    "secondary": "CRM"
+  },
+  "51000000000000000000003e": {
+    "assetKey": "COLL-WOMEN-DRESSES-8",
+    "group": "women-dresses",
+    "panel": 7,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "51000000000000000000003f": {
+    "assetKey": "COLL-WOMEN-DRESSES-9",
+    "group": "women-dresses",
+    "panel": 8,
+    "primary": "SGE",
+    "secondary": "CRM"
+  },
+  "510000000000000000000040": {
+    "assetKey": "COLL-WOMEN-SKIRTS-1",
+    "group": "women-skirts",
+    "panel": 0,
+    "primary": "WHT",
+    "secondary": "CRM"
+  },
+  "510000000000000000000041": {
+    "assetKey": "COLL-WOMEN-SKIRTS-2",
+    "group": "women-skirts",
+    "panel": 1,
+    "primary": "OLV",
+    "secondary": "CRM"
+  },
+  "510000000000000000000042": {
+    "assetKey": "COLL-WOMEN-SKIRTS-3",
+    "group": "women-skirts",
+    "panel": 2,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "510000000000000000000043": {
+    "assetKey": "COLL-WOMEN-SKIRTS-4",
+    "group": "women-skirts",
+    "panel": 3,
+    "primary": "IND",
+    "secondary": "CRM"
+  },
+  "510000000000000000000044": {
+    "assetKey": "COLL-WOMEN-SKIRTS-5",
+    "group": "women-skirts",
+    "panel": 4,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "510000000000000000000045": {
+    "assetKey": "COLL-WOMEN-SKIRTS-6",
+    "group": "women-skirts",
+    "panel": 5,
+    "primary": "PNK",
+    "secondary": "CRM"
+  },
+  "510000000000000000000046": {
+    "assetKey": "COLL-WOMEN-SKIRTS-7",
+    "group": "women-skirts",
+    "panel": 6,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000047": {
+    "assetKey": "COLL-WOMEN-SKIRTS-8",
+    "group": "women-skirts",
+    "panel": 7,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000048": {
+    "assetKey": "COLL-WOMEN-SKIRTS-9",
+    "group": "women-skirts",
+    "panel": 8,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "510000000000000000000049": {
+    "assetKey": "COLL-WOMEN-TROUSERS-1",
+    "group": "women-trousers",
+    "panel": 0,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "51000000000000000000004a": {
+    "assetKey": "COLL-WOMEN-TROUSERS-2",
+    "group": "women-trousers",
+    "panel": 1,
+    "primary": "IND",
+    "secondary": "CRM"
+  },
+  "51000000000000000000004b": {
+    "assetKey": "COLL-WOMEN-TROUSERS-3",
+    "group": "women-trousers",
+    "panel": 2,
+    "primary": "SGE",
+    "secondary": "CRM"
+  },
+  "51000000000000000000004c": {
+    "assetKey": "COLL-WOMEN-TROUSERS-4",
+    "group": "women-trousers",
+    "panel": 3,
+    "primary": "BLK",
+    "secondary": "CRM"
+  },
+  "51000000000000000000004d": {
+    "assetKey": "COLL-WOMEN-TROUSERS-5",
+    "group": "women-trousers",
+    "panel": 4,
+    "primary": "BEI",
+    "secondary": "CRM"
+  },
+  "51000000000000000000004e": {
+    "assetKey": "COLL-WOMEN-TROUSERS-6",
+    "group": "women-trousers",
+    "panel": 5,
+    "primary": "BLU",
+    "secondary": "CRM"
+  },
+  "51000000000000000000004f": {
+    "assetKey": "COLL-WOMEN-TROUSERS-7",
+    "group": "women-trousers",
+    "panel": 6,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "510000000000000000000050": {
+    "assetKey": "COLL-WOMEN-TROUSERS-8",
+    "group": "women-trousers",
+    "panel": 7,
+    "primary": "GRY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000051": {
+    "assetKey": "COLL-WOMEN-TROUSERS-9",
+    "group": "women-trousers",
+    "panel": 8,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "510000000000000000000052": {
+    "assetKey": "COLL-WOMEN-LAYERS-1",
+    "group": "women-layers",
+    "panel": 0,
+    "primary": "PNK",
+    "secondary": "CRM"
+  },
+  "510000000000000000000053": {
+    "assetKey": "COLL-WOMEN-LAYERS-2",
+    "group": "women-layers",
+    "panel": 1,
+    "primary": "CRM",
+    "secondary": "NVY"
+  },
+  "510000000000000000000054": {
+    "assetKey": "COLL-WOMEN-LAYERS-3",
+    "group": "women-layers",
+    "panel": 2,
+    "primary": "LAV",
+    "secondary": "CRM"
+  },
+  "510000000000000000000055": {
+    "assetKey": "COLL-WOMEN-LAYERS-4",
+    "group": "women-layers",
+    "panel": 3,
+    "primary": "IND",
+    "secondary": "CRM"
+  },
+  "510000000000000000000056": {
+    "assetKey": "COLL-WOMEN-LAYERS-5",
+    "group": "women-layers",
+    "panel": 4,
+    "primary": "SGE",
+    "secondary": "CRM"
+  },
+  "510000000000000000000057": {
+    "assetKey": "COLL-WOMEN-LAYERS-6",
+    "group": "women-layers",
+    "panel": 5,
+    "primary": "BEI",
+    "secondary": "CRM"
+  },
+  "510000000000000000000058": {
+    "assetKey": "COLL-WOMEN-LAYERS-7",
+    "group": "women-layers",
+    "panel": 6,
+    "primary": "NVY",
+    "secondary": "CRM"
+  },
+  "510000000000000000000059": {
+    "assetKey": "COLL-WOMEN-LAYERS-8",
+    "group": "women-layers",
+    "panel": 7,
+    "primary": "BUR",
+    "secondary": "CRM"
+  },
+  "51000000000000000000005a": {
+    "assetKey": "COLL-WOMEN-LAYERS-9",
+    "group": "women-layers",
+    "panel": 8,
+    "primary": "BRN",
+    "secondary": "CRM"
+  },
+  "51000000000000000000005b": {
+    "assetKey": "COLL-ONESIES-HEROES-1",
+    "group": "onesies-heroes",
+    "panel": 0,
+    "primary": "BLU",
+    "secondary": "BLK"
+  },
+  "51000000000000000000005c": {
+    "assetKey": "COLL-ONESIES-HEROES-2",
+    "group": "onesies-heroes",
+    "panel": 1,
+    "primary": "SGE",
+    "secondary": "BLK"
+  },
+  "51000000000000000000005d": {
+    "assetKey": "COLL-ONESIES-HEROES-3",
+    "group": "onesies-heroes",
+    "panel": 2,
+    "primary": "BRN",
+    "secondary": "BLK"
+  },
+  "51000000000000000000005e": {
+    "assetKey": "COLL-ONESIES-HEROES-4",
+    "group": "onesies-heroes",
+    "panel": 3,
+    "primary": "WHT",
+    "secondary": "BLK"
+  },
+  "51000000000000000000005f": {
+    "assetKey": "COLL-ONESIES-HEROES-5",
+    "group": "onesies-heroes",
+    "panel": 4,
+    "primary": "RST",
+    "secondary": "BLK"
+  },
+  "510000000000000000000060": {
+    "assetKey": "COLL-ONESIES-CREATURES-1",
+    "group": "onesies-creatures",
+    "panel": 0,
+    "primary": "BLU",
+    "secondary": "BLK"
+  },
+  "510000000000000000000061": {
+    "assetKey": "COLL-ONESIES-CREATURES-2",
+    "group": "onesies-creatures",
+    "panel": 1,
+    "primary": "CAM",
+    "secondary": "BLK"
+  },
+  "510000000000000000000062": {
+    "assetKey": "COLL-ONESIES-CREATURES-3",
+    "group": "onesies-creatures",
+    "panel": 2,
+    "primary": "WHT",
+    "secondary": "BLK"
+  },
+  "510000000000000000000063": {
+    "assetKey": "COLL-ONESIES-CREATURES-4",
+    "group": "onesies-creatures",
+    "panel": 3,
+    "primary": "BLK",
+    "secondary": "BRN"
+  },
+  "510000000000000000000064": {
+    "assetKey": "COLL-ONESIES-CREATURES-5",
+    "group": "onesies-creatures",
+    "panel": 4,
+    "primary": "GRY",
+    "secondary": "BLK"
+  }
+}

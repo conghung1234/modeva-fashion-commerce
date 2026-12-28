@@ -1,3 +1,4 @@
+import tryOnAtlases from "./try-on-atlases.json";
 // Stable asset keys preserve existing catalogue records; presentation uses the selected brand release.
 export const fashionAsset = "/media/everyday-collection.png";
 export const fashionCredit = "MODEVA / OpenAI imagegen · Everyday collection";
@@ -6,7 +7,7 @@ export const publicAssets: Record<string, { src: string; panel: number }> = {
   "SIM-LINEN-01": { src: fashionAsset, panel: 1 },
   "SIM-COTTON-01": { src: fashionAsset, panel: 2 },
 };
-export const imageAtlases:Record<string,{columns:number;rows:number;cellAspect:number}>={};
+export const imageAtlases:Record<string,{columns:number;rows:number;cellAspect:number}>={...tryOnAtlases};
 for(const key of ["shirts","tees","knitwear","outerwear","trousers","skirts","dresses","denim"]){
  const src=`/media/demo/${key}.png`;imageAtlases[src]={columns:4,rows:2,cellAspect:.75};
  for(let panel=0;panel<8;panel++)publicAssets[`DEMO-${key.toUpperCase()}-${panel+1}`]={src,panel};

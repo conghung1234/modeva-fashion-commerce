@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Ảnh sản phẩm đổi theo màu SKU được chọn, có thêm ảnh người mẫu AI với nhiều tư thế và thumbnail giỏ cùng màu. Đủ160mẫu/318cặp sản phẩm–màu hiện hành; xem [phạm vi, nguồn ảnh và kiểm chứng](docs/09-development/PRODUCT_COLOR_MEDIA.md).
+
 Đã rà thêm khoảng cách form giỏ, size/tên màu ở báo giá, tổng tiền dài, memo nhiều dòng và thông báo đối soát MoMo cho khách.
 
 Khung MoMo tự điều chỉnh theo chiều rộng: QR và thông tin xếp dọc trong giỏ hẹp, hướng dẫn chuyển khoản có thể mở/đóng.

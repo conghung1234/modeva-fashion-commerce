@@ -387,6 +387,21 @@ h1,h2{font-weight:600;letter-spacing:-.04em}em{font-style:normal;font-weight:600
 .cart-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:18px 0}.cart-pay-button{width:100%}
 @media(max-width:480px){.cart-product{grid-template-columns:64px minmax(0,1fr);gap:12px}.cart-thumbnail{width:64px;height:88px}.cart-product h3{font-size:17px}.cart-line-controls{gap:12px}}
 
+/* Product gallery: contain the full model and keep color changes in the same frame. */
+.catalogue-page .product-detail{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.detail-gallery,.detail-copy{min-width:0}
+.detail-gallery .detail-main-image{margin:0 0 16px}
+.detail-main-image .product-image{aspect-ratio:3/4;max-height:680px;overflow:hidden;border-radius:18px;background:#edf3fa}
+.detail-gallery figcaption{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.gallery-credit{display:block;font-size:10px;color:var(--muted)}
+.gallery-thumbnails{display:flex;flex-wrap:wrap;gap:12px}
+.gallery-thumbnails button{display:grid;gap:7px;width:104px;max-width:100%;padding:7px;background:#fff;border:1px solid var(--border);border-radius:12px;cursor:pointer;font:inherit;font-size:11px;color:var(--ink)}
+.gallery-thumbnails button[aria-pressed=true]{border:2px solid var(--primary);padding:6px;background:#f0f6ff}
+.gallery-thumbnails button:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.gallery-thumbnail{display:block;height:104px;position:relative;overflow:hidden;border-radius:7px}
+.gallery-note{font-size:12px;line-height:1.7;color:var(--muted);margin:14px 0 0}
+@media(max-width:600px){.catalogue-page .product-detail{grid-template-columns:minmax(0,1fr);gap:18px}.detail-main-image .product-image{max-height:520px}.detail-copy h1{overflow-wrap:anywhere}}
+
 /* Cart and MoMo review: readable content in narrow panels and long-value states. */
 .cart-page .account-form>fieldset{border:0;padding:0;margin-inline:0}
 .cart-page .account-form .button{width:100%}

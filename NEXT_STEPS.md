@@ -1,3 +1,17 @@
+# Ảnh theo màu và người mẫu AI - 2026-12-28
+
+Mốc đang giao: ảnh đổi theo màu cho mọi mẫu, thêm ảnh mặc và tư thế đa dạng.
+Đã đủ40sheet/160mẫu/318cặp màu thực, giữ asset gốc. Local check187unit/build,
+audit catalogue thật và review component responsive Passed. Chi tiết giới hạn
+và tự rà: [PRODUCT-COLOR-MEDIA-1](docs/09-development/PRODUCT_COLOR_MEDIA.md).
+
+Công bố một commit tính năng sau kiểm tài liệu/staged diff, kiểm CI đúng SHA
+(dự kiến193browser với một case owned mới) và Render Live cùng source rồi kiểm
+online health/ảnh/auth. Receipt công bố ghi riêng, không gán lại bằng chứng cũ.
+Không ghi Atlas, chạy lại nhập tồn, thay quyền/QR/thanh toán hoặc mở backlog.
+
+---
+
 # Rà toàn bộ giỏ hàng và MoMo trên điện thoại/máy tính - 2026-12-28
 
 Chủ website yêu cầu kiểm tra mọi bước và sửa thêm các chỗ chữ dài/bố cục chật.

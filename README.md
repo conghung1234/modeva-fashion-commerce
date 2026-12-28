@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Product photos now follow the selected SKU color, with an additional AI model-worn view and matching cart thumbnails. All160 current products/318 product-color combinations are covered; poses vary between designs. See [media scope, provenance and verification](docs/09-development/PRODUCT_COLOR_MEDIA.md).
+
 The cart and MoMo review also improves narrow form spacing, quote variant labels, large totals, multiline transfer memos and customer reconciliation notices.
 
 The MoMo panel now adapts to its own width, stacks the QR and details in narrow cart sidebars, and keeps transfer instructions expandable.

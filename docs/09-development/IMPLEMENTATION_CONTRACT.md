@@ -1,3 +1,11 @@
+## DEC-166 - Ảnh theo màu và người mẫu AI
+
+Theo yêu cầu chủ website, [PRODUCT-COLOR-MEDIA-1](PRODUCT_COLOR_MEDIA.md) bổ sung
+ảnh mặc từng màu thực của160mẫu, tư thế đa dạng và gallery/thumbnail giỏ theo
+SKU hiện hành. Binding ID+asset chỉ bổ sung trình bày sau publicProduct guard;
+Mongo vẫn là nguồn sản phẩm/SKU. Không đổi model/API/quyền/giá/transaction, không
+write/reset/seed Atlas; ảnh gốc và disclosure giữ nguyên, ảnh AI có nhãn rõ.
+
 ## DEC-165 - Giỏ hàng và thanh toán trong giỏ
 
 Theo yêu cầu chủ website và lựa chọn+10 tồn mô phỏng/variant cho đúng3mẫu hết,

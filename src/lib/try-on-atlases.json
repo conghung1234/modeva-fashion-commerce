@@ -1,0 +1,202 @@
+{
+  "/media/try-on/demo-shirts-primary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-shirts-secondary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-tees-primary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-tees-secondary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-knitwear-primary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-knitwear-secondary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-outerwear-primary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-outerwear-secondary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-trousers-primary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-trousers-secondary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-skirts-primary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-skirts-secondary.webp": {
+    "columns": 4,
+    "rows": 2,
+    "cellAspect": 0.75
+  },
+  "/media/try-on/demo-dresses-primary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/demo-dresses-secondary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/demo-denim-primary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/demo-denim-secondary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-shirts-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-shirts-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-tees-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-tees-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-trousers-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-trousers-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-jackets-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-jackets-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-active-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/men-active-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-blouses-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-blouses-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-dresses-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-dresses-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-skirts-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-skirts-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-trousers-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-trousers-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-layers-primary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/women-layers-secondary.webp": {
+    "columns": 3,
+    "rows": 3,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/onesies-heroes-primary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/onesies-heroes-secondary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/onesies-creatures-primary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  },
+  "/media/try-on/onesies-creatures-secondary.webp": {
+    "columns": 3,
+    "rows": 2,
+    "cellAspect": 0.6666666666666666
+  }
+}
