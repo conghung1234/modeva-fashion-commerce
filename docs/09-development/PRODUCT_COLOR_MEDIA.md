@@ -62,6 +62,15 @@ phải kiểm đúng SHA sau push. Render phải Live đúng cùng commit rồi 
 health/ảnh/publication/auth; không lấy CI/deploy7f49911 làm bằng chứng source mới.
 Receipt riêng ghi kết quả công bố, không sửa hoặc gán lại receipt lịch sử.
 
+Lần công bố c3fd79c: Render dep-dcos8vom7kps739snd7g dừng ở kiểm import runtime
+với ERR_IMPORT_ATTRIBUTE_MISSING cho try-on-atlases.json. Next build đã thành
+công nhưng gói maintenance chạy Node ESM trực tiếp cần `with { type: "json" }`.
+Bản sửa bổ sung thuộc tính cho cả hai import JSON cấu hình ảnh, giữ nguyên bước
+kiểm khởi động. Không thay runtime nghiệp vụ, sửa DB hoặc tái tạo ảnh. Kiểm lại
+build, import graph và CI/Render theo SHA bản sửa; không coi lần build lỗi là Passed.
+Local bản sửa đã đạt lại lint/typecheck187unit/build và import cả hai entry point
+momo-startup/storefront-startup bằng Node ESM (MAINTENANCE_IMPORT_PASSED).
+
 ## Tự rà consumer và phản ví dụ
 
 | Yêu cầu / phản ví dụ | Consumer / kiểm chứng | Kết quả rà |

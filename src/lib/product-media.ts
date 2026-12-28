@@ -1,7 +1,7 @@
 import { publicAssets } from "./assets";
 import type { Product, Sku } from "./catalogue-ui";
 import { colorName } from "./product-colors";
-import productBindings from "./try-on-products.json";
+import productBindings from "./try-on-products.json" with { type: "json" };
 
 type Binding = { assetKey: string; group: string; panel: number; primary: string; secondary: string };
 export type ProductImage = { id: string; src: string; panel: number; alt: string; credit: string; kind: "original" | "model"; colorCode: string | null };
