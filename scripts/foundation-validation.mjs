@@ -56,7 +56,8 @@ for (const folder of ["src", "database", "tests", "public", ".github/workflows",
 files.push("package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".env.example", ".node-version", "next.config.ts", "postcss.config.mjs", "eslint.config.mjs", "tsconfig.json", "vitest.config.ts", "playwright.config.ts", "scripts/db-up.mjs", "scripts/foundation-validation.mjs", "docs/06-system-design/mongo-data-model.json", "designs/design-system/tokens.json");
 files.push(".gitignore", ".gitattributes");
 if (accounts) files.push("playwright.accounts.config.ts", "scripts/accounts-validation.mjs", "docs/04-requirements-specification/access-policy.json", "docs/06-system-design/api/foundation-decisions.json");
-for (const name of ["BeVietnamPro-Regular.ttf", "BeVietnamPro-Medium.ttf", "BeVietnamPro-SemiBold.ttf", "Lora-Variable.ttf"]) files.push(`designs/design-system/assets/fonts/${name}`);
+for (const name of ["BeVietnamPro-Regular.ttf", "BeVietnamPro-Medium.ttf", "BeVietnamPro-SemiBold.ttf", "Lora-Variable.ttf", "Raleway-Variable.ttf", "PlayfairDisplay-Variable.ttf", "PlayfairDisplay-Italic-Variable.ttf", "SplineSansMono-Variable.ttf"]) files.push(`designs/design-system/assets/fonts/${name}`);
+files.push("designs/stitch/assets-manifest.json", "designs/stitch/tokens.json");
 if (catalogue) files.push("scripts/catalogue-validation.mjs");
 if (stock) files.push("scripts/stock-validation.mjs", "playwright.stock.config.ts");
 if (inventory) files.push("scripts/inventory-validation.mjs", "playwright.inventory.config.ts");

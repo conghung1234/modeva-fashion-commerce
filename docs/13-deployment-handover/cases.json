@@ -4527,7 +4527,7 @@
         "title": "Nam and Nu select the matching collection without changing featured products or hero portraits",
         "report": "test-results/showcase-e2e.json",
         "command": "pnpm test:showcase",
-        "bodySha256": "202b47af9d4df952e0e679d4fea8d00f76696938b0090518ab4db8292dcc921a"
+        "bodySha256": "fdfb9a1b91d8c2f3488bd23c4674fcfabf1ece00e562d3af3b99d6e6a18c484d"
       },
       "blockedReason": null,
       "scopeSource": null

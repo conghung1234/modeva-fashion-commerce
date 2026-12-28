@@ -8,14 +8,14 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Đơn giản tinh tế, chuẩn gu mỗi ngày." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Nghệ Thuật Của\s*Sự Tĩnh Lặng/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
   await expect(page.getByText(/459\.000/)).toBeVisible();
   await page.getByRole("link", { name: "Mua sắm ngay" }).click();
   await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham");
   await page.goto("/#bo-suu-tap");
   await expect(page).toHaveURL(/#bo-suu-tap$/);
-  const details = page.locator("details").first();
+  const details = page.locator("#bo-suu-tap details").first();
   await details.locator("summary").click();
   await expect(details).toHaveAttribute("open", "");
   await expect(details.getByText(/Sản phẩm và mức giá mô phỏng/)).toBeVisible();
@@ -26,19 +26,46 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   expect(json).toMatchObject({ status: "ready", simulation: true });
   expect(JSON.stringify(json)).not.toMatch(/mongodb:\/\/|modeva_demo|policyBindings|lookupVerifier/);
   expect((await request.post("/api/health/ready")).status()).toBe(405);
+  await page.getByRole("button", { name: "Mở tìm kiếm", exact: true }).click();
+  await page.getByLabel("Tìm nhanh sản phẩm").fill("linen");
+  await page.getByRole("button", { name: "Tìm kiếm →", exact: true }).click();
+  await expect(page).toHaveURL(/\/dang-nhap\?/);
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham?q=linen");
   expect(errors).toEqual([]);
 });
 
 test("desktop and mobile layout preserve the design system", async ({ page }) => {
   await mkdir(evidence, { recursive: true });
-  for (const width of [320, 390, 768, 1440]) {
+  test.setTimeout(120000);
+  for (const width of [320, 375, 390, 430, 768, 1280, 1366, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
+    // Editorial images are lazy loaded. Exercise the real scroll path before
+    // checking decoded assets rather than forcing eager loading in the product.
+    for (const image of await page.locator("main img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(el => (el as HTMLImageElement).decode());
+    }
+    await page.evaluate(() => window.scrollTo(0,0));
     await expect.poll(() => page.locator("img").evaluateAll((images) => images.every((image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0))).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    if (width === 390 || width === 1440) await page.screenshot({ path: `${evidence}/home-${width}.png`, fullPage: true });
+    await expect(page.locator(".stitch-hero")).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(page.locator(".stitch-header .brand img")).toHaveAttribute("alt", "MODEVA - Fashion & Everyday");
+    if (width < 1024) {
+      await page.getByRole("button", { name: "Mở menu", exact: true }).click();
+      await expect(page.getByRole("navigation", { name: "Menu cửa hàng" })).toBeVisible();
+      await expect(page.getByRole("navigation", { name: "Menu cửa hàng" }).getByRole("link", { name: "Vận hành", exact: true })).toHaveAttribute("href", "/van-hanh");
+      await page.getByRole("button", { name: "Đóng menu", exact: true }).press("Escape");
+      await expect(page.getByRole("navigation", { name: "Menu cửa hàng" })).toBeHidden();
+    }
+    await page.getByRole("button", { name: "Mở tìm kiếm", exact: true }).click();
+    await expect(page.getByRole("search")).toBeVisible();
+    await expect(page.getByLabel("Tìm nhanh sản phẩm")).toBeFocused();
+    await page.getByLabel("Tìm nhanh sản phẩm").press("Escape");
+    await expect(page.getByRole("search")).toBeHidden();
+    await page.screenshot({ path: `${evidence}/home-${width}.png`, fullPage: true });
   }
 });
 
@@ -63,7 +90,7 @@ test("status page queries the API and keyboard navigation has a visible skip lin
   await page.goto("/duong-dan-khong-ton-tai");
   await expect(page.getByRole("heading", { name: "Một lối rẽ khác." })).toBeVisible();
   await page.getByRole("link", { name: "Về trang chủ", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Đơn giản tinh tế, chuẩn gu mỗi ngày." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Nghệ Thuật Của\s*Sự Tĩnh Lặng/ })).toBeVisible();
 });
 
 test("real database outage returns503 without fake catalogue; recovery succeeds", async ({ page, request }) => {

@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { AlertCircle } from "lucide-react";
-import { loadShowcase } from "@/lib/server/showcase";
+import { loadShowcase, type Showcase } from "@/lib/server/showcase";
 import { formatVnd } from "@/lib/money";
 import { FashionImage } from "./fashion-image";
 import { RefreshButton } from "./refresh-button";
 
 export async function CollectionPreview() {
   const showcase = await loadShowcase();
+  return <CollectionPreviewContent showcase={showcase} />;
+}
+
+export function CollectionPreviewContent({ showcase }: { showcase: Showcase }) {
   if (showcase.state === "unavailable") return <div className="collection-message" role="status">
     <AlertCircle size={24} aria-hidden="true" /><h3>Chưa tải được bộ sưu tập</h3>
     <p>Dữ liệu hiện chưa sẵn sàng. Bạn có thể thử tải lại sau.</p><RefreshButton />

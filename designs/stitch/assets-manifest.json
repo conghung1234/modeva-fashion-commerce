@@ -1,0 +1,118 @@
+{
+  "source": "D:/web/GiaoDien01",
+  "screen": {
+    "path": "screen.png",
+    "sha256": "3bb9693436e06b81b1a764d7e1c42b1a2a02fa1772758de4d24ded0dd12d2b01"
+  },
+  "originalAssets": [
+    {
+      "source": "images/image_1.png",
+      "publicPath": "/stitch/image_1.png",
+      "bytes": 1410639,
+      "sha256": "603b13e248d0f51e6ce3e9424321ff71dddfc318b1c453322af37e5ea2ac6a53"
+    },
+    {
+      "source": "images/image_10.png",
+      "publicPath": "/stitch/image_10.png",
+      "bytes": 1427972,
+      "sha256": "682dd89f85a7ea37561db03e83490fbc44859a74270ae470e80e28570c367ff1"
+    },
+    {
+      "source": "images/image_11.png",
+      "publicPath": "/stitch/image_11.png",
+      "bytes": 1462480,
+      "sha256": "fbf30b26b0e579f483888bae664c6f596489233fe899d0b1898d2e16eec22204"
+    },
+    {
+      "source": "images/image_2.png",
+      "publicPath": "/stitch/image_2.png",
+      "bytes": 1383079,
+      "sha256": "c81f52b25f2a4c8e61ae984a189646c6a16aabfa758b6a9dffdc35675e17b6d4"
+    },
+    {
+      "source": "images/image_3.png",
+      "publicPath": "/stitch/image_3.png",
+      "bytes": 1379551,
+      "sha256": "58aab52bd58890264a0cbb86045cfb8408ca63ffb324fde4b51f38af57ab4a83"
+    },
+    {
+      "source": "images/image_4.png",
+      "publicPath": "/stitch/image_4.png",
+      "bytes": 1319870,
+      "sha256": "960a4722818bda765917108de02c99456dfcefc6a9c56daa9c298edf517b49ac"
+    },
+    {
+      "source": "images/image_5.png",
+      "publicPath": "/stitch/image_5.png",
+      "bytes": 1436830,
+      "sha256": "0eadab92be4be18dd14bb76171f5d449f2f9e540f0e79a0d688828a402f51e4c"
+    },
+    {
+      "source": "images/image_6.png",
+      "publicPath": "/stitch/image_6.png",
+      "bytes": 1343146,
+      "sha256": "625638c3af0b2d6bf1641d51510f9bbd86a892e3f0195ce21b4d4efb309d370e"
+    },
+    {
+      "source": "images/image_7.png",
+      "publicPath": "/stitch/image_7.png",
+      "bytes": 1424785,
+      "sha256": "758ae03b2b3e56ce11582e777a4ccb581cebb9621ec348d151a955d3e22327c9"
+    },
+    {
+      "source": "images/image_8.png",
+      "publicPath": "/stitch/image_8.png",
+      "bytes": 1476984,
+      "sha256": "95b3f8353e5b054d8476453def8fbf79f36074956893e28da5325d6c89544e32"
+    },
+    {
+      "source": "images/image_9.png",
+      "publicPath": "/stitch/image_9.png",
+      "bytes": 1562214,
+      "sha256": "bb1e94427f2f773df630ced221de1e2809a19bc16ce70ea19dbf5d8291cbda06"
+    },
+    {
+      "source": "code.html img data:image/jpeg;base64",
+      "publicPath": "/stitch/editorial-coat.jpg",
+      "bytes": 691097,
+      "sha256": "902d4fc30c7da0bae1698a6204f6dd5b3b802fca25485b340e37b44b9097897e"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "PlayfairDisplay-Italic-Variable.ttf",
+      "source": "https://github.com/google/fonts",
+      "sha256": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b"
+    },
+    {
+      "file": "PlayfairDisplay-OFL.txt",
+      "source": "https://github.com/google/fonts",
+      "sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e"
+    },
+    {
+      "file": "PlayfairDisplay-Variable.ttf",
+      "source": "https://github.com/google/fonts",
+      "sha256": "c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6"
+    },
+    {
+      "file": "Raleway-OFL.txt",
+      "source": "https://github.com/google/fonts",
+      "sha256": "7e946cf1171784d1015279e7dc35f827957a6b5d1f1f659ae0c98e5f5e37ed9b"
+    },
+    {
+      "file": "Raleway-Variable.ttf",
+      "source": "https://github.com/google/fonts",
+      "sha256": "8bbcc3eb8275c388f4bcd998832f8a4b943eadbaf6a595205312774b5951aefb"
+    },
+    {
+      "file": "SplineSansMono-OFL.txt",
+      "source": "https://github.com/google/fonts",
+      "sha256": "4abb88162e4c0c5f9fc6c2f15d7085f7b7e27fd89f541a13488e1bcb829bde3f"
+    },
+    {
+      "file": "SplineSansMono-Variable.ttf",
+      "source": "https://github.com/google/fonts",
+      "sha256": "e20c1df32aa2f886e828cfcc81ca5c405d3f3b160990f6b892923e2e449bf525"
+    }
+  ]
+}
