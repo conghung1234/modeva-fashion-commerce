@@ -107,3 +107,7 @@ Vai trò hiện hành: Guest, Customer, SalesStaff, WarehouseStaff, StoreManager
 Tự review kỹ thuật không phải independent QA hay nghiệm thu kinh doanh. Chín blocker ngoài phạm vi kinh doanh của dự án vẫn giữ nguyên; migration giao diện không tuyên bố website đã sẵn sàng thu tiền thật.
 
 Module `brand.tsx` chứa phần liên hệ được giữ nguyên byte-for-byte từ baseline. Header mới dùng lại Brand; footer mới ghép các link khám phá/tài khoản với SiteFooter có sẵn. Khâu duyệt tự động không cho gửi lại module liên hệ, nên phần nội dung liên hệ không được sửa hay gửi lại; vẫn được áp dụng theme CSS chung.
+
+## Sửa sau lần chạy CI 113
+
+Run `52215430577` trên commit `18b918c` đã qua unit/integration nhưng dừng ở kiểm tra alt logo: test dùng dấu gạch ngắn trong khi Brand gốc dùng dấu gạch dài. Giữ Brand nguyên trạng, sửa expectation đúng chuỗi gốc. Nhãn CTA thành viên ở phần footer mới đổi thành “Tham gia MODEVA”, để liên kết “Tạo tài khoản” trong form đăng nhập giữ duy nhất và giữ đúng return URL. Không xóa assertion, không sửa guards/logic giao dịch. Kết quả hồi quy đầy đủ phải theo run CI của commit sửa này; không coi lần chạy dừng là Passed.
