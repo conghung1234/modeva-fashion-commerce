@@ -43,3 +43,28 @@ Không sửa test body/hash hoặc thêm test cho thay đổi trình bày nhỏ 
 SSR component thật + CSS production build kiểm tại320/390/768/1024/1440px: không
 tràn ngang, cột thông tin231..403px, copy button53px cao, mở đủ3 bước hướng dẫn.
 Đây là kiểm tra hiển thị local, chưa phải CI source mới hoặc UAT độc lập.
+
+## Rà giỏ và các trạng thái MoMo - 2026-12-28
+
+| Surface/counterexample quan sát | Xử lý |
+|---|---|
+| Tên sản phẩm dài ở320px bị bó hẹp bởi panel cộng fieldset | Bỏ khung/padding fieldset riêng trong cart-page; giữ nhãn và focus |
+| Tiêu đề quote29px và mã SKU dài chiếm nhiều dòng | Tiêu đề22..26px; hiển thị size/tên màu snapshot |
+| Memo366px nội dung trong ô206px ở320px bị cắt khỏi tầm nhìn | Textarea readonly hai dòng; vẫn select/copy nguyên giá trị |
+| Đối soát lồng panel làm text chỉ190px, notice còn hẹp hơn | Scope class customer status trong momo-panel; bỏ border/padding lồng |
+| Tổng tiền nhiều chữ số ép nhãn hẹp | Cho hàng tổng tiền wrap và canh tiền phải; không cắt/che giá trị |
+
+Đọc lại test cart-browser, checkout-browser và payments-browser: guard/ownership,
+quote consent, immutable snapshot, lost ACK, QR hash/natural size và clipboard
+vẫn giữ nguyên. Không đổi test body/hashes để che sai lệch. Preview tương tác
+component thực có fixture API riêng trong bộ nhớ; chỉ chứng minh client UI, không
+phải test Mongo/financial source. CI mới phải chạy đúng commit sau local review;
+không gán183/303/192 của70ee232 cho source chưa kiểm chứng.
+
+Kết quả rà local sau sửa: 40 tổ hợp trạng thái/kích thước không tràn ngang/nút
+ra ngoài khung; thêm 10 lượt form giao hàng và quote giữ đủ trường/required
+consent. Memo ở320px từ206px hiển thị/366px nội dung thành230px/230px, không
+cuộn ngang/dọc; clipboard khớp tuyệt đối. Text đối soát từ190px thành231px.
+Xóa từng dòng cập nhật tạm tính; xóa hết có empty state và không payment CTA.
+Thao tác preview dùng API fixture trong bộ nhớ, không tuyên bố backend Passed
+từ kết quả này. Kiểm tra mới không thay số liệu/receipt lịch sử.

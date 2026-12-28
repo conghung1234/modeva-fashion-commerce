@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Đã rà thêm khoảng cách form giỏ, size/tên màu ở báo giá, tổng tiền dài, memo nhiều dòng và thông báo đối soát MoMo cho khách.
+
 Khung MoMo tự điều chỉnh theo chiều rộng: QR và thông tin xếp dọc trong giỏ hẹp, hướng dẫn chuyển khoản có thể mở/đóng.
 
 Giỏ hàng có ảnh sản phẩm, tên màu đầy đủ, đơn giá/thành tiền và nút thêm/xóa riêng. Thanh toán MoMo tiếp tục ngay trong giỏ, giữ kiểm tra quyền xem đơn và tồn kho. Xem [phạm vi và kiểm chứng](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).

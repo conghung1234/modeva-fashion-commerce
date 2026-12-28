@@ -386,3 +386,17 @@ h1,h2{font-weight:600;letter-spacing:-.04em}em{font-style:normal;font-weight:600
 .cart-line-controls{display:flex;gap:20px;align-items:end;justify-content:space-between}.cart-line-controls label{max-width:100px}
 .cart-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:18px 0}.cart-pay-button{width:100%}
 @media(max-width:480px){.cart-product{grid-template-columns:64px minmax(0,1fr);gap:12px}.cart-thumbnail{width:64px;height:88px}.cart-product h3{font-size:17px}.cart-line-controls{gap:12px}}
+
+/* Cart and MoMo review: readable content in narrow panels and long-value states. */
+.cart-page .account-form>fieldset{border:0;padding:0;margin-inline:0}
+.cart-page .account-form .button{width:100%}
+.cart-page .cart-summary h2{font-size:clamp(22px,2vw,26px);line-height:1.35}
+.cart-page .quote-totals>div{flex-wrap:wrap;gap:4px 16px}
+.cart-page .quote-totals dt{min-width:0}
+.cart-page .quote-totals dd{max-width:100%;margin-left:auto;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.cart-page .cart-product h3,.cart-payment-layout .cart-product strong{overflow-wrap:anywhere}
+.cart-payment-layout>.panel>.cart-product{padding-block:16px;border-bottom:1px solid var(--border)}
+.momo-layout textarea{display:block;width:100%;max-width:100%;min-height:0;box-sizing:border-box;margin-block:.5rem .75rem;resize:vertical;line-height:1.6;overflow-wrap:anywhere;word-break:break-all}
+.momo-panel>.notice,.momo-panel .momo-review-status .notice{padding:12px 14px}
+.momo-panel>.momo-review-status{padding:16px 0 0;margin-top:16px;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none}
+@media(min-width:600px){.cart-coupon-form>fieldset{grid-template-columns:minmax(0,1fr) auto;align-items:end}.cart-coupon-form .button{grid-column:2;grid-row:1}.cart-coupon-form .form-feedback:empty{display:none}.cart-coupon-form .form-feedback:not(:empty){grid-column:1/-1}}

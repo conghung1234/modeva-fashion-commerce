@@ -1,3 +1,24 @@
+# Rà toàn bộ giỏ hàng và MoMo trên điện thoại/máy tính - 2026-12-28
+
+Chủ website yêu cầu kiểm tra mọi bước và sửa thêm các chỗ chữ dài/bố cục chật.
+Rà component thực trong môi trường giao diện riêng: giỏ có hàng/trống/lỗi, báo giá,
+giao hàng, thanh toán MoMo, đã gửi báo, cần bổ sung, đã đối soát và COD. Dữ liệu
+mẫu và các phản hồi API của preview chỉ nằm trong bộ nhớ, không kết nối Atlas;
+kiểm thử chức năng backend thật dùng owned CI như trước.
+
+Sửa các khung form lồng làm mất chiều ngang, thu tiêu đề tóm tắt, để dòng tiền
+xuống hàng gọn khi hẹp, thay mã SKU dài trong quote bằng size/tên màu của snapshot,
+hiển thị đầy đủ memo bằng ô nhiều dòng, bỏ khung đối soát lồng thừa. Không đổi
+cảnh báo, số tiền, nội dung sao chép, source QR, API hoặc quyền/luồng đối soát.
+[Phạm vi và kiểm chứng](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).
+
+Local đã đạt lint/typecheck,183 unit/build; 40 lượt trạng thái, 10 lượt giao hàng/quote và 5 lượt lỗi mã giảm giá ở năm kích thước không tràn. Memo hiển thị đầy đủ và clipboard khớp; xóa từng dòng/xóa hết hoạt động trong preview. Đây là kiểm tra client với API fixture, chưa thay thế owned CI.
+
+Kiểm tra local, CI đúng commit và Render được ghi riêng sau khi chạy. Bản70ee232
+là baseline đã đạt trước đợt rà này; không dùng kết quả cũ cho source mới.
+
+---
+
 # Thu gọn khung thanh toán MoMo - 2026-12-27
 
 Chủ website gửi ảnh chữ bị ép thành cột dài trong sidebar giỏ hàng. Đã đổi

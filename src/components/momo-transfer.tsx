@@ -31,7 +31,7 @@ export function MomoTransfer({ panel }: { panel: MomoPanel }) {
     <p><strong>{momoTransfer.notice}</strong></p>
     {!report&&<div className="momo-layout"><Image className="momo-qr" src={momoTransfer.image} alt={`Ảnh QR MoMo gốc của ${momoTransfer.recipient}; đơn hiện tại là thử nghiệm, không chuyển tiền thật`} width={1142} height={1249} unoptimized />
       <div><dl><dt>Mã đơn</dt><dd>{panel.orderCode}</dd><dt>Số tiền theo đơn</dt><dd><strong>{formatVnd(panel.amountVnd)}</strong></dd><dt>Người nhận trên ảnh</dt><dd>{momoTransfer.recipient}</dd></dl>
-        <label className="field" htmlFor="momo-memo">Nội dung chuyển khoản</label><input id="momo-memo" readOnly value={panel.memo} onFocus={e => e.target.select()} />
+        <label className="field" htmlFor="momo-memo">Nội dung chuyển khoản</label><textarea id="momo-memo" rows={2} readOnly value={panel.memo} onFocus={e => e.target.select()} />
         <button type="button" className="button button-secondary" onClick={() => void copyMemo()}>Sao chép nội dung</button><p role="status">{copy}</p>
         <details className="momo-help"><summary>Hướng dẫn chuyển khoản</summary><ol><li>Kiểm tra mã đơn, số tiền và tên người nhận trên ảnh.</li><li>Khi cửa hàng tiếp nhận thanh toán thật, dùng ảnh QR gốc và nhập đúng số tiền, nội dung chuyển khoản.</li><li>Gửi thông báo để cửa hàng kiểm tra chứng từ. Không chuyển lại khi chưa rõ kết quả.</li></ol></details>
       </div></div>}

@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+The cart and MoMo review also improves narrow form spacing, quote variant labels, large totals, multiline transfer memos and customer reconciliation notices.
+
 The MoMo panel now adapts to its own width, stacks the QR and details in narrow cart sidebars, and keeps transfer instructions expandable.
 
 Cart now shows product thumbnails, full color names, unit/line totals and separate add/remove actions. Checkout and MoMo payment continue inside the cart, with the existing owned-order and stock guards. See [scope and verification](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).

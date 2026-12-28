@@ -7,6 +7,29 @@
 | Quyết định | DEC-165 / CART-EXPERIENCE-1 |
 | Nguồn | Chủ website yêu cầu tất cả sản phẩm thêm giỏ/thanh toán được, có ảnh/tiền/nút riêng; bỏ “giỏ nháp”; thay mã màu bằng tên đầy đủ |
 
+## Rà đầy đủ giỏ/MoMo trên màn hình nhỏ và lớn - 2026-12-28
+
+Nguồn: chủ website yêu cầu tiếp tục rà và sửa các chỗ chữ dài, bố cục chưa gọn.
+Phạm vi là trình bày hiện có của CART-EXPERIENCE-1, không mở nghiệp vụ tài chính.
+
+- Loại border/padding fieldset dư trong panel giỏ để tên sản phẩm và địa chỉ có
+  đủ chiều ngang; nút form dùng hết chiều rộng. Mã giảm giá xếp input/nút trên
+  cùng hàng khi đủ rộng, giữ thông báo lỗi riêng hàng.
+- Tiêu đề tóm tắt nhỏ hơn; nhãn và số tiền được tách hàng khi không đủ chỗ, không
+  ép nhãn thành cột chữ. Quote dùng size/tên màu từ snapshot thay mã SKU dài.
+- Memo MoMo dùng textarea readonly hai dòng, vẫn chọn/sao chép đúng toàn bộ giá
+  trị gốc; ảnh QR nguyên byte/tỷ lệ, không đổi recipient hoặc nội dung memo.
+- Đối soát khách hàng trong panel MoMo bỏ lớp khung/padding lồng; cảnh báo và lý
+  do dài vẫn đầy đủ. Hàng sản phẩm trong đơn có khoảng cách và đường phân cách.
+
+Rà bằng component thực/CSS production/font Be Vietnam trong preview tương tác
+riêng tại 320/390/768/1024/1440px, cả trước và sau sửa. Các đáp ứng API preview
+là fixture trong bộ nhớ, chỉ dùng kiểm tra hiển thị/tương tác client; không phải
+bằng chứng backend hay giao dịch thật. Owned CI hiện có kiểm cart/quote/checkout,
+QR hash, clipboard, report lost ACK, quyền xem và đối soát. Không thêm test body
+hoặc đổi reviewed binding hash cho thay đổi trình bày này. Không ghi Atlas để
+thử và không chạy lại receipt tồn kho đã duyệt. Kết quả local/CI/Render tách riêng.
+
 ## Thu gọn khung MoMo theo chiều rộng thực tế - 2026-12-27
 
 Theo ảnh lỗi do chủ website gửi, cột QR cố định chiếm gần hết khung thanh toán
