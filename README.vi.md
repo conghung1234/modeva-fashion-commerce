@@ -1,8 +1,6 @@
 # MODEVA — Fashion & Everyday
 
-## Giao diện cửa hàng hiện tại
-
-Website áp dụng thiết kế biên tập GiaoDien01, giữ thương hiệu MODEVA và nguồn sản phẩm, giỏ hàng, thanh toán, MoMo, phân quyền vận hành hiện có. [Checklist chuyển giao diện](UI_MIGRATION_CHECKLIST.md) ghi đủ 40 route, các điều chỉnh có chủ đích, phạm vi kiểm thử và trạng thái xác minh. Font tự host; ảnh gốc và mã băm nằm trong `designs/stitch/assets-manifest.json`. Tài liệu thiết kế cũ tiếp tục được giữ làm lịch sử.
+[Giao diện mới: checklist 40 route](UI_MIGRATION_CHECKLIST.md).
 
 
 Ảnh sản phẩm đổi theo màu SKU được chọn, có thêm ảnh người mẫu AI với nhiều tư thế và thumbnail giỏ cùng màu. Đủ160mẫu/318cặp sản phẩm–màu hiện hành; xem [phạm vi, nguồn ảnh và kiểm chứng](docs/09-development/PRODUCT_COLOR_MEDIA.md).

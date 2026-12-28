@@ -1,8 +1,6 @@
 # MODEVA — Fashion & Everyday
 
-## Current storefront UI
-
-The storefront uses the GiaoDien01 editorial design while keeping MODEVA branding and existing live catalogue, cart, checkout, MoMo and operations contracts. See [UI migration checklist](UI_MIGRATION_CHECKLIST.md) for all 40 routes, deliberate adaptations, validation scope and current verification status. Fonts are self-hosted; original design images and their hashes are recorded in `designs/stitch/assets-manifest.json`. Historical design-system documentation remains available.
+[Current UI: 40-route migration checklist](UI_MIGRATION_CHECKLIST.md).
 
 
 Product photos now follow the selected SKU color, with an additional AI model-worn view and matching cart thumbnails. All160 current products/318 product-color combinations are covered; poses vary between designs. See [media scope, provenance and verification](docs/09-development/PRODUCT_COLOR_MEDIA.md).
