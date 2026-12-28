@@ -111,3 +111,7 @@ Module `brand.tsx` chứa phần liên hệ được giữ nguyên byte-for-byte
 ## Sửa sau lần chạy CI 113
 
 Run `52215430577` trên commit `18b918c` đã qua unit/integration nhưng dừng ở kiểm tra alt logo: test dùng dấu gạch ngắn trong khi Brand gốc dùng dấu gạch dài. Giữ Brand nguyên trạng, sửa expectation đúng chuỗi gốc. Nhãn CTA thành viên ở phần footer mới đổi thành “Tham gia MODEVA”, để liên kết “Tạo tài khoản” trong form đăng nhập giữ duy nhất và giữ đúng return URL. Không xóa assertion, không sửa guards/logic giao dịch. Kết quả hồi quy đầy đủ phải theo run CI của commit sửa này; không coi lần chạy dừng là Passed.
+
+## Sửa tràn tiêu đề đối soát phát hiện bởi CI 114
+
+Run `52231058059` trên `b8adaf6` đã qua 187 unit, 303 integration, trang chủ/tài khoản/giỏ/checkout; dừng ở kiểm tra responsive của hồ sơ MoMo sau khi ghi chứng từ. Đã tái hiện bằng ManualMomoWorkspace thật với fixture bộ nhớ: mã đơn dài trong h1 tràn cột chữ ở 390px. Cho heading và các đoạn chứa mã trong account-main ngắt dòng tự nhiên bằng overflow-wrap; không ẩn overflow của body và không cắt mã. Giữ kiểm thử cũ và tăng lên đủ 8 kích thước, so với clientWidth thực thay vì cả vùng scrollbar; thêm kiểm tra tiêu đề tự vừa cột. Logic tài chính/receipt/recovery không đổi. Local: đã qua đủ 8 chiều rộng, scrollWidth bằng clientWidth và heading không tràn cột; runtime theo run CI của commit sửa. Run dừng không phải Passed.
