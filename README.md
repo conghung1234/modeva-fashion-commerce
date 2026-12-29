@@ -1,3 +1,5 @@
+Homepage spacing now follows a 48/72/96px mobile/tablet/desktop rhythm, with one shared gap at the selection-to-Lookbook divider and in-flow styling captions.
+
 # MODEVA — Fashion & Everyday
 
 The homepage omits featured and onesie preview sections; the full catalogue retains all products.

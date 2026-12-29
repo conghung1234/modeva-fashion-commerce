@@ -1,3 +1,14 @@
+# Cân đối khoảng cách trang chính - 2026-12-29
+
+Theo yêu cầu chủ website, rà điện thoại/máy tính sau khi bỏ hai preview.
+Nhịp phần chính 48px điện thoại,72px tablet,96px desktop; chuyển Nam/Nữ sang
+Lookbook chia đều khoảng cách hai phía đường kẻ, tránh cộng dồn. Chú thích ảnh
+phối đồ trở về luồng bố cục để xuống dòng không chen vào phần tiêu đề kế tiếp.
+Chỉ sửa trình bày trang chính, giữ ảnh, sản phẩm, API và dữ liệu.
+Kiểm tra responsive/build và CI/Render đúng commit được ghi riêng sau khi chạy.
+
+---
+
 # Thu gọn hai mục trên trang chính — 2026-12-29
 
 Chủ website yêu cầu bỏ preview nổi bật và bộ liền thân riêng trên homepage;

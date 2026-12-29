@@ -1,3 +1,5 @@
+Khoảng cách trang chính dùng nhịp 48/72/96px cho điện thoại/tablet/máy tính; Nam/Nữ sang Lookbook có một khoảng chuyển đều, chú thích ảnh phối đồ nằm trong luồng bố cục.
+
 # MODEVA — Fashion & Everyday
 
 Trang chính đã bỏ mục nổi bật và khối bộ liền thân; Bộ sưu tập vẫn giữ đầy đủ sản phẩm.

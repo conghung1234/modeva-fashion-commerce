@@ -1,3 +1,21 @@
+## Cân đối khoảng cách sau khi bỏ preview - 2026-12-29
+
+Yêu cầu chủ website được tiêu thụ tại .stitch-home: nhịp phần chính 48px dưới
+768px,72px từ768–1023px,96px từ1024px. Khoảng Nam/Nữ–Lookbook trước đây
+64+32px mobile,96+64px desktop nay chia đôi cùng một nhịp quanh đường kẻ.
+Các phần ảnh Nam/Nữ, kiến trúc, phối đồ, Lookbook, trang phục và chọn size
+dùng cùng nhịp ở từng kích thước; khung hero, lưới và nội dung giữ nguyên.
+Caption phối đồ nằm trong figure sau khung ảnh3:4, để dòng dài tăng chiều cao
+thực thay vì đè lên khoảng trống cố định.
+
+Tự rà: caption xuống dòng tại320px, lựa chọn Nam/Nữ và divider khi nguồn ready
+hoặc unavailable, không tràn ngang ở320/390/768/1024/1440px. So sánh ảnh thực
+ở điện thoại và desktop; đây là tự rà giao diện, không phải nghiệm thu độc lập.
+Không đổi DB/API, ảnh, phân quyền hoặc phạm vi sản phẩm. Local, CI và Render
+trên source mới được xác nhận riêng; không dùng kết quả commit trước thay thế.
+
+---
+
 ## Cập nhật trang chính — 2026-12-29
 
 Theo yêu cầu mới của chủ website, bỏ mục “Gợi ý nổi bật cho bạn” và khối

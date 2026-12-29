@@ -98,6 +98,7 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--focus); outlin
 .stitch-mobile-menu a { padding:14px 0; border-bottom:1px solid var(--border); font-size:14px; }
 
 /* Homepage composition translated from the original Stitch export. */
+.stitch-home { --home-section-space:96px; }
 .stitch-hero { position:relative; min-height:1024px; display:flex; align-items:flex-end; color:#fff; isolation:isolate; }
 .stitch-hero>img { z-index:-2; }
 .stitch-hero-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(to top,#000e 0%,#0007 45%,#0001 100%); }
@@ -123,8 +124,9 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--focus); outlin
 .stitch-editorial-copy>p:not(.eyebrow):not(.stitch-image-credit) { font-size:16px; line-height:26px; color:var(--muted); margin-bottom:32px; }
 .stitch-editorial-copy .button { margin-top:0; }
 .stitch-style-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:64px; align-items:start; padding-block:128px; }
-.stitch-style-photo { margin:0; position:relative; aspect-ratio:3/4; }
-.stitch-style-photo figcaption { position:absolute; top:100%; margin-top:10px; color:var(--muted); font-size:10px; line-height:1.6; }
+.stitch-style-photo { margin:0; min-width:0; }
+.stitch-style-image { display:block; position:relative; aspect-ratio:3/4; }
+.stitch-style-photo figcaption { color:var(--muted); font-size:10px; line-height:1.6; }
 .stitch-style-copy h2 { font-size:48px; line-height:1.15; margin:12px 0; }
 .stitch-style-copy>p:not(.eyebrow) { color:var(--muted); font-size:14px; line-height:22px; }
 .stitch-style-links { display:grid; gap:16px; border-top:1px solid var(--border); padding-top:32px; margin-top:24px; }
@@ -150,6 +152,12 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--focus); outlin
 .stitch-size-guide { display:grid; grid-template-columns:1fr 1fr; gap:64px; padding-bottom:96px; }
 .stitch-size-guide h2 { font-size:36px; line-height:1.25; margin-top:16px; }
 .stitch-size-guide p:not(.eyebrow) { color:var(--muted); font-size:14px; margin-bottom:24px; }
+
+/* Each transition owns one gap; the Lookbook divider splits it evenly. */
+.stitch-home .stitch-categories,.stitch-home .stitch-editorial-band,.stitch-home .stitch-style-story { padding-block:var(--home-section-space); }
+.stitch-home .collection,.stitch-home .stitch-lookbook,.stitch-home .stitch-size-guide { padding-bottom:var(--home-section-space); }
+.stitch-home .collection-discovery { padding-bottom:calc(var(--home-section-space) / 2); }
+.stitch-home .stitch-section-heading { padding-top:calc(var(--home-section-space) / 2); }
 
 /* The same visual language across auth, account, information and operations. */
 .auth-layout,.register-layout { padding-block:64px 96px; }
@@ -212,6 +220,7 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--focus); outlin
   .site-footer .footer-content { gap:28px; }
 }
 @media(max-width:1023px) {
+  .stitch-home { --home-section-space:72px; }
   .container { width:calc(100% - 48px); }
   .stitch-desktop-nav { display:none; }
   .mobile-menu-toggle { display:inline-flex; justify-self:start; }
@@ -236,6 +245,7 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--focus); outlin
   .site-footer .footer-brand { grid-column:auto; }
 }
 @media(max-width:767px) {
+  .stitch-home { --home-section-space:48px; }
   .stitch-header-actions .header-cart span { display:none; }
   .stitch-header-inner { min-height:80px; gap:8px; }
   .stitch-header .brand { padding:4px; }
@@ -266,7 +276,7 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--focus); outlin
   .stitch-editorial-grid,.stitch-style-story { grid-template-columns:1fr; gap:32px; }
   .stitch-editorial-copy h2,.stitch-style-copy h2 { font-size:32px; line-height:1.2; }
   .stitch-editorial-copy>p:not(.eyebrow):not(.stitch-image-credit) { font-size:14px; line-height:24px; }
-  .stitch-style-story { padding-block:64px; gap:56px; }
+  .stitch-style-story { padding-block:64px; gap:32px; }
   .stitch-style-item { grid-template-columns:56px minmax(0,1fr) 18px; padding:16px; gap:16px; }
   .stitch-style-thumbnail { width:56px; }
   .stitch-style-item strong { font-size:14px; }
