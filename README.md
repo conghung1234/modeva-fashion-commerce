@@ -20,7 +20,7 @@ A fashion commerce and store operations project that connects business analysis 
 
 [Open MODEVA](https://modeva-demo.onrender.com) — Next.js on Render with MongoDB Atlas. The homepage presents the autumn/winter campaign, women's/men's stories, styling, four selection-based recommendations, Lookbook and four curated outfits. The full editorial collection retains all 13 designs. Featured and onesie blocks were removed from the homepage; their products remain in the full collection.
 
-Shopping requires sign-in and returns customers to their requested page. [Shopping navigation](docs/09-development/GATED_SHOPPING_GUIDE.md) · [Accounts](docs/09-development/CUSTOMER_AUTH_GUIDE.md) · [Registration rules](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
+Release verification retries the isolated recovery fixture with fresh connections; see the [recovery guide](docs/13-deployment-handover/BACKUP_RECOVERY_GUIDE.md). Shopping requires sign-in and returns customers to their requested page. [Shopping navigation](docs/09-development/GATED_SHOPPING_GUIDE.md) · [Accounts](docs/09-development/CUSTOMER_AUTH_GUIDE.md) · [Registration rules](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
 
 AI-image, reference-price and trial-payment disclosures remain visible. The site is not open for real sales or payments. Seven [information and policy pages](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) cover shopping, delivery, sizing/exchanges and privacy.
 

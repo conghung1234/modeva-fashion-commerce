@@ -20,7 +20,7 @@ Dự án thương mại thời trang và vận hành cửa hàng, nối phân t�
 
 [Mở MODEVA](https://modeva-demo.onrender.com) — Next.js trên Render, dữ liệu MongoDB Atlas. Trang chính gồm chiến dịch Thu Đông, cảm hứng Nam/Nữ, phối đồ, bốn gợi ý theo lựa chọn, Lookbook và bốn thiết kế tuyển chọn. Bộ sưu tập vẫn giữ đủ 13 mẫu Lookbook. Hai khối nổi bật và bộ liền thân đã bỏ khỏi trang chính; sản phẩm vẫn còn trong Bộ sưu tập.
 
-Trang mua sắm yêu cầu đăng nhập và đưa khách trở lại trang vừa chọn. [Điều hướng và đăng nhập](docs/09-development/GATED_SHOPPING_GUIDE.md) · [Tài khoản](docs/09-development/CUSTOMER_AUTH_GUIDE.md) · [Quy tắc đăng ký](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
+Kiểm tra phát hành dùng kết nối mới khi thử lại fixture phục hồi riêng; xem [hướng dẫn phục hồi](docs/13-deployment-handover/BACKUP_RECOVERY_GUIDE.md). Trang mua sắm yêu cầu đăng nhập và đưa khách trở lại trang vừa chọn. [Điều hướng và đăng nhập](docs/09-development/GATED_SHOPPING_GUIDE.md) · [Tài khoản](docs/09-development/CUSTOMER_AUTH_GUIDE.md) · [Quy tắc đăng ký](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
 
 Giữ công khai ảnh AI, giá tham khảo và thanh toán thử nghiệm; chưa mở bán hoặc thu tiền thật. Bảy trang [thông tin và chính sách](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) có hướng dẫn mua hàng, giao hàng, chọn/đổi size và bảo mật.
 

@@ -1,3 +1,14 @@
+# Điểm tiếp tục xác minh sáu chỉnh sửa - 2026-12-29
+
+Giao diện `59910d4` đã Live và rà ảnh Nữ/font/logo/footer/responsive online.
+CI hai lượt lỗi bootstrap Docker recovery trước regression; sửa kết nối mới
+mỗi lần thử và kiểm đúng `rs_recovery`, giữ nguyên isolation/restore gates.
+Công bố một commit sửa CI, xác minh full CI đúng SHA và Render Live; ghi receipt
+riêng, không dùng run lỗi hoặc kết quả lịch sử thay kết quả mới. Giữ dữ liệu
+Atlas và không tự mở thêm backlog. Chi tiết hiện hành ở đầu PROGRESS.md.
+
+---
+
 # Cân đối khoảng cách trang chính - 2026-12-29
 
 Theo yêu cầu chủ website, rà điện thoại/máy tính sau khi bỏ hai preview.

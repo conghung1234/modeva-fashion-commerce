@@ -1,3 +1,27 @@
+# Tiếp tục xác minh giao diện và sửa khởi động CI - 2026-12-29
+
+Sáu chỉnh sửa giao diện đã công bố ở `59910d4`; Render deployment
+`dep-dcpj8mvb9u1s738i34k0` Live đúng SHA. Đã xem bốn ảnh người mẫu Nữ,
+logo trong suốt, font, footer và bốn mẫu Lookbook trên website; năm kích thước
+320/390/768/1024/1440px không tràn ngang. Chuyển Nam/Nữ và đường xem tất cả
+đồ nữ giữ categoryId khi chuyển đăng nhập. Không ghi dữ liệu Atlas.
+
+CI application `52447542556` hai lần dừng trước regression với
+`RECOVERY_REPLICA_SET_NOT_READY`; documentation CI `52447542592` Passed.
+Driver giữ topology đã đóng sau lần kết nối đầu thất bại, trong khi vòng chờ
+cũ chỉ gọi command trên cùng client. Sửa riêng fixture Docker phục hồi:
+client mới mỗi lượt, bootstrap direct connection trước khi có replica set,
+chỉ nhận primary của `rs_recovery`, đóng mọi client và giữ nguyên cleanup
+theo nhãn sở hữu. Không đổi runtime website hoặc kiểm tra dữ liệu phục hồi.
+
+Local đạt typecheck, lint, 194 unit tests; kiểm tài liệu ghi riêng.
+Bốn unit regression kiểm lỗi connect/hello, initiation/election, sai set và
+hết lượt; CI/Render của commit sửa phải xác minh riêng sau công bố.
+Kiểm tra phân trang với tài khoản online còn chờ; browser CI có hành trình
+ba trang, reload trang cuối và Previous về đúng trang 2/1.
+
+---
+
 # Cân đối khoảng cách trang chính - 2026-12-29
 
 Theo yêu cầu chủ website, rà điện thoại/máy tính sau khi bỏ hai preview.

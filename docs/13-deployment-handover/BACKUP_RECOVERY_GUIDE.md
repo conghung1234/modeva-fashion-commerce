@@ -35,3 +35,15 @@ Tách thời gian tạo backup, thời điểm recovery point, thời gian resto
 Chỉ đổi app MONGODB_DB/URI sang target verified khi writers vẫn dừng; giữ original DB read-only phục vụ đối soát. Runtime secrets phải lấy từ secret manager, cân nhắc rotate/session invalidation; không tự execute pending bank/carrier/refund intents sau restore. Deploy image/asset cùng release, kiểm source hash và hiện trạng công việc/unknown. Nếu rollback, trở lại DB/image phù hợp theo decision có nguồn; không “hợp nhất” hai DB phát sinh ghi bằng copy đè.
 
 Tham khảo chính thức: [mongodump](https://www.mongodb.com/docs/database-tools/mongodump/), [mongorestore](https://www.mongodb.com/docs/database-tools/mongorestore/). Bounded archive hiện64MiB, không backup toàn bộ server/admin/local, không oplog/PITR, không auto adoption/import dữ liệu ngoài24collections. Dataset lớn hoặc yêu cầu live writes cần phương án provider backup/restore mới được kiểm chứng trước áp dụng.
+## Recovery fixture startup correction - 2026-12-29
+
+The release gate creates an owned Docker replica set on loopback port 27019.
+Each readiness attempt now creates and closes a fresh MongoClient so an initial
+connection failure cannot leave later attempts polling a closed topology.
+Bootstrap uses direct connection without a replica-set requirement until
+initiation, then accepts only a writable primary reporting `rs_recovery`.
+A different set fails immediately; an unelected set still fails the bounded
+readiness gate. Ownership-label checks, restore verification and cleanup remain
+required. This fixture does not connect to Atlas. Four focused unit regressions
+cover connection/hello recovery, initiation/election, wrong identity and timeout.
+Exact-commit CI supplies the actual Docker/restore/browser result separately.
