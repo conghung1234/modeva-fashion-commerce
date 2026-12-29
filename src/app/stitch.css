@@ -5,6 +5,8 @@
 #trang-phuc-trong-anh .product-image { aspect-ratio:3/4; }
 #trang-phuc-trong-anh h3 { margin-top:16px; line-height:1.6; }
 #trang-phuc-trong-anh .catalogue-grid { row-gap:40px; }
+.stitch-home .editorial-preview-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media(max-width:1023px) { .stitch-home .editorial-preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 :root {
   --canvas:#FBF9F6; --surface:#fff; --paper:#FBF9F6; --ink:#1B1C1A;
   --muted:#685D4D; --border:#CBC6BD; --sand:#F5F3F0; --primary:#000;
@@ -206,6 +208,8 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--focus); outlin
 .footer-member>a { font-size:12px; white-space:nowrap; }
 .site-footer .footer-bottom { display:flex; justify-content:space-between; gap:32px; padding-block:24px; margin-top:0; }
 .footer-copyright,.site-footer .footer-disclosure { font-size:10px; line-height:18px; color:var(--muted); margin:0; }
+.site-footer .footer-copyright-row { border-top:1px solid var(--border); padding-block:20px; text-align:center; }
+.site-footer .footer-copyright-row .footer-copyright { font-size:11px; }
 
 @media(min-width:1600px) { .stitch-hero { min-height:1080px; } }
 @media(min-width:1024px) { .stitch-mobile-menu { display:none!important; } }

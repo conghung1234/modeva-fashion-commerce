@@ -19,5 +19,5 @@ export function SiteFooter() {
     <section className="footer-hours" aria-labelledby="footer-hours-title"><h2 id="footer-hours-title">Giờ mở cửa</h2><div className="footer-details">
       {storeContact.hours.map(hours => <p key={hours.days}><Clock size={20} strokeWidth={1.75} aria-hidden="true" /><span>{hours.days}: <span className="opening-time">{hours.time}</span></span></p>)}
     </div></section>
-  </div><div className="container footer-bottom"><p className="footer-disclosure">Ảnh AI minh họa · Giá tham khảo.<br />Chức năng đặt hàng đang được thử nghiệm; chưa mở bán và không thu tiền thật.</p></div></footer>;
+  </div><div className="container footer-bottom"><p className="footer-disclosure">Ảnh AI minh họa · Giá tham khảo.<br />Chức năng đặt hàng đang được thử nghiệm; chưa mở bán và không thu tiền thật.</p></div><div className="container footer-copyright-row"><p className="footer-copyright">Copyright © 2026 MODEVA. All rights reserved.</p></div></footer>;
 }

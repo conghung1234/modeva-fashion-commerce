@@ -1,3 +1,28 @@
+## Tuyển chọn Lookbook và bản quyền footer — 2026-12-29
+
+Theo yêu cầu chủ website, đổi tên "Trang phục trong ảnh" thành "Tuyển chọn từ
+Lookbook" và giảm13 thẻ xuống4 mẫu đại diện: sơ mi trắng/quần cát nữ, suit nam
+màu than, đầm taupe và trench coat nam. Các ảnh khác nhau, gồm hai mẫu Nam/hai Nữ.
+Desktop từ1024px hiển thị một hàng4 cột; dưới1024px là lưới2 cột. Nút "Xem toàn
+bộ Lookbook" giữ tìm kiếm /san-pham?q=lookbook và cơ chế đăng nhập hiện hành.
+
+Đây là giới hạn preview tại consumer EditorialCollection, không cắt danh sách
+editorialProducts gốc13 mẫu hoặc sửa catalogue/API/DB/giá/tồn/media. Chỉ bốn
+mẫu được đọc qua publicProduct hiện hành; lỗi nguồn vẫn báo cập nhật và không
+thay bằng thẻ/giá hardcode. Tên mới áp dụng cả trạng thái ready và unavailable;
+loading copy dùng "Đang tải tuyển chọn Lookbook…". Anchor kỹ thuật cũ giữ ổn định.
+
+Tự rà phản ví dụ: bốn thẻ trên trang chính không được làm mất chín mẫu còn lại
+trong cửa hàng; link xem toàn bộ phải giữ lọc Lookbook sau đăng nhập; tiêu đề
+dài không gây tràn ngang ở320/390/768/1024/1440px. Rà build, unit hiện có, browser
+ready/unavailable và đối chiếu catalogue thật; CI/Render đúng SHA ghi riêng.
+Theo yêu cầu bổ sung cùng đợt, cuối SiteFooter hiển thị một dòng "Copyright ©
+2026 MODEVA. All rights reserved." ở hàng riêng, căn giữa, dùng chung mọi trang.
+Giữ nguyên thông tin liên hệ và disclosure. Kiểm tra dòng này không tràn trên
+màn hình hẹp. Các mục bên dưới là lịch sử, được yêu cầu mới thay thế ở preview.
+
+---
+
 ## Cân đối khoảng cách sau khi bỏ preview - 2026-12-29
 
 Yêu cầu chủ website được tiêu thụ tại .stitch-home: nhịp phần chính 48px dưới
