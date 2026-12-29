@@ -4500,7 +4500,7 @@
         "AC-016"
       ],
       "module": "showcase",
-      "scenario": "Nam and Nu select the matching collection without changing featured products or hero portraits",
+      "scenario": "Nam and Nu select matching collections while removed homepage previews stay absent",
       "preconditions": [
         "Node/pnpm ghim; Mongo replica set local; chạy đầy đủ suite với owned generated DB và setup/teardown, không dùng DB demo của người dùng.",
         "Danh mục Nam/Nữ; featured/hero hiện hành"
@@ -4514,7 +4514,7 @@
       "expected": [
         "Gợi ý đúng collection",
         "không suy giới tính hồ sơ",
-        "hero/featured giữ nguyên"
+        "Hero giữ nguyên; không hiện khối nổi bật/bộ liền thân trên homepage"
       ],
       "priority": "P2",
       "techniques": [
@@ -4524,10 +4524,10 @@
       "binding": {
         "kind": "playwright",
         "file": "tests/showcase-browser/showcase.spec.ts",
-        "title": "Nam and Nu select the matching collection without changing featured products or hero portraits",
+        "title": "Nam and Nu select matching collections while removed homepage previews stay absent",
         "report": "test-results/showcase-e2e.json",
         "command": "pnpm test:showcase",
-        "bodySha256": "fdfb9a1b91d8c2f3488bd23c4674fcfabf1ece00e562d3af3b99d6e6a18c484d"
+        "bodySha256": "d5c7baa410c63104202c67fea3c1c329e9e933f58073bdcf634c037f6e5b36fa"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -4555,7 +4555,8 @@
       "data": "10 bộ liền thân unisex; variants và media có nguồn; fixture/payload cụ thể nằm trong test và setup đã được source-hash kiểm cùng đợt chạy.",
       "expected": [
         "Đủ10 bộ nối áo xuống quần;4SKU/mẫu",
-        "category membership đúng"
+        "category membership đúng",
+        "Liên kết chân trang mở tìm bộ liền thân trong cửa hàng, đủ 10 kết quả"
       ],
       "priority": "P2",
       "techniques": [
@@ -4568,7 +4569,7 @@
         "title": "ten original costumes are connected onesies with real variants and shared collection membership",
         "report": "test-results/showcase-e2e.json",
         "command": "pnpm test:showcase",
-        "bodySha256": "b679a9ab58c66714ad03bbb6762be1d0b6cf951f712c86d5ad61ba8b75827ddd"
+        "bodySha256": "9aff7dddb44ad53057d540673039cb413da1fe304b9b6376815c36df402c9f10"
       },
       "blockedReason": null,
       "scopeSource": null

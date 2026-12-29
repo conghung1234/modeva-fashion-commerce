@@ -1,3 +1,14 @@
+# Thu gọn hai mục trên trang chính — 2026-12-29
+
+Chủ website yêu cầu bỏ preview nổi bật và bộ liền thân riêng trên homepage;
+Bộ sưu tập /san-pham vẫn hiển thị toàn bộ sản phẩm. Đã bỏ hai khối, giữ Nam/Nữ
+và chuyển link chân trang sang lọc bộ liền thân trong cửa hàng. Không đổi dữ
+liệu, API, giá/tồn, ảnh hay quyền. [Phạm vi hiện hành](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
+Điều chỉnh browser assertions theo yêu cầu mới và kiểm sản phẩm còn trong
+catalogue; hoàn tất local, công bố một commit rồi xác minh CI/Render đúng SHA.
+
+---
+
 # Trang phục giao diện, nền ngà và font tiếng Việt — 2026-12-29
 
 Chủ đã duyệt Python đổi riêng nền và giá/tồn mô phỏng 10 mỗi size M/L.

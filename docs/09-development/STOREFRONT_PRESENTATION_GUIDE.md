@@ -1,3 +1,23 @@
+## Cập nhật trang chính — 2026-12-29
+
+Theo yêu cầu mới của chủ website, bỏ mục “Gợi ý nổi bật cho bạn” và khối
+“Bộ liền thân độc lạ” khỏi trang chính. Giữ “Khám phá theo lựa chọn” Nam/Nữ,
+lookbook, trang phục trong ảnh và các mục khác. Đây là thay đổi trình bày;
+không xoá/ẩn sản phẩm trong catalogue, không đổi SKU, giá, tồn hay API.
+Nút Bộ sưu tập vẫn mở /san-pham với cơ chế đăng nhập hiện hành. Liên kết
+bộ liền thân ở chân trang mở tìm kiếm “liền thân” trong cửa hàng thay cho
+anchor đã bỏ. Các phần Prompt 4 bên dưới là phạm vi lịch sử, được yêu cầu
+mới này thay thế riêng ở hai khối trang chính.
+
+Tự rà: bỏ preview không được retire sản phẩm; bỏ anchor không được để link
+chết; bộ chọn Nam/Nữ vẫn có bốn mẫu. Browser assertions kiểm hai khối vắng
+mặt, sản phẩm cũ còn trên API, cả mười bộ liền thân còn trong danh mục và
+trang cửa hàng. Các kiểm tra outage/khôi phục, login, responsive, disclosure
+và nguồn dữ liệu tiếp tục được giữ. Không chạy seed/reset/restore Atlas.
+Kiểm tra local và CI/Render trên commit công bố được ghi riêng.
+
+---
+
 # Trang chủ và lời văn dành cho khách hàng
 
 | Thuộc tính | Giá trị |

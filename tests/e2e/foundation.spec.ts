@@ -9,16 +9,17 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Nghệ Thuật Của\s*Sự Tĩnh Lặng/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
-  await expect(page.getByText(/459\.000/)).toBeVisible();
+  await expect(page.locator("#bo-suu-tap, .novelty-collection")).toHaveCount(0);
+  const catalogue = await request.get("/api/v1/catalogue/products?q=linen");
+  expect(catalogue.status()).toBe(200);
+  const linen = (await catalogue.json()).data.items.find((p: {id:string})=>p.id==="200000000000000000000001");
+  expect(linen.name).toBe("Sơ mi linen phom thoải mái");
+  expect(linen.skus.some((s:{priceVnd:string})=>s.priceVnd==="459000")).toBe(true);
+  expect(linen.description).toMatch(/Sản phẩm và mức giá mô phỏng/);
   await page.getByRole("link", { name: "Mua sắm ngay" }).click();
   await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham");
-  await page.goto("/#bo-suu-tap");
-  await expect(page).toHaveURL(/#bo-suu-tap$/);
-  const details = page.locator("#bo-suu-tap details").first();
-  await details.locator("summary").click();
-  await expect(details).toHaveAttribute("open", "");
-  await expect(details.getByText(/Sản phẩm và mức giá mô phỏng/)).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo")).toContainText("chưa mở bán và không thu tiền thật");
   const ready = await request.get("/api/health/ready");
   expect(ready.status()).toBe(200);
   expect(ready.headers()["cache-control"]).toBe("no-store");
@@ -40,7 +41,8 @@ test("desktop and mobile layout preserve the design system", async ({ page }) =>
   for (const width of [320, 375, 390, 430, 768, 1280, 1366, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Nghệ Thuật Của\s*Sự Tĩnh Lặng/ })).toBeVisible();
+    await expect(page.locator("#bo-suu-tap, .novelty-collection")).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);
     // Editorial images are lazy loaded. Exercise the real scroll path before
     // checking decoded assets rather than forcing eager loading in the product.
@@ -103,7 +105,8 @@ test("real database outage returns503 without fake catalogue; recovery succeeds"
     await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/trang-thai");
     await page.screenshot({ path: `${evidence}/status-unavailable.png`, fullPage: true });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Chưa tải được bộ sưu tập" })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("Chưa tải được gợi ý. Vui lòng thử lại.", {exact:true})).toBeVisible({ timeout: 15000 });
+    expect((await request.get("/api/v1/catalogue/products")).status()).toBeGreaterThanOrEqual(500);
     await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toHaveCount(0);
     await page.goto("/thong-tin/returns");
     await expect(page.getByRole("heading", { name: "Chưa tải được bản thông tin hiện hành", exact: true })).toBeVisible();
@@ -113,7 +116,11 @@ test("real database outage returns503 without fake catalogue; recovery succeeds"
   }
   await expect.poll(async () => (await request.get("/api/health/ready")).status(), { timeout: 20000 }).toBe(200);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Sơ mi linen phom thoải mái" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Nghệ Thuật Của\s*Sự Tĩnh Lặng/ })).toBeVisible();
+    await expect(page.locator("#bo-suu-tap, .novelty-collection")).toHaveCount(0);
+  const recovered = await request.get("/api/v1/catalogue/products?q=linen");
+  expect(recovered.status()).toBe(200);
+  expect((await recovered.json()).data.items.some((p:{id:string})=>p.id==="200000000000000000000001")).toBe(true);
   await page.goto("/thong-tin/returns");
   await expect(page.locator(".information-article")).toContainText("30 ngày kể từ ngày nhận hàng");
 });

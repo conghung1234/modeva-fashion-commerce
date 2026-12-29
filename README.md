@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+The homepage omits featured and onesie preview sections; the full catalogue retains all products.
+
 Editorial outfits have 13 catalogue entries with explicit garment descriptions and owner-approved simulated prices/stock. Studio backgrounds use warm ivory; self-hosted Be Vietnam Pro/Lora support Vietnamese. [Scope and validation](docs/09-development/EDITORIAL_CATALOGUE.md).
 
 Guides: [product colour imagery](docs/09-development/PRODUCT_COLOR_MEDIA.md), [cart and checkout](docs/09-development/CART_CHECKOUT_EXPERIENCE.md), [manual MoMo reconciliation](docs/09-development/MOMO_CONFIRMATION_GUIDE.md), [storefront handover](docs/09-development/STOREFRONT_HANDOVER.md).

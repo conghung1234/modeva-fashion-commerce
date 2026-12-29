@@ -1,5 +1,7 @@
 # MODEVA — Fashion & Everyday
 
+Trang chính đã bỏ mục nổi bật và khối bộ liền thân; Bộ sưu tập vẫn giữ đầy đủ sản phẩm.
+
 Trang phục trong ảnh giao diện được bổ sung thành 13 mẫu, ghi rõ các món bán kèm, giá/tồn mô phỏng do chủ duyệt. Nền studio đổi sang ngà ấm; font Be Vietnam Pro/Lora hỗ trợ tiếng Việt. [Phạm vi và kiểm chứng](docs/09-development/EDITORIAL_CATALOGUE.md).
 
 Hướng dẫn: [ảnh theo màu](docs/09-development/PRODUCT_COLOR_MEDIA.md), [giỏ hàng và thanh toán](docs/09-development/CART_CHECKOUT_EXPERIENCE.md), [đối soát MoMo](docs/09-development/MOMO_CONFIRMATION_GUIDE.md), [bàn giao cửa hàng](docs/09-development/STOREFRONT_HANDOVER.md).
