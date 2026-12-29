@@ -15,6 +15,9 @@ chỉ nhận primary của `rs_recovery`, đóng mọi client và giữ nguyên 
 theo nhãn sở hữu. Không đổi runtime website hoặc kiểm tra dữ liệu phục hồi.
 
 Local đạt typecheck, lint, 194 unit tests; kiểm tài liệu ghi riêng.
+Discovery xác nhận tám ca showcase, gồm ca phân trang mới; bộ tổng hợp còn
+đếm bảy nên đồng bộ expected thành tám, giữ chặn failed/skipped/flaky.
+Bản sửa gate nối tiếp riêng sau commit đã công bố, không viết lại lịch sử.
 Bốn unit regression kiểm lỗi connect/hello, initiation/election, sai set và
 hết lượt; CI/Render của commit sửa phải xác minh riêng sau công bố.
 Kiểm tra phân trang với tài khoản online còn chờ; browser CI có hành trình
