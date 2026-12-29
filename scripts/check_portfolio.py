@@ -30,8 +30,26 @@ for visual in manifest['visuals']:
     assert digest == visual['sha256'], visual['path']
     if '/evidence/' in visual['path']:
         assert receipt_hashes.get(visual['path']) == digest, 'Runtime image lacks matching receipt'
+    if '/screenshots/' in visual['path']:
+        assert 'captureReceipt' in visual, 'Live screenshot lacks capture provenance'
+        receipt_path = (root / visual['captureReceipt']).resolve()
+        assert receipt_path.is_relative_to(root), 'Capture receipt must stay in repository'
+        capture = json.loads(receipt_path.read_text(encoding='utf-8'))
+        assert capture['kind'] == 'live-public-storefront'
+        assert capture['sourceUrl'] == 'https://modeva-demo.onrender.com/'
+        assert re.fullmatch(r'[0-9a-f]{40}', capture['sourceCommit'])
+        assert capture['sourceCommit'] == visual['sourceCommit']
+        image = capture['screenshots'][visual['path']]
+        assert image['sha256'] == digest and image['bytes'] == path.stat().st_size
+        assert image['width'] > 0 and image['height'] > 0
+        assert image['viewport']['width'] >= image['width']
+        assert image['viewport']['height'] >= image['height']
+        for filename in manifest['readmes']:
+            assert f"]({visual['path']})" in (root / filename).read_text(encoding='utf-8')
     if path.suffix == '.png':
         assert path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
+    if path.suffix == '.jpg':
+        assert path.read_bytes().startswith(b'\xff\xd8\xff')
     if path.suffix == '.svg':
         assert '<svg' in path.read_text(encoding='utf-8')
 

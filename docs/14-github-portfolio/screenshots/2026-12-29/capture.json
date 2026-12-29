@@ -1,0 +1,53 @@
+{
+  "kind": "live-public-storefront",
+  "capturedAt": "2026-12-29T03:23:18.906970+00:00",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "sourceUrl": "https://modeva-demo.onrender.com/",
+  "sourceCommit": "89b17354bea26735534ade68ebf451e68f052aec",
+  "renderDeployId": "dep-dcphp7mq1p3s73eibnt0",
+  "method": "CUA browser screenshot JPEG bytes; viewport capture, no pixel editing or generated replacement",
+  "session": "Anonymous public storefront; no customer account or private desktop content",
+  "checks": {
+    "fontsLoaded": true,
+    "heroImageLoaded": true,
+    "lookbookImagesLoaded": true,
+    "selectionPreviewCards": 4,
+    "removedHomepageBlocks": 0
+  },
+  "limitations": "Presentation capture only; AI fashion artwork and simulated prices remain disclosed. Not business acceptance or proof of physical stock. Historical dashboard uses its own Phase13 fixture evidence.",
+  "screenshots": {
+    "docs/14-github-portfolio/screenshots/2026-12-29/home-desktop.jpg": {
+      "sha256": "11137d760c484b38f8917c840107c1b677a49d55deaedbb81a6742a0e61eb850",
+      "bytes": 105374,
+      "width": 1425,
+      "height": 990,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Desktop homepage hero"
+    },
+    "docs/14-github-portfolio/screenshots/2026-12-29/home-mobile.jpg": {
+      "sha256": "c14c869b468348312a3e66ff988dc1f529c61e3d7ed058632a77bf2b27c15f5b",
+      "bytes": 36145,
+      "width": 375,
+      "height": 811,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "subject": "Mobile homepage hero"
+    },
+    "docs/14-github-portfolio/screenshots/2026-12-29/home-lookbook.jpg": {
+      "sha256": "cf3bd9c1b97aa3a7de3456f0b750cbac0d1511f3657042f6827735afe60ad069",
+      "bytes": 141918,
+      "width": 1425,
+      "height": 990,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Lookbook section with public shopping links"
+    }
+  }
+}

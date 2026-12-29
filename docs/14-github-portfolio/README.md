@@ -1,3 +1,12 @@
+## Cập nhật ảnh giới thiệu — 2026-12-29
+
+Hai README hiện dùng giao diện website89b1735, ba ảnh mới desktop/mobile/Lookbook
+và mô tả mua sắm hiện hành. [Receipt ảnh](screenshots/2026-12-29/capture.json)
+và [phân biệt bằng chứng mới/lịch sử](EVIDENCE_GUIDE.md) đi kèm manifest10visuals.
+Các mốc Phase14 dưới đây giữ nguyên theo lịch sử; không phải kết quả source mới.
+
+---
+
 # MODEVA — GitHub Portfolio
 
 | Thuộc tính | Giá trị |

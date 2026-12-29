@@ -50,8 +50,24 @@
   "visuals": [
     {
       "kind": "storefront",
-      "path": "docs/09-development/evidence/phase13/container-home-1440.png",
-      "sha256": "37b12f1630e33de521539232e30c1d976978cf372c94d17ef7d2d934e2ae5f1a"
+      "path": "docs/14-github-portfolio/screenshots/2026-12-29/home-desktop.jpg",
+      "sha256": "11137d760c484b38f8917c840107c1b677a49d55deaedbb81a6742a0e61eb850",
+      "captureReceipt": "docs/14-github-portfolio/screenshots/2026-12-29/capture.json",
+      "sourceCommit": "89b17354bea26735534ade68ebf451e68f052aec"
+    },
+    {
+      "kind": "storefront-mobile",
+      "path": "docs/14-github-portfolio/screenshots/2026-12-29/home-mobile.jpg",
+      "sha256": "c14c869b468348312a3e66ff988dc1f529c61e3d7ed058632a77bf2b27c15f5b",
+      "captureReceipt": "docs/14-github-portfolio/screenshots/2026-12-29/capture.json",
+      "sourceCommit": "89b17354bea26735534ade68ebf451e68f052aec"
+    },
+    {
+      "kind": "storefront-lookbook",
+      "path": "docs/14-github-portfolio/screenshots/2026-12-29/home-lookbook.jpg",
+      "sha256": "cf3bd9c1b97aa3a7de3456f0b750cbac0d1511f3657042f6827735afe60ad069",
+      "captureReceipt": "docs/14-github-portfolio/screenshots/2026-12-29/capture.json",
+      "sourceCommit": "89b17354bea26735534ade68ebf451e68f052aec"
     },
     {
       "kind": "dashboard",

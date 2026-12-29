@@ -1,16 +1,12 @@
-Homepage spacing now follows a 48/72/96px mobile/tablet/desktop rhythm, with one shared gap at the selection-to-Lookbook divider and in-flow styling captions.
-
 # MODEVA — Fashion & Everyday
-
-The homepage omits featured and onesie preview sections; the full catalogue retains all products.
-
-Editorial outfits have 13 catalogue entries with explicit garment descriptions and owner-approved simulated prices/stock. Studio backgrounds use warm ivory; self-hosted Be Vietnam Pro/Lora support Vietnamese. [Scope and validation](docs/09-development/EDITORIAL_CATALOGUE.md).
-
-Guides: [product colour imagery](docs/09-development/PRODUCT_COLOR_MEDIA.md), [cart and checkout](docs/09-development/CART_CHECKOUT_EXPERIENCE.md), [manual MoMo reconciliation](docs/09-development/MOMO_CONFIRMATION_GUIDE.md), [storefront handover](docs/09-development/STOREFRONT_HANDOVER.md).
 
 ![MODEVA logo](designs/brand/logo-selected.png)
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Documentation hub](docs/14-github-portfolio/README.md) · [Live website](https://modeva-demo.onrender.com)
+
+Fashion, styling inspiration and a connected shopping experience with MODEVA.
+
+![MODEVA — desktop homepage](docs/14-github-portfolio/screenshots/2026-12-29/home-desktop.jpg)
 
 <a id="overview"></a>
 
@@ -22,13 +18,11 @@ A fashion commerce and store operations project that connects business analysis 
 
 ## Live demo
 
-[Open MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; the owner supplied a successful Live deployment. The hosted origin configuration has been corrected and customer registration/sign-in checked online. Technical administrators can inspect aggregate account activity; see [scope, validation and remaining limits](docs/09-development/CUSTOMER_AUTH_GUIDE.md). Browsing is the public entry point; no working public staff credentials or real payment integration are claimed.
+[Open MODEVA](https://modeva-demo.onrender.com) — Next.js on Render with MongoDB Atlas. The homepage presents the autumn/winter campaign, women's/men's stories, styling, four selection-based recommendations, Lookbook and 13 editorial outfits. Featured and onesie blocks were removed from the homepage; their products remain in the full collection.
 
-Shopping pages and cart/checkout now require a current account. Sign-in returns to the requested internal page and keeps eligible shopping choices; see the [navigation contract and verification limits](docs/09-development/GATED_SHOPPING_GUIDE.md).
+Shopping requires sign-in and returns customers to their requested page. [Shopping navigation](docs/09-development/GATED_SHOPPING_GUIDE.md) · [Accounts](docs/09-development/CUSTOMER_AUTH_GUIDE.md) · [Registration rules](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
 
-The homepage now previews up to four featured products and four choices per men’s/women’s collection, with links to the full catalogue. Customer copy is clearer while keeping the trial-payment and not-open-for-sale disclosures; see the [presentation contract and validation limits](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
-
-Seven public information pages now cover MODEVA, contact, shopping, delivery, size exchanges, trial payments and privacy. They preserve existing publications, use the owner-approved 30-day size-exchange conditions when no publication exists, and explain current feature limits. See the [content contract](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) and [reference scope](docs/09-development/STOREFRONT_INFORMATION_SOURCES.md).
+AI-image, reference-price and trial-payment disclosures remain visible. The site is not open for real sales or payments. Seven [information and policy pages](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) cover shopping, delivery, sizing/exchanges and privacy.
 
 <a id="business-problem"></a>
 
@@ -136,21 +130,29 @@ The ERD is a conceptual view; MongoDB uses the [canonical 24-collection model](d
 
 ## UI/UX preview
 
-Selected white/blue identity; native garment colours; responsive collection filters. [Wireframes](designs/wireframes/customer-purchase/README.md) · [interactive prototype sources](designs/prototypes/README.md) · [selected reference](designs/brand/interface-selected.png).
+Warm ivory surfaces, dark typography, fashion imagery and Vietnamese-capable Be Vietnam Pro/Lora fonts. Homepage spacing adapts to mobile and desktop; original garment colours are preserved. [Presentation scope](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md) · [Editorial outfits](docs/09-development/EDITORIAL_CATALOGUE.md) · [Colour imagery](docs/09-development/PRODUCT_COLOR_MEDIA.md).
+
+[Wireframes](designs/wireframes/customer-purchase/README.md) · [Prototype sources](designs/prototypes/README.md) · [Historical design reference](designs/brand/interface-selected.png).
 
 <a id="website-screenshots"></a>
 
 ## Website screenshots
 
-Actual HTTPS container run; seeded simulated data, not a design mockup or a live-site screenshot. [Mobile](docs/09-development/evidence/phase13/container-home-390.png) · [collection](docs/09-development/evidence/phase13/showcase/women-1440.png).
+Captured from the public live website on 29 December 2026, interface source `89b1735`. The desktop homepage is shown above; mobile and Lookbook appear below. [Capture source, dimensions and hashes](docs/14-github-portfolio/screenshots/2026-12-29/capture.json). These images show presentation, not shopping acceptance; products/prices remain within the trial scope.
 
-<details open><summary>Storefront / Trang chủ</summary>
+<details><summary>Mobile · 390px</summary>
 
-
-![Actual MODEVA runtime](docs/09-development/evidence/phase13/container-home-1440.png)
-
+![Mobile homepage](docs/14-github-portfolio/screenshots/2026-12-29/home-mobile.jpg)
 
 </details>
+
+<details open><summary>Lookbook · 1440px</summary>
+
+![Live Lookbook section](docs/14-github-portfolio/screenshots/2026-12-29/home-lookbook.jpg)
+
+</details>
+
+The [historical container screenshot](docs/09-development/evidence/phase13/container-home-1440.png) remains available separately.
 
 <a id="dashboard"></a>
 
@@ -193,7 +195,7 @@ Open an artifact directly; [repository map](docs/14-github-portfolio/REPOSITORY_
 
 ## Testing summary
 
-Last fully verified release evidence: **92 unit / 284 integration / 170 browser tests**, six HTTPS container check groups; 141 QA cases Passed / nine Blocked and 14/15 simulated UAT journeys Passed. [Exact-source CI 30e225d](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51063479331). Later auto-deploy CI e8ce730 passed application QA but failed the container smoke gate; it is not a green release. [Current checks](https://github.com/conghung1234/modeva-fashion-commerce/actions).
+Interface source `89b1735`: **189 unit / 306 integration / 193 browser tests**, six container check groups; QA hard gate Passed, 141 cases Passed and nine business cases Blocked. [Exact-source CI](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/52434347420). This evidence belongs to that source, not business acceptance. [Current checks](https://github.com/conghung1234/modeva-fashion-commerce/actions) verify subsequent documentation updates separately.
 
 <a id="installation"></a>
 
@@ -205,7 +207,7 @@ Use the pinned Node/pnpm versions and Docker Desktop. Follow [installation](docs
 
 ## Demo instructions
 
-Public visitors can browse the live catalogue. For a new, owned local environment follow the [catalogue setup](docs/10-demo-data/SHOWCASE_GUIDE.md) or [full transaction dataset](docs/10-demo-data/TRANSACTION_DATA_SPEC.md); credentials are generated privately, never published in README. Full dataset: 160 products, 638 SKUs, 300 simulated orders. [Customer manual](docs/13-deployment-handover/USER_MANUAL_CUSTOMER.md).
+Open the homepage, choose Collection and register/sign in to explore products. Do not use real money. For a new, owned local environment follow the [catalogue setup](docs/10-demo-data/SHOWCASE_GUIDE.md) or [historical transaction dataset](docs/10-demo-data/TRANSACTION_DATA_SPEC.md); credentials are generated privately and never published. [Customer manual](docs/13-deployment-handover/USER_MANUAL_CUSTOMER.md).
 
 <a id="lessons"></a>
 
@@ -217,7 +219,7 @@ A readable state is not proof of an economic event. Unknown money stays unknown;
 
 ## Future roadmap
 
-Phase 14 presents existing work. Phase 15 exports and Phase 16 CV/interview materials wait for the owner; Phase 17 final audit is still ahead. Requested storefront/account/policy/MoMo-QR improvements remain unimplemented and paused. Native exchange, load and offsite recovery also remain open. [Next steps](NEXT_STEPS.md).
+Customer experience remains the owner's priority. Storefront, account, policy, QR and manual MoMo reconciliation improvements have [documented scope](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Document exports and CV/interview work remain paused. Native exchanges, load validation and offsite recovery remain open. [Next steps](NEXT_STEPS.md).
 
 <a id="ai"></a>
 

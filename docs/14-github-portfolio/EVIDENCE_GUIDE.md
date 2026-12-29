@@ -1,3 +1,39 @@
+## Ảnh giới thiệu hiện tại — 2026-12-29
+
+README hiện dùng ảnh chụp trực tiếp website công khai, giao diện source
+`89b17354bea26735534ade68ebf451e68f052aec`, Render deploy
+`dep-dcphp7mq1p3s73eibnt0`. [CI của source giao diện](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/52434347420)
+đạt189unit/306integration/193browser và6 nhóm container. Bằng chứng này thuộc
+source đó; CI cho bản tài liệu được theo dõi riêng. Không đổi website hoặc Atlas
+để chụp ảnh; không đăng nhập tài khoản khách hoặc chụp màn hình riêng tư.
+
+| Ảnh hiện tại | CSS viewport | Pixel JPEG lưu |
+|---|---|---|
+| [Trang chủ máy tính](screenshots/2026-12-29/home-desktop.jpg) | 1440×1000 | 1425×990 |
+| [Trang chủ điện thoại](screenshots/2026-12-29/home-mobile.jpg) | 390×844 | 375×811 |
+| [Lookbook](screenshots/2026-12-29/home-lookbook.jpg) | 1440×1000 | 1425×990 |
+
+[Receipt mới](screenshots/2026-12-29/capture.json) ghi nguồn, ngày chụp, viewport,
+kích thước JPEG thực, bytes và SHA256. Đây là nguyên byte ảnh chụp CUA, không
+chỉnh pixel hoặc dùng ảnh sinh thay screenshot. Khác biệt viewport/pixel do
+đầu ra chụp của trình duyệt được ghi rõ, không gán kích thước CSS cho ảnh.
+Font/ảnh đã tải, Nam/Nữ có4 thẻ, hai khối đã bỏ không còn trong DOM khi chụp.
+Ảnh không chứng minh tồn vật lý, thanh toán thật hay nghiệm thu kinh doanh.
+
+Tự rà: README không còn mô tả featured hiện hành; khách cần đăng nhập để vào
+mua sắm; ảnh mới phân biệt với dashboard fixture cũ. Checker kiểm hash, bytes,
+nguồn commit và việc cả hai README tham chiếu đủ ảnh mới. Receipt sai commit
+phải bị từ chối. Các hash/receipt/screenshot Phase13 và nội dung lịch sử bên
+dưới được giữ nguyên. Các lỗi origin, backlog và trạng thái deploy trong phần
+Phase14 bên dưới là lịch sử, không phải mô tả trạng thái hiện hành; tham khảo
+[tài khoản](../09-development/CUSTOMER_AUTH_GUIDE.md),
+[giao diện](../09-development/STOREFRONT_PRESENTATION_GUIDE.md) và
+[đối soát MoMo](../09-development/MOMO_CONFIRMATION_GUIDE.md).
+
+---
+
+## Lịch sử bằng chứng Phase14 — 2026-12-22
+
 # Cách đọc bằng chứng và giới hạn
 
 | Thuộc tính | Giá trị |

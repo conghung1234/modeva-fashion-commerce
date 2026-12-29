@@ -1,16 +1,12 @@
-Khoảng cách trang chính dùng nhịp 48/72/96px cho điện thoại/tablet/máy tính; Nam/Nữ sang Lookbook có một khoảng chuyển đều, chú thích ảnh phối đồ nằm trong luồng bố cục.
-
 # MODEVA — Fashion & Everyday
-
-Trang chính đã bỏ mục nổi bật và khối bộ liền thân; Bộ sưu tập vẫn giữ đầy đủ sản phẩm.
-
-Trang phục trong ảnh giao diện được bổ sung thành 13 mẫu, ghi rõ các món bán kèm, giá/tồn mô phỏng do chủ duyệt. Nền studio đổi sang ngà ấm; font Be Vietnam Pro/Lora hỗ trợ tiếng Việt. [Phạm vi và kiểm chứng](docs/09-development/EDITORIAL_CATALOGUE.md).
-
-Hướng dẫn: [ảnh theo màu](docs/09-development/PRODUCT_COLOR_MEDIA.md), [giỏ hàng và thanh toán](docs/09-development/CART_CHECKOUT_EXPERIENCE.md), [đối soát MoMo](docs/09-development/MOMO_CONFIRMATION_GUIDE.md), [bàn giao cửa hàng](docs/09-development/STOREFRONT_HANDOVER.md).
 
 ![MODEVA logo](designs/brand/logo-selected.png)
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Documentation hub](docs/14-github-portfolio/README.md) · [Live website](https://modeva-demo.onrender.com)
+
+Thời trang, cảm hứng phối đồ và trải nghiệm mua sắm cùng MODEVA.
+
+![MODEVA — trang chủ máy tính](docs/14-github-portfolio/screenshots/2026-12-29/home-desktop.jpg)
 
 <a id="overview"></a>
 
@@ -22,13 +18,11 @@ Dự án thương mại thời trang và vận hành cửa hàng, nối phân t�
 
 ## Website online
 
-[Mở MODEVA](https://modeva-demo.onrender.com). Render Docker + Atlas; chủ tài khoản đã cung cấp ảnh triển khai Live thành công. Đã sửa cấu hình origin và kiểm tra đăng ký/đăng nhập khách hàng online. Bổ sung thống kê tài khoản cho quản trị kỹ thuật; xem [phạm vi, kiểm chứng và giới hạn còn lại](docs/09-development/CUSTOMER_AUTH_GUIDE.md). Có thể bắt đầu bằng xem sản phẩm; không công bố tài khoản nhân viên hoặc tuyên bố đã tích hợp thanh toán thật.
+[Mở MODEVA](https://modeva-demo.onrender.com) — Next.js trên Render, dữ liệu MongoDB Atlas. Trang chính gồm chiến dịch Thu Đông, cảm hứng Nam/Nữ, phối đồ, bốn gợi ý theo lựa chọn, Lookbook và 13 trang phục trong ảnh. Hai khối nổi bật và bộ liền thân đã bỏ khỏi trang chính; sản phẩm vẫn còn trong Bộ sưu tập.
 
-Trang mua sắm và giỏ/checkout yêu cầu đăng nhập; đăng nhập xong trở lại trang nội bộ vừa chọn và giữ lựa chọn khi có thể. Xem [contract và giới hạn kiểm chứng](docs/09-development/GATED_SHOPPING_GUIDE.md).
+Trang mua sắm yêu cầu đăng nhập và đưa khách trở lại trang vừa chọn. [Điều hướng và đăng nhập](docs/09-development/GATED_SHOPPING_GUIDE.md) · [Tài khoản](docs/09-development/CUSTOMER_AUTH_GUIDE.md) · [Quy tắc đăng ký](docs/09-development/AUTH_CREDENTIAL_POLICY.md).
 
-Trang chủ hiển thị tối đa4 sản phẩm nổi bật và4 gợi ý theo lựa chọn Nam/Nữ, giữ nút xem toàn bộ. Lời văn khách hàng được làm gọn, vẫn công bố thanh toán thử nghiệm và chưa mở bán; xem [contract hiển thị và giới hạn kiểm chứng](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md).
-
-Mục Thông tin & chính sách có7 bài công khai, giữ bản đã công bố và bổ sung điều kiện đổi size30 ngày chủ website đã duyệt khi chưa có publication. Nội dung mô tả đúng giới hạn mua hàng, thanh toán thử nghiệm và dữ liệu cá nhân; xem [contract](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) và [phạm vi tham khảo](docs/09-development/STOREFRONT_INFORMATION_SOURCES.md).
+Giữ công khai ảnh AI, giá tham khảo và thanh toán thử nghiệm; chưa mở bán hoặc thu tiền thật. Bảy trang [thông tin và chính sách](docs/09-development/STOREFRONT_INFORMATION_GUIDE.md) có hướng dẫn mua hàng, giao hàng, chọn/đổi size và bảo mật.
 
 <a id="business-problem"></a>
 
@@ -136,21 +130,29 @@ ERD là góc nhìn khái niệm; MongoDB dùng [model chuẩn24collections](docs
 
 ## Xem UI/UX
 
-Nhận diện trắng/xanh, giữ màu quần áo, lựa chọn bộ sưu tập responsive. [Wireframes](designs/wireframes/customer-purchase/README.md) · [nguồn prototype tương tác](designs/prototypes/README.md) · [ảnh tham chiếu đã chọn](designs/brand/interface-selected.png).
+Nền ngà ấm, chữ đen, ảnh thời trang và font Be Vietnam Pro/Lora hỗ trợ tiếng Việt. Khoảng cách trang chính được cân đối cho điện thoại và máy tính; màu trang phục giữ nguyên. [Phạm vi giao diện](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md) · [Trang phục trong ảnh](docs/09-development/EDITORIAL_CATALOGUE.md) · [Ảnh theo màu](docs/09-development/PRODUCT_COLOR_MEDIA.md).
+
+[Wireframes](designs/wireframes/customer-purchase/README.md) · [Nguồn prototype](designs/prototypes/README.md) · [Tham chiếu thiết kế lịch sử](designs/brand/interface-selected.png).
 
 <a id="website-screenshots"></a>
 
 ## Ảnh website
 
-Ảnh chạy HTTPS container thực, dữ liệu mô phỏng; không phải mockup hoặc ảnh chụp website online. [Mobile](docs/09-development/evidence/phase13/container-home-390.png) · [bộ sưu tập](docs/09-development/evidence/phase13/showcase/women-1440.png).
+Ảnh chụp trực tiếp website công khai ngày 29/12/2026, giao diện source `89b1735`. Ảnh máy tính ở đầu README; bên dưới là điện thoại và Lookbook. [Nguồn, kích thước và mã kiểm tra ảnh](docs/14-github-portfolio/screenshots/2026-12-29/capture.json). Ảnh giao diện không thay thế nghiệm thu mua sắm; sản phẩm/giá vẫn theo phạm vi thử nghiệm.
 
-<details open><summary>Storefront / Trang chủ</summary>
+<details><summary>Điện thoại · 390px</summary>
 
-
-![Actual MODEVA runtime](docs/09-development/evidence/phase13/container-home-1440.png)
-
+![Trang chủ điện thoại](docs/14-github-portfolio/screenshots/2026-12-29/home-mobile.jpg)
 
 </details>
+
+<details open><summary>Lookbook · 1440px</summary>
+
+![Lookbook trên website hiện tại](docs/14-github-portfolio/screenshots/2026-12-29/home-lookbook.jpg)
+
+</details>
+
+[Ảnh container lịch sử](docs/09-development/evidence/phase13/container-home-1440.png) được giữ riêng, không dùng làm ảnh giao diện hiện tại.
 
 <a id="dashboard"></a>
 
@@ -193,7 +195,7 @@ Mở trực tiếp tài liệu; [bản đồ repository](docs/14-github-portfoli
 
 ## Tóm tắt kiểm thử
 
-Bằng chứng release đầy đủ gần nhất: **92unit /284integration /170browser**, sáu nhómHTTPS container;141TC Passed/9Blocked và14/15luồng UAT mô phỏng Passed. [CI đúng source30e225d](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/51063479331). CI auto-deploy e8ce730 sau đó đạt QA ứng dụng nhưng lỗi gate container smoke; không phải release xanh. [CI hiện hành](https://github.com/conghung1234/modeva-fashion-commerce/actions).
+Source giao diện `89b1735`: **189 unit / 306 integration / 193 browser**, sáu nhóm kiểm tra container; QA hard gate Passed, 141 ca Passed và chín ca nghiệp vụ Blocked. [CI đúng source](https://github.com/conghung1234/modeva-fashion-commerce/actions/runs/52434347420). Đây là bằng chứng cho source đó, không phải nghiệm thu kinh doanh. [CI hiện hành](https://github.com/conghung1234/modeva-fashion-commerce/actions) kiểm tra bản cập nhật tài liệu riêng.
 
 <a id="installation"></a>
 
@@ -205,7 +207,7 @@ Dùng Node/pnpm đã ghim và Docker Desktop. Làm theo [cài đặt](docs/13-de
 
 ## Hướng dẫn demo
 
-Khách có thể xem catalogue online. Môi trường local mới thuộc quyền sở hữu dùng [hướng dẫn catalogue](docs/10-demo-data/SHOWCASE_GUIDE.md) hoặc [bộ dữ liệu giao dịch](docs/10-demo-data/TRANSACTION_DATA_SPEC.md); tài khoản sinh riêng, không đăng mật khẩu trong README. Bộ đầy đủ:160sản phẩm/638SKU/300đơn mô phỏng. [Hướng dẫn khách](docs/13-deployment-handover/USER_MANUAL_CUSTOMER.md).
+Mở trang chủ, chọn Bộ sưu tập và đăng ký/đăng nhập để khám phá sản phẩm. Không dùng tiền thật. Môi trường local mới thuộc quyền sở hữu dùng [hướng dẫn catalogue](docs/10-demo-data/SHOWCASE_GUIDE.md) hoặc [bộ dữ liệu giao dịch lịch sử](docs/10-demo-data/TRANSACTION_DATA_SPEC.md); tài khoản sinh riêng, không công khai mật khẩu. [Hướng dẫn khách](docs/13-deployment-handover/USER_MANUAL_CUSTOMER.md).
 
 <a id="lessons"></a>
 
@@ -217,7 +219,7 @@ Trạng thái hiển thị không chứng minh tác động kinh tế. Tiền ch
 
 ## Hướng phát triển
 
-Phase14 trình bày công việc đã có. Phase15 xuất tài liệu, Phase16 CV/phỏng vấn chờ chủ dự án; Phase17 tổng kiểm vẫn chưa làm. Các cải tiến trang chủ/tài khoản/chính sách/QR đã được triển khai theo Prompt1–7; đối soát MoMo thủ công có hướng dẫn DEC-164 riêng. Đổi hàng trực tiếp, load và khôi phục offsite còn mở. [Bước tiếp](NEXT_STEPS.md).
+Ưu tiên trải nghiệm khách hàng theo yêu cầu chủ website. Trang chủ, tài khoản, chính sách, QR và đối soát MoMo thủ công đã có [hướng dẫn phạm vi](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Xuất tài liệu, CV/phỏng vấn tiếp tục tạm hoãn; đổi hàng trực tiếp, load và khôi phục offsite vẫn là các mục còn mở. [Bước tiếp](NEXT_STEPS.md).
 
 <a id="ai"></a>
 

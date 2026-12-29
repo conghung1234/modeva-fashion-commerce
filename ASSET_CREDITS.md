@@ -10,7 +10,7 @@ The selected logo and UI reference were supplied by the project owner. Fashion a
 - [Runtime screenshots and source boundaries](docs/14-github-portfolio/EVIDENCE_GUIDE.md)
 - [Portfolio image hashes](docs/14-github-portfolio/portfolio-map.json)
 
-Screenshots depict actual local/CI application runs with simulated data. Design diagrams are labelled as design previews and link to editable sources. This index does not grant rights beyond the source licences or claim that AI artwork proves physical product availability. Personal credentials, backups and deployment account screenshots are not portfolio assets.
+Screenshots include actual local/CI runs with simulated data and dated captures of the public live storefront; each retains its own source receipt. Design diagrams are labelled as design previews and link to editable sources. This index does not grant rights beyond the source licences or claim that AI artwork proves physical product availability. Personal credentials, backups and deployment account screenshots are not portfolio assets.
 # Nền ngà và trang phục Stitch — 2026-12-29
 
 Owner-authorized Python background recolouring covers 61 studio sheets. Original
@@ -19,3 +19,11 @@ files remain unchanged; source/output hashes are in
 images now illustrate 13 explicitly described catalogue outfits, with separate
 credit `MODEVA / owner-supplied Stitch AI imagery` and rights reference
 `MODEVA-STITCH-OWNER-20261229`; see [scope](docs/09-development/EDITORIAL_CATALOGUE.md).
+
+## Current README screenshots — 2026-12-29
+
+Desktop, mobile and Lookbook images are unchanged JPEG bytes captured from the
+public MODEVA website, interface source89b1735. They contain the existing
+owner-authorized AI fashion artwork, not new generated product photography.
+[Capture metadata and hashes](docs/14-github-portfolio/screenshots/2026-12-29/capture.json)
+distinguish these images from historical Phase13 local/CI evidence.
