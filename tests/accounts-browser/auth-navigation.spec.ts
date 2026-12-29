@@ -57,7 +57,10 @@ test("login retains query and fragment destinations, rejects external redirects 
 test("expired sessions preserve the chosen SKU and quantity without adding or ordering automatically",async({page})=>{
   await page.goto(`/san-pham/${product}`);await signIn(page);await expect(page).toHaveURL(`${origin}/san-pham/${product}`);
   await page.getByRole("button",{name:"M / Kem",exact:true}).click();await page.getByLabel("Số lượng sản phẩm",{exact:true}).fill("3");
-  const target=new URL(page.url()).pathname+new URL(page.url()).search;
+  const target=`/san-pham/${product}?sku=${sku}&qty=3`;
+  // Wait for the input handler's history update before expiring the session
+  // instead of sampling a URL that may still contain the previous quantity.
+  await expect(page).toHaveURL(origin+target);
   const before=await ownedDatabase(async db=>({carts:await db.collection("carts").countDocuments(),orders:await db.collection("orders").countDocuments()}));
   await expire(page);await page.getByRole("button",{name:"Thêm vào giỏ",exact:true}).click();await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe(target);await expect(page.getByText(/Phiên đăng nhập đã hết hạn/)).toBeVisible();
   await signIn(page);await expect(page).toHaveURL(origin+target);await expect(page.getByRole("button",{name:"M / Kem",exact:true})).toHaveAttribute("aria-pressed","true");await expect(page.getByLabel("Số lượng sản phẩm",{exact:true})).toHaveValue("3");
