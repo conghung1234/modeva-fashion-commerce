@@ -1,22 +1,8 @@
 # MODEVA — Fashion & Everyday
 
-[Giao diện mới: checklist 40 route](UI_MIGRATION_CHECKLIST.md).
+Trang phục trong ảnh giao diện được bổ sung thành 13 mẫu, ghi rõ các món bán kèm, giá/tồn mô phỏng do chủ duyệt. Nền studio đổi sang ngà ấm; font Be Vietnam Pro/Lora hỗ trợ tiếng Việt. [Phạm vi và kiểm chứng](docs/09-development/EDITORIAL_CATALOGUE.md).
 
-
-Ảnh sản phẩm đổi theo màu SKU được chọn, có thêm ảnh người mẫu AI với nhiều tư thế và thumbnail giỏ cùng màu. Đủ160mẫu/318cặp sản phẩm–màu hiện hành; xem [phạm vi, nguồn ảnh và kiểm chứng](docs/09-development/PRODUCT_COLOR_MEDIA.md).
-
-Đã rà thêm khoảng cách form giỏ, size/tên màu ở báo giá, tổng tiền dài, memo nhiều dòng và thông báo đối soát MoMo cho khách.
-
-Khung MoMo tự điều chỉnh theo chiều rộng: QR và thông tin xếp dọc trong giỏ hẹp, hướng dẫn chuyển khoản có thể mở/đóng.
-
-Giỏ hàng có ảnh sản phẩm, tên màu đầy đủ, đơn giá/thành tiền và nút thêm/xóa riêng. Thanh toán MoMo tiếp tục ngay trong giỏ, giữ kiểm tra quyền xem đơn và tồn kho. Xem [phạm vi và kiểm chứng](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).
-
-Đối soát MoMo thủ công có người được chủ cửa hàng chỉ định riêng, chứng từ sao kê riêng tư, chống trùng và tra lại thao tác sau mất mạng. Không ghi vào sổ thanh toán mô phỏng hoặc tự hoàn tất đơn. Xem [cài đặt, giới hạn tài chính và kiểm thử](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Kích hoạt tài khoản, CI và Render được xác minh riêng theo commit công bố; không suy tính xác thực ngân hàng hoặc tiền thật từ kết quả test.
-
-
-Phạm vi kiểm thử Prompt7, quyền truy cập và phần tài chính còn chờ được ghi trong [bàn giao website](docs/09-development/STOREFRONT_HANDOVER.md).
-
-Đã thêm QR MoMo gốc của chủ cửa hàng, nội dung dễ sao chép và thông báo chuyển khoản một lần/đơn có audit. Đơn vẫn là thử nghiệm: không chuyển tiền thật. Đối soát thủ công đã có trong MOMO-MANUAL-1; sổ thanh toán và đơn mô phỏng tiếp tục được giữ riêng.
+Hướng dẫn: [ảnh theo màu](docs/09-development/PRODUCT_COLOR_MEDIA.md), [giỏ hàng và thanh toán](docs/09-development/CART_CHECKOUT_EXPERIENCE.md), [đối soát MoMo](docs/09-development/MOMO_CONFIRMATION_GUIDE.md), [bàn giao cửa hàng](docs/09-development/STOREFRONT_HANDOVER.md).
 
 ![MODEVA logo](designs/brand/logo-selected.png)
 

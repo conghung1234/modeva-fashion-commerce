@@ -5,6 +5,7 @@ import { mutate, objectId, checkVersion, operationView } from "./account-service
 import * as inputs from "./catalogue-input";
 import { storeId } from "./common";
 import { publicAssets, fashionCredit, fashionRights } from "../src/lib/assets";
+import { editorialProducts, editorialCredit, editorialRights } from "../src/lib/editorial-catalogue";
 
 export const assetRights = fashionRights;
 export const assetCredit = fashionCredit;
@@ -15,7 +16,7 @@ export async function catalogueAccess(db: Db, a: Actor, write = false, s?: Clien
 }
 function base(d: Document) { return { id: d._id.toHexString() as string, version: d.version.toString() as string, name: String(d.name), slug: String(d.slug) }; }
 export function categoryView(d: Document) { return { ...base(d), parentId: d.parentId?.toHexString() ?? null, state: String(d.state) }; }
-function validMedia(m: Document) { return !!publicAssets[m.assetKey] && m.rightsRef === assetRights && [assetCredit, legacyAssetCredit].includes(m.credit) && !!m.alt; }
+function validMedia(m: Document) { return !!publicAssets[m.assetKey] && ((m.rightsRef === assetRights && [assetCredit, legacyAssetCredit].includes(m.credit)) || (m.rightsRef === editorialRights && m.credit === editorialCredit && editorialProducts.some(p=>p.assetKey===m.assetKey))) && !!m.alt; }
 export async function availability(db: Db, skuId: ObjectId, s?: ClientSession) {
   const balance = await db.collection("inventory").findOne({ skuId }, { session: s });
   return !balance || balance.coverage !== "known" ? "unknown" : balance.q > balance.r ? "in_stock" : "out_of_stock";
@@ -31,7 +32,7 @@ export async function productView(db: Db, p: Document, mode: "public" | "master"
   }));
   const shared = { ...base(p), categoryIds: p.categoryIds.map((x: ObjectId) => x.toHexString()) as string[], sizeGuide: p.sizeGuide ?? null, skus };
   if (mode === "identity") return { ...shared, view: "identity", state: p.state };
-  const media = p.media.filter((m: Document) => mode !== "public" || m.state === "published" && validMedia(m)).map((m: Document) => mode === "public" ? { assetKey: m.assetKey, path: publicAssets[m.assetKey].src, alt: m.alt, credit: assetCredit } : { assetKey: m.assetKey, alt: m.alt, credit: m.credit, rightsRef: m.rightsRef, state: m.state });
+  const media = p.media.filter((m: Document) => mode !== "public" || m.state === "published" && validMedia(m)).map((m: Document) => mode === "public" ? { assetKey: m.assetKey, path: publicAssets[m.assetKey].src, alt: m.alt, credit: m.rightsRef === editorialRights ? editorialCredit : assetCredit } : { assetKey: m.assetKey, alt: m.alt, credit: m.credit, rightsRef: m.rightsRef, state: m.state });
   return mode === "public" ? { ...shared, description: p.description as string, media } : { ...shared, view: "master", state: p.state, description: p.description, media };
 }
 export type PublicProduct = Awaited<ReturnType<typeof publicProduct>>;

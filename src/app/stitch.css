@@ -1,4 +1,10 @@
 /* GiaoDien01 presentation layer. Business state/controls remain in their consumers. */
+.editorial-shopping-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; font-size:12px; line-height:1.7; }
+.editorial-shopping-links a { display:inline-flex; gap:6px; align-items:center; text-decoration:underline; text-underline-offset:4px; }
+.stitch-lookbook-image { display:block; }
+#trang-phuc-trong-anh .product-image { aspect-ratio:3/4; }
+#trang-phuc-trong-anh h3 { margin-top:16px; line-height:1.6; }
+#trang-phuc-trong-anh .catalogue-grid { row-gap:40px; }
 :root {
   --canvas:#FBF9F6; --surface:#fff; --paper:#FBF9F6; --ink:#1B1C1A;
   --muted:#685D4D; --border:#CBC6BD; --sand:#F5F3F0; --primary:#000;

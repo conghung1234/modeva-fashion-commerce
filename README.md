@@ -1,22 +1,8 @@
 # MODEVA — Fashion & Everyday
 
-[Current UI: 40-route migration checklist](UI_MIGRATION_CHECKLIST.md).
+Editorial outfits have 13 catalogue entries with explicit garment descriptions and owner-approved simulated prices/stock. Studio backgrounds use warm ivory; self-hosted Be Vietnam Pro/Lora support Vietnamese. [Scope and validation](docs/09-development/EDITORIAL_CATALOGUE.md).
 
-
-Product photos now follow the selected SKU color, with an additional AI model-worn view and matching cart thumbnails. All160 current products/318 product-color combinations are covered; poses vary between designs. See [media scope, provenance and verification](docs/09-development/PRODUCT_COLOR_MEDIA.md).
-
-The cart and MoMo review also improves narrow form spacing, quote variant labels, large totals, multiline transfer memos and customer reconciliation notices.
-
-The MoMo panel now adapts to its own width, stacks the QR and details in narrow cart sidebars, and keeps transfer instructions expandable.
-
-Cart now shows product thumbnails, full color names, unit/line totals and separate add/remove actions. Checkout and MoMo payment continue inside the cart, with the existing owned-order and stock guards. See [scope and verification](docs/09-development/CART_CHECKOUT_EXPERIENCE.md).
-
-Manual MoMo reconciliation now has a separate owner-designated reviewer, private statement evidence, duplicate protection and durable command recovery. It does not post into simulated payments or complete orders. Setup, financial limits and validation scope: [manual confirmation guide](docs/09-development/MOMO_CONFIRMATION_GUIDE.md). Live account activation and CI/deploy are verified separately against the published commit; no bank authenticity or actual funds are claimed.
-
-
-Prompt7 regression and handover scope, access rules and outstanding financial activation are documented in the [storefront handover](docs/09-development/STOREFRONT_HANDOVER.md).
-
-Owner-supplied personal MoMo QR now appears on owned orders with a copyable memo and a deduplicated, audited customer notification. Orders remain simulated: do not transfer real money. Manual receipt reconciliation is covered by MOMO-MANUAL-1; simulated checkout and payment posting remain separate.
+Guides: [product colour imagery](docs/09-development/PRODUCT_COLOR_MEDIA.md), [cart and checkout](docs/09-development/CART_CHECKOUT_EXPERIENCE.md), [manual MoMo reconciliation](docs/09-development/MOMO_CONFIRMATION_GUIDE.md), [storefront handover](docs/09-development/STOREFRONT_HANDOVER.md).
 
 ![MODEVA logo](designs/brand/logo-selected.png)
 

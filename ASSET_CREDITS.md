@@ -11,3 +11,11 @@ The selected logo and UI reference were supplied by the project owner. Fashion a
 - [Portfolio image hashes](docs/14-github-portfolio/portfolio-map.json)
 
 Screenshots depict actual local/CI application runs with simulated data. Design diagrams are labelled as design previews and link to editable sources. This index does not grant rights beyond the source licences or claim that AI artwork proves physical product availability. Personal credentials, backups and deployment account screenshots are not portfolio assets.
+# Nền ngà và trang phục Stitch — 2026-12-29
+
+Owner-authorized Python background recolouring covers 61 studio sheets. Original
+files remain unchanged; source/output hashes are in
+[the neutral manifest](public/media/neutral/manifest.json). The 12 supplied Stitch
+images now illustrate 13 explicitly described catalogue outfits, with separate
+credit `MODEVA / owner-supplied Stitch AI imagery` and rights reference
+`MODEVA-STITCH-OWNER-20261229`; see [scope](docs/09-development/EDITORIAL_CATALOGUE.md).

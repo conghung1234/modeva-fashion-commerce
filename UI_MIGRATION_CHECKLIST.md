@@ -119,3 +119,9 @@ Run `52231058059` trên `b8adaf6` đã qua 187 unit, 303 integration, trang ch�
 ## Đồng bộ smoke test container sau CI 115
 
 Run `52232871873` trên `5eeee9f` đã qua 187 unit, 303 integration và 193 browser; cả 141 QA bindings chạy Passed (9 blocker kinh doanh cũ vẫn Blocked). Docker image build và kiểm tra import maintenance đã qua; smoke UI dừng vì vẫn tìm tiêu đề trang chủ trước migration. Đổi expectation sang đúng tiêu đề Stitch, tiếp tục kiểm tra footer theo địa chỉ cấu hình hiện hành thay vì một chuỗi cứng. Node 24 đã kiểm tra import cấu hình TypeScript; không đổi giá trị cấu hình. Giữ toàn bộ kiểm tra non-root/read-only, private-input isolation, HTTPS, Secure/HttpOnly cookie, 5 role, report scope, auth redirect, ảnh, restart và phân biệt liveness/readiness. Kết quả CI release đầy đủ phải theo commit cập nhật smoke; không gán Docker smoke Passed cho run dừng.
+## Cập nhật 2026-12-29
+
+Theo yêu cầu mới của chủ website, [13 thiết kế từ 12 ảnh Stitch](docs/09-development/EDITORIAL_CATALOGUE.md)
+được bổ sung riêng vào catalogue với giá/tồn mô phỏng đã duyệt. Nền studio đổi
+sang ngà ấm, font hiện hành là Be Vietnam Pro/Lora. Các ghi chú migration bên
+dưới giữ phạm vi lịch sử tại thời điểm chuyển giao diện.

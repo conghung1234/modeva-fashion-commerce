@@ -19,4 +19,11 @@ if (process.env.MODEVA_STOREFRONT_SETUP_INSTRUCTION) {
     console.error(JSON.stringify({error:"STOREFRONT_MAINTENANCE_FAILED",cause})); process.exit(1);
   }
 }
+if (process.env.MODEVA_EDITORIAL_SETUP_INSTRUCTION) {
+  try {
+    const {runEditorialStartup}=await import("../.maintenance/database/editorial-startup.js");
+    console.log(JSON.stringify({editorialMaintenance:await runEditorialStartup(process.env.MODEVA_EDITORIAL_SETUP_INSTRUCTION)}));
+    delete process.env.MODEVA_EDITORIAL_SETUP_INSTRUCTION;
+  } catch { console.error(JSON.stringify({error:"EDITORIAL_MAINTENANCE_FAILED"})); process.exit(1); }
+}
 await import("../server.js");

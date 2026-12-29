@@ -1,0 +1,490 @@
+[
+  {
+    "source": "/media/everyday-collection.png",
+    "output": "/media/neutral/everyday-collection.webp",
+    "sourceSha256": "ab27fba0a861e80c24d7a0b56f2e647c2eac6c16dcfea3efb4844140c9560faf",
+    "sha256": "7c1259b96b07fd94933ad0d56a03a17d81e5a6930f658e099bc40fc0ce28e6dd",
+    "backgroundPixels": 648911,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/denim.png",
+    "output": "/media/neutral/demo/denim.webp",
+    "sourceSha256": "38d29ea7447227bb4eaf4644d66d9c569ac2a598e56ba976dc69a8acef501168",
+    "sha256": "ece6df9d0edaf5974dead686ffe139ed22118c9817c3db3929c576a7fa12e37d",
+    "backgroundPixels": 796307,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/dresses.png",
+    "output": "/media/neutral/demo/dresses.webp",
+    "sourceSha256": "fa5b572ef5f11e706923e4e3611bdc3dd0bad4820211b1dc333e08c296b5775e",
+    "sha256": "5fc024ca0b94e3002150f2a9966e2aeb3a79fc5677aebdbb48cfe0e39127be71",
+    "backgroundPixels": 866991,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/knitwear.png",
+    "output": "/media/neutral/demo/knitwear.webp",
+    "sourceSha256": "4d7020d4de0a7a60407cce66bc4652555aafa7b16ad9abe57b832f2af2682b0e",
+    "sha256": "af4910ad71f4ad4a4e27f5f7f3fc546ed2f2844db73bf2e2d7daad37c14d695d",
+    "backgroundPixels": 604540,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/outerwear.png",
+    "output": "/media/neutral/demo/outerwear.webp",
+    "sourceSha256": "4105cd49f9469b17901a0f6603258e00571092d377aa57a6efa55278cc7bf55b",
+    "sha256": "81f2d6b3e71f2ba4565f7ad92e5001428bb660e87155feb78c093d3a589dd73e",
+    "backgroundPixels": 744798,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/shirts.png",
+    "output": "/media/neutral/demo/shirts.webp",
+    "sourceSha256": "623a03d77566d99e51c97904e76064d05c6342daa78d18c51fc9747e62ee225e",
+    "sha256": "53b1c53336cea5126b8b7f75144e100288a2b2aa90635dac3cbf2af4434fa7c9",
+    "backgroundPixels": 681755,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/skirts.png",
+    "output": "/media/neutral/demo/skirts.webp",
+    "sourceSha256": "dada7ab2f89e603477b60301b8eaa0c3c116fd86124f372553adcda488d59e95",
+    "sha256": "da57913334fd6cc44322e467eb1020966e5dc2818dcfa5fa573587208ace6483",
+    "backgroundPixels": 682535,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/tees.png",
+    "output": "/media/neutral/demo/tees.webp",
+    "sourceSha256": "f8c9053f6302e1d4be16377d8a43e3779dd2e8751ab26157faca6423117e7e5a",
+    "sha256": "e220512abafbd567b87a51de3f4a1b437e6d882a4382b64dacc80b82583953ad",
+    "backgroundPixels": 759450,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/demo/trousers.png",
+    "output": "/media/neutral/demo/trousers.webp",
+    "sourceSha256": "51235361189142f8b747ad2dbdd2f58f9441174ba147e10ae7d4874e81a4ab66",
+    "sha256": "e4835886435e992f22e775123caf057db5f5e13f77777259b8a4ec009bf22105",
+    "backgroundPixels": 823098,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/men-active.png",
+    "output": "/media/neutral/collections/men-active.webp",
+    "sourceSha256": "8c102d7046fb3fbfd1969da5e4ca822325a615c8c2548afba93f1d50b4ed6974",
+    "sha256": "988ac8f82388e0b8d29063714650a86770b0eac811a4d002592d49b8597aa6a4",
+    "backgroundPixels": 820545,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/men-jackets.png",
+    "output": "/media/neutral/collections/men-jackets.webp",
+    "sourceSha256": "db43378fd19e5b01322fe66a3ea4bc5cc233ad7da80799a39555d58a3dbbb1fb",
+    "sha256": "775f90c53b11466f7c24808a2287190c8f163c2be9645451035a0edd4c6c281d",
+    "backgroundPixels": 713938,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/men-shirts.png",
+    "output": "/media/neutral/collections/men-shirts.webp",
+    "sourceSha256": "759bbc49a57041b72f6eef33a63e639d26ae7e205978df634db3df22d91e48d6",
+    "sha256": "56a6124b8a2b9199821641a83b65b005cbc6eef805410edbc51802d21de748cb",
+    "backgroundPixels": 679051,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/men-tees.png",
+    "output": "/media/neutral/collections/men-tees.webp",
+    "sourceSha256": "1a793ed9facaafd5561b1de932cdb872fca7634fca4755254c0d13de053adb38",
+    "sha256": "94f03a4f37173f1d7064dc83d052e9db2bc3bb22f707218e014395f47d3ab2c1",
+    "backgroundPixels": 791278,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/men-trousers.png",
+    "output": "/media/neutral/collections/men-trousers.webp",
+    "sourceSha256": "a951cbed87a476308079f6e15846fe413ee36511cdf548942083122e1b3a6cf5",
+    "sha256": "9a1519d8510c5210128e7e48f00a35acba678d8147ff72e2aec783bb3cbfd856",
+    "backgroundPixels": 1010635,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/onesies-creatures.png",
+    "output": "/media/neutral/collections/onesies-creatures.webp",
+    "sourceSha256": "d157679e7d6c7812e1bb9ced87626c57aa2b19a17a8120132703ee80fb55c5a9",
+    "sha256": "8dfe3db06035f507fe488a57f7ea1c049de60928574166392215129670b967bb",
+    "backgroundPixels": 1042496,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/onesies-heroes.png",
+    "output": "/media/neutral/collections/onesies-heroes.webp",
+    "sourceSha256": "b7ad2784eea0ef685747b375ae5d000c63ec4583e9c2105040dac2ceda22048d",
+    "sha256": "49a51970a5fe25eac465a66788d18621681801a63a8bcb8b95692f1b8b1767e6",
+    "backgroundPixels": 1075766,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/women-blouses.png",
+    "output": "/media/neutral/collections/women-blouses.webp",
+    "sourceSha256": "4cd78c60d60afd9c85b3013b653649b086475add446482adfc4ba62edf48f0ed",
+    "sha256": "057d5df7470f9436efad9cad15878240613a4b7073e58d0045c9ea0d1c860e51",
+    "backgroundPixels": 833778,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/women-dresses.png",
+    "output": "/media/neutral/collections/women-dresses.webp",
+    "sourceSha256": "b70caecd71af6bfad59e3603856b44154e401721c04cc1d860c55c77f1b85cfc",
+    "sha256": "0a60671e178068ac76ee9c978714c7775beedbbcd5af1993d2c0396c7b949bd1",
+    "backgroundPixels": 1047331,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/women-layers.png",
+    "output": "/media/neutral/collections/women-layers.webp",
+    "sourceSha256": "8c6f62ae70647cc26881459a2909585a4009a3313e42f0fd4187bab645b67451",
+    "sha256": "8ca173d1523712cd088f75638f52db05ed30b42aba15e3b0bd77948bec45a204",
+    "backgroundPixels": 779340,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/women-skirts.png",
+    "output": "/media/neutral/collections/women-skirts.webp",
+    "sourceSha256": "fe37d797d171ea043676ee9c73da589dd5e3aa5b2dc3b9ce8e0dc096e3106669",
+    "sha256": "aabdb4b5ad28c56b1d471a3a578769c34993a6ff3a2065086af4304b35a322d0",
+    "backgroundPixels": 905257,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/collections/women-trousers.png",
+    "output": "/media/neutral/collections/women-trousers.webp",
+    "sourceSha256": "7080086f1d7065eaa9ad8d81b95861edce6ae9b32e5269ccd7a4ddfae1594d71",
+    "sha256": "7d691b49631b0d375094a18f2a776b55f07948b544ad63306c5ab943d111bd3d",
+    "backgroundPixels": 919776,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-denim-primary.webp",
+    "output": "/media/neutral/try-on/demo-denim-primary.webp",
+    "sourceSha256": "6bf8ff313b671abb3cfc6154489439233f62954171f99cda3898ea2c3aba5e8f",
+    "sha256": "6e1d3dc17571652d630586724405590c752c37e2b1a16340875639d8e938894e",
+    "backgroundPixels": 1169348,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-denim-secondary.webp",
+    "output": "/media/neutral/try-on/demo-denim-secondary.webp",
+    "sourceSha256": "e3d32248bbacaa492628c7c3f2cbadb45bf8e2f1205267038ba19c77d85988dd",
+    "sha256": "708cbc703a8f33914ef54590fe38620c1a762528252da933268d85beed4deaca",
+    "backgroundPixels": 1171537,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-dresses-primary.webp",
+    "output": "/media/neutral/try-on/demo-dresses-primary.webp",
+    "sourceSha256": "fc888ebfb75ec8721bdac18dea31a5c6ef890a85bc7f3e45dee9b5a363b61a74",
+    "sha256": "435a2d0f7c4f02a0b3af4d192f4f86ebe2351961033eadf8adef3ff184048f62",
+    "backgroundPixels": 1097046,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-dresses-secondary.webp",
+    "output": "/media/neutral/try-on/demo-dresses-secondary.webp",
+    "sourceSha256": "55f4015d3b5408a8d6d0e29f2d72338511a2bca852d8ede52dcd4aea025fb4bc",
+    "sha256": "621e5ebf8632737fd82c9f44161d063e77492283cbd8b848649e1f3e246a839e",
+    "backgroundPixels": 1095948,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-knitwear-primary.webp",
+    "output": "/media/neutral/try-on/demo-knitwear-primary.webp",
+    "sourceSha256": "5b22a3eaf28705b0a8bab7ce82351d1f7dc49cadbca139ebba8ea204268d8a61",
+    "sha256": "aeba76ef7f165bcc16c1fab93b3dcf8e3aeea0ec8da2d6652cb0beebf0e923ce",
+    "backgroundPixels": 1210303,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-knitwear-secondary.webp",
+    "output": "/media/neutral/try-on/demo-knitwear-secondary.webp",
+    "sourceSha256": "b9c9545afded9723330676d55bd3484be0ecbfe883c5233d9cb866f7efec1037",
+    "sha256": "ae90c1df7115504526992bb487ce152865e5fda623ba2491644952c9b8381f8f",
+    "backgroundPixels": 1202464,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-outerwear-primary.webp",
+    "output": "/media/neutral/try-on/demo-outerwear-primary.webp",
+    "sourceSha256": "e5a059ce045c734f21a7e93e2b5ec218591971bbaf2e790c91091d85e92880e2",
+    "sha256": "bd335e9e61662ca215e35e7c47794a4282177c47abf41c22d9d8d70fa36ee2be",
+    "backgroundPixels": 1165354,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-outerwear-secondary.webp",
+    "output": "/media/neutral/try-on/demo-outerwear-secondary.webp",
+    "sourceSha256": "a74bcef2ee359a47b6577b8fb407fd381326003444b9502ba28e6fd19f8476fd",
+    "sha256": "3878a68e0e50c15c4a7a155e87bb371c828623ef89e72387bc0a6727d419e3a4",
+    "backgroundPixels": 1168157,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-shirts-primary.webp",
+    "output": "/media/neutral/try-on/demo-shirts-primary.webp",
+    "sourceSha256": "f43fdb5a237f313300792bbbf1de6b9cebf27af12e19df91cd04bdfdb913e304",
+    "sha256": "5d8c2ee9f8c475d7f8d02492a4abee9fb6c83c48305fcd39dda24e47b607cc6f",
+    "backgroundPixels": 1201538,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-shirts-secondary.webp",
+    "output": "/media/neutral/try-on/demo-shirts-secondary.webp",
+    "sourceSha256": "d32a42859a97429effff81b420eb33d2529bef5d9f64c9d983f4b6e9479f3bee",
+    "sha256": "515098af4c7a4eb8795bde7323e99845ef3185e824141d807e52975b8a058262",
+    "backgroundPixels": 1198977,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-skirts-primary.webp",
+    "output": "/media/neutral/try-on/demo-skirts-primary.webp",
+    "sourceSha256": "ea05170cc79a26b5fc8d20bac251d2b2377794d3d9f11425ca9b3a54905c8c70",
+    "sha256": "472404c2c090fa95fa2906cc0ffb1746911b7b5d085dda070a3a53d681074d25",
+    "backgroundPixels": 1171081,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-skirts-secondary.webp",
+    "output": "/media/neutral/try-on/demo-skirts-secondary.webp",
+    "sourceSha256": "16b582c09ea3fdc4dad9b05ae9cdde64dc411c034ecc32f64204fd28cae4ff17",
+    "sha256": "f30487db96b3dc846deca8bcc1d3d7828ce13a5430dfbca2f0f31b320cf9c7e1",
+    "backgroundPixels": 1170536,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-tees-primary.webp",
+    "output": "/media/neutral/try-on/demo-tees-primary.webp",
+    "sourceSha256": "f6f547a49a26305b4112c5be867cec12a934fe06fa16949caa609600621f2c0b",
+    "sha256": "e689884a6966cf9a93c2274ddd3e38e448d2aa2f83695bbcf2bf2d4d009257d2",
+    "backgroundPixels": 1212638,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-tees-secondary.webp",
+    "output": "/media/neutral/try-on/demo-tees-secondary.webp",
+    "sourceSha256": "5f0b67dc4a3c37064c4b67e75923a09b824ddfb58a3f80106086fe77148cd687",
+    "sha256": "7174326d5934d38869ed504121374069e58d93c1cf25b0154738a9120d36b1ab",
+    "backgroundPixels": 1210822,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-trousers-primary.webp",
+    "output": "/media/neutral/try-on/demo-trousers-primary.webp",
+    "sourceSha256": "bee74bf0ca41e63a664caa4cba883d4b3e692564101e6dbd03fe77cea3dbde6e",
+    "sha256": "f84c3d1d89f6e3710d8df8f43e985c77a68d35cd1273f0527a2d3df6e4c1e567",
+    "backgroundPixels": 1189089,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/demo-trousers-secondary.webp",
+    "output": "/media/neutral/try-on/demo-trousers-secondary.webp",
+    "sourceSha256": "e47964fdbfb8f0a1a6bf070d36c2f50e03d76f6707e01a55c97ff7c78a747ecf",
+    "sha256": "64b6dfc62a9acf2f29f69056f6a913ebf38089317b212ed5fb60d7f028569c62",
+    "backgroundPixels": 1193084,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-active-primary.webp",
+    "output": "/media/neutral/try-on/men-active-primary.webp",
+    "sourceSha256": "c6c0b6a9a558237bd94b2a8cb3f88f25c3ff1d6c47caf80843269aec0c4993b3",
+    "sha256": "cc844c80e9f4bb85a99653834af5e89d52b5fd47ccf421dedbda941cb27fa903",
+    "backgroundPixels": 1156098,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-active-secondary.webp",
+    "output": "/media/neutral/try-on/men-active-secondary.webp",
+    "sourceSha256": "8c0997d6bc0f38a0921d66c133d73f8976c45039af66f546ca9f42aeab0cb049",
+    "sha256": "007ebe1a8980fa088166171355731669d46856052b3b43ba007745f21a521f9e",
+    "backgroundPixels": 1156393,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-jackets-primary.webp",
+    "output": "/media/neutral/try-on/men-jackets-primary.webp",
+    "sourceSha256": "bae7e44005a7ffc3981960af9cf7e5c2e085ecc40e7d15faa4dd5bc06598e1f6",
+    "sha256": "78d1739d12848b4688f223bd31982fb121aac3f9134daede005d1c211f668b20",
+    "backgroundPixels": 1139803,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-jackets-secondary.webp",
+    "output": "/media/neutral/try-on/men-jackets-secondary.webp",
+    "sourceSha256": "b12d9060c0a2bcd8aa00599d2de1d9998fa8432562de5d0a2392a13c5f3cb912",
+    "sha256": "5510f832116aad42bef52c94de6c29c8aefde9e8f047f056a274c59d2b5d43ed",
+    "backgroundPixels": 1139608,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-shirts-primary.webp",
+    "output": "/media/neutral/try-on/men-shirts-primary.webp",
+    "sourceSha256": "3a420502ccca7cf0c051c0f3111a941c6986ac48bf3a19fe0a373438fed45663",
+    "sha256": "ea2754fb1433d93b626e9cd1f47ee261f0d043a75c9a149a8c553fe1317d3f72",
+    "backgroundPixels": 1188016,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-shirts-secondary.webp",
+    "output": "/media/neutral/try-on/men-shirts-secondary.webp",
+    "sourceSha256": "a12c8dfbbc3eb5ef6d9c4d6134e06c33f8d18e096c7220cf45ec90464018af65",
+    "sha256": "e4c8bb657efd7041f85143cd8bf5f638ae95f51a407fb0225d23434e17e7b994",
+    "backgroundPixels": 1168962,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-tees-primary.webp",
+    "output": "/media/neutral/try-on/men-tees-primary.webp",
+    "sourceSha256": "8d5d1af13aebf73a2ce9db29ca26672015585ef21a9c933d0accd7dc6e697334",
+    "sha256": "48e5d73d458522c37c3f51d6791eafb2b51956778b65cad66920fac7d1ef7e54",
+    "backgroundPixels": 1154760,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-tees-secondary.webp",
+    "output": "/media/neutral/try-on/men-tees-secondary.webp",
+    "sourceSha256": "a3b6589f6ddc3206a5bcb54634c78f86623a3b1dd33c811bfaa74a5319bfc410",
+    "sha256": "2d9fcb8b61705e3e9b81e2750e31d3e7f618f230af02d69ce6e8076293e8466e",
+    "backgroundPixels": 1154974,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-trousers-primary.webp",
+    "output": "/media/neutral/try-on/men-trousers-primary.webp",
+    "sourceSha256": "dce0a1eb20c56251bce63006014696b378d5e26188910415477b6898fc5be74d",
+    "sha256": "ec2ed7473daed196ffc4d503e32b507e50dcb5b83fab19175e58b218ff349f80",
+    "backgroundPixels": 1151875,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/men-trousers-secondary.webp",
+    "output": "/media/neutral/try-on/men-trousers-secondary.webp",
+    "sourceSha256": "3497a8d684806e003254d9402f7feeb7dce1f5a20689e30f4332d2b9a2ed95a4",
+    "sha256": "22b5e2b872801480ea7c9355a022159565e36d061f8fcb3610a6b553cef1fbaa",
+    "backgroundPixels": 1152099,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/onesies-creatures-primary.webp",
+    "output": "/media/neutral/try-on/onesies-creatures-primary.webp",
+    "sourceSha256": "e53864837815468ce8017e1bed269f1ab19d9b6fe9db59ae25d12116889ba4e1",
+    "sha256": "36ef77e6cf9254e8ac42150f4b5969a222194d53798501cacbbb8f53b1a80320",
+    "backgroundPixels": 1191719,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/onesies-creatures-secondary.webp",
+    "output": "/media/neutral/try-on/onesies-creatures-secondary.webp",
+    "sourceSha256": "12533139398a69d2f0657978c1c1842370535366580bb92ba364380ee4731fc0",
+    "sha256": "cf3caea1293f747739a49f0b2be675963ca19e94f5ef973e9afb7dc2560a9e69",
+    "backgroundPixels": 1185742,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/onesies-heroes-primary.webp",
+    "output": "/media/neutral/try-on/onesies-heroes-primary.webp",
+    "sourceSha256": "3a9662658bca8edbb62eb95e8f1509febafbfa6ac1e045734dd7aecbad243d18",
+    "sha256": "cd502c8eae3a0ec31d10f3affbeef14fdd6b15b9553a61a043cda30ffed7bb0a",
+    "backgroundPixels": 1185526,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/onesies-heroes-secondary.webp",
+    "output": "/media/neutral/try-on/onesies-heroes-secondary.webp",
+    "sourceSha256": "652844245c46cde6c49fba263073c062cf0f0c481d4e2b438d84334139570e7f",
+    "sha256": "963890cb6c2e87a64b2cc8f4320601e403bfeb745fe9a2b64ed22f45c192c097",
+    "backgroundPixels": 1182048,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-blouses-primary.webp",
+    "output": "/media/neutral/try-on/women-blouses-primary.webp",
+    "sourceSha256": "25e7ca78d4c5dc72628eb192deb44728276c7645abf320f4393bafee6f8b03db",
+    "sha256": "1e32d055a0f7593093a3d156964e2412efeaf5752e33080a1d727de0740aa568",
+    "backgroundPixels": 1140255,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-blouses-secondary.webp",
+    "output": "/media/neutral/try-on/women-blouses-secondary.webp",
+    "sourceSha256": "6d1ec21c1f7b3aadc6f108ff158df7919fa5f690fe2feae61e92a057f9fbabd1",
+    "sha256": "07672c6ce9c1887449e55a70c655cf363a90372416637bd5c3fa03695a9dbf66",
+    "backgroundPixels": 1130556,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-dresses-primary.webp",
+    "output": "/media/neutral/try-on/women-dresses-primary.webp",
+    "sourceSha256": "89b74daf5836a4291b7856ff736b4388e73d3a39702c9adeb7c079ea12ac8c51",
+    "sha256": "99ca54d52db0bf6f6ee231d923e45a99a549f93f2ec920310640841223a5cf63",
+    "backgroundPixels": 1082090,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-dresses-secondary.webp",
+    "output": "/media/neutral/try-on/women-dresses-secondary.webp",
+    "sourceSha256": "374b9295c728878ec85d31d9b15d63d693ae158b909b45841850664066c68861",
+    "sha256": "7fc8b1b0b249053e9f1eda6eff87816a2b301dc81aad945036514020cfe1760a",
+    "backgroundPixels": 1080490,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-layers-primary.webp",
+    "output": "/media/neutral/try-on/women-layers-primary.webp",
+    "sourceSha256": "7041e3bd578c23fa86b8f5575d6a992c2f524f6a71cc68e8f548d287d9b7dfe4",
+    "sha256": "fb05f8a29aaf36ced095094a0f19b5387dd8fe3ff9150052324087b2659c4d79",
+    "backgroundPixels": 1127534,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-layers-secondary.webp",
+    "output": "/media/neutral/try-on/women-layers-secondary.webp",
+    "sourceSha256": "2ad04070c511a07aa88b8f1bf92f354467f0ab73c99ce651de20ce09021a21e8",
+    "sha256": "a5a4640ce0ddfd666225f3303d9baeaf2a3a64a8431534d685b4fd61a4d62574",
+    "backgroundPixels": 1126122,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-skirts-primary.webp",
+    "output": "/media/neutral/try-on/women-skirts-primary.webp",
+    "sourceSha256": "127bbe6569dda668255e611ef2006ca585e9229765ba2771cab406e113cd6b4a",
+    "sha256": "996b43a38969d8ebfb4690ec65217e064ffc94a0a5b201981391f02a880643d2",
+    "backgroundPixels": 1154986,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-skirts-secondary.webp",
+    "output": "/media/neutral/try-on/women-skirts-secondary.webp",
+    "sourceSha256": "e2d7c7c9cb683202fd7b72930cd3c1618bc81a2c313fdebdbd28852a91ffaf2b",
+    "sha256": "f3769443b3e984dd0f2a820adb09ce0a4a7542adef41d7085ad73f02941472ba",
+    "backgroundPixels": 1152611,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-trousers-primary.webp",
+    "output": "/media/neutral/try-on/women-trousers-primary.webp",
+    "sourceSha256": "9f577251ad3e2d81323a4c63fc01a83a653a694f43ccebccbcf9d0a01bdada5a",
+    "sha256": "8416011f630cdbfd92a6c92a54e3f7c80c32a71355a72afb629b9b5785bc138b",
+    "backgroundPixels": 1116183,
+    "foregroundPixelsUnchanged": true
+  },
+  {
+    "source": "/media/try-on/women-trousers-secondary.webp",
+    "output": "/media/neutral/try-on/women-trousers-secondary.webp",
+    "sourceSha256": "9e2e8b072e3179d0834964135f683e415a45d93d551711df41850f5c25cae58e",
+    "sha256": "6435ccc67b4833723e5cb89b952b36468fe6c3951ce59eb9fc72cd36655423f3",
+    "backgroundPixels": 1116086,
+    "foregroundPixelsUnchanged": true
+  }
+]

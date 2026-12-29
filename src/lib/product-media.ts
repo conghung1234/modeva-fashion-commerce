@@ -2,6 +2,7 @@ import { publicAssets } from "./assets";
 import type { Product, Sku } from "./catalogue-ui";
 import { colorName } from "./product-colors";
 import productBindings from "./try-on-products.json" with { type: "json" };
+import { editorialProducts } from "./editorial-catalogue";
 
 type Binding = { assetKey: string; group: string; panel: number; primary: string; secondary: string };
 export type ProductImage = { id: string; src: string; panel: number; alt: string; credit: string; kind: "original" | "model"; colorCode: string | null };
@@ -14,11 +15,12 @@ function bindingFor(product: Product) {
 }
 export function productImages(product: Product, colorCode: string): ProductImage[] {
   const binding = bindingFor(product);
+  const editorial = editorialProducts.find(p=>p.id===product.id&&p.color===colorCode);
   const actualColor = (product.skus as Sku[]).some(s => s.colorCode === colorCode);
   const kind = binding && actualColor ? colorCode === binding.primary ? "primary" : colorCode === binding.secondary ? "secondary" : null : null;
   const originals: ProductImage[] = (product.media ?? []).flatMap(m => {
     const asset = publicAssets[m.assetKey];
-    return asset ? [{ ...asset, id: m.assetKey, alt: m.alt, credit: m.credit, kind: "original" as const, colorCode: binding && kind === "primary" ? colorCode : null }] : [];
+    return asset ? [{ ...asset, id: m.assetKey, alt: m.alt, credit: m.credit, kind: "original" as const, colorCode: actualColor && (binding && kind === "primary" || editorial?.assetKey===m.assetKey) ? colorCode : null }] : [];
   });
   if (!kind || !binding) return originals;
   const model: ProductImage = { id: `${binding.group}-${kind}-${binding.panel}`, src: `/media/try-on/${binding.group}-${kind}.webp`, panel: binding.panel,

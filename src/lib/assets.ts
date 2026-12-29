@@ -1,4 +1,6 @@
 import tryOnAtlases from "./try-on-atlases.json" with { type: "json" };
+import neutralManifest from "../../public/media/neutral/manifest.json" with { type: "json" };
+import { editorialProducts } from "./editorial-catalogue";
 // Stable asset keys preserve existing catalogue records; presentation uses the selected brand release.
 export const fashionAsset = "/media/everyday-collection.png";
 export const fashionCredit = "MODEVA / OpenAI imagegen · Everyday collection";
@@ -17,3 +19,6 @@ for(const key of ["men-shirts","men-tees","men-trousers","men-jackets","men-acti
  const src=`/media/collections/${key}.png`;imageAtlases[src]={columns:3,rows:3,cellAspect:1};
  for(let panel=0;panel<(key.startsWith("onesies-")?5:9);panel++)publicAssets[`COLL-${key.toUpperCase()}-${panel+1}`]={src,panel};
 }
+for(const p of editorialProducts){const src=`/stitch/${p.image}`;publicAssets[p.assetKey]={src,panel:0};imageAtlases[src]={columns:1,rows:1,cellAspect:p.image==="image_1.png"?1376/768:p.image==="image_7.png"?1200/896:p.image==="image_10.png"?1:896/1200};}
+const neutralSources = new Map(neutralManifest.map(m=>[m.source,m.output]));
+export function neutralSource(src:string){return neutralSources.get(src)??src;}

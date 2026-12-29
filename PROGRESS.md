@@ -1,3 +1,15 @@
+# Trang phục giao diện, nền ngà và font tiếng Việt — 2026-12-29
+
+Chủ đã duyệt Python đổi riêng nền và giá/tồn mô phỏng 10 mỗi size M/L.
+Bổ sung 13 thiết kế/26 SKU từ 12 ảnh, importer bổ sung có transaction/audit/replay;
+61 sheet nền ngà, Be Vietnam Pro/Lora tự host, liên kết mua từ lookbook.
+[Phạm vi, tự rà và kiểm chứng](docs/09-development/EDITORIAL_CATALOGUE.md).
+Local lint/typecheck/build và responsive đã qua; unit mới và CI/Render phải
+kiểm đúng commit trước khi xác nhận online. Không reset/seed/restore Atlas.
+Gom một commit cho mốc hoàn chỉnh; receipt công bố lưu riêng.
+
+---
+
 # Rà toàn bộ giỏ hàng và MoMo trên điện thoại/máy tính - 2026-12-28
 
 Chủ website yêu cầu kiểm tra mọi bước và sửa thêm các chỗ chữ dài/bố cục chật.

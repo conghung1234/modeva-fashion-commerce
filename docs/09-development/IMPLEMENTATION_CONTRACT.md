@@ -142,6 +142,14 @@ API067 If-Match order và chỉ reason; API086 If-Match cancellation root và ac
 
 Return request/API068 If-Match order không phải receive/eligibility/refund. API038 tạo draft đúng case/returnLineId; stock count/accept/qualify mode return_receipt kiểm independent source trước Q/H. API087 If-Match case cần Manager C, latest actual evidence/window/fault/physical proof; commercial reduce theo lineNet snapshot tách cash. API070 request chưa P;088 maker giữ source request;089 approve/checker khác personKey chưa reserve;090 If-Match refund và live C−Rf−P/entitlement/source-request cap trước P;091 cùng intent.105 refund audience riêng, receipt/posting riêng, confirmed-posting-unknown vẫn P. [ADR201](ADR-016-SOURCED-RETURNS-REFUNDS.md)/[guide202](AFTERSALES_GUIDE.md) chốt strict inputs, state edges, original-source recovery và role-specific API/SSR projections. Sales không nhận PaymentOwn actual C/Rf trong case workspace; private claim/finding chỉ assess C.
 
+## EDITORIAL-CATALOGUE-1 — 2026-12-29
+
+Owner-approved [editorial catalogue and presentation](EDITORIAL_CATALOGUE.md)
+adds 13 products/26 SKU with simulated prices and 10 units per M/L variant.
+This is an additive, transactionally audited import, never a seed/reset/restore.
+The guide supersedes the historical editorial-only restriction for these 12
+images; existing catalogue identities, orders and payment authority are preserved.
+
 <!-- change-management-overlay -->
 
 ## Change addendum — CR-001 / Phase12
