@@ -34,6 +34,11 @@ export function productThumbnail(product: Product, colorCode: string) {
   const image = images.find(m => m.colorCode === colorCode) ?? (!binding ? images[0] : null);
   return image ? { src: image.src, panel: image.panel, alt: image.alt } : null;
 }
+export function productModelThumbnail(product: Product) {
+  const binding = bindingFor(product);
+  if (!binding) return null;
+  return productImages(product, binding.primary).find(m => m.kind === "model" && m.colorCode === binding.primary) ?? null;
+}
 export function productDescription(product: Product) {
   const description = product.description ?? "";
   const colors = [...new Set((product.skus as Sku[]).map(s => s.colorCode))];

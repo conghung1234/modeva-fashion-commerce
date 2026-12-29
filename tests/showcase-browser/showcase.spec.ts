@@ -3,7 +3,7 @@ import {expect,test,type Page,type APIRequestContext} from "@playwright/test";
 const origin="http://127.0.0.1:4600",headers={Origin:origin,"X-Modeva-Intent":"web","Content-Type":"application/json"},evidence=process.env.MODEVA_SHOWCASE_EVIDENCE??"docs/09-development/evidence/collections/showcase";
 async function login(r:APIRequestContext,email:string){const c=JSON.parse(fs.readFileSync(".credentials/showcase-e2e.json","utf8")).accounts.find((x:{email:string})=>x.email===email);expect((await r.post("/api/v1/auth/session",{headers,data:{loginEmail:c.email,password:c.password}})).status()).toBe(200);}
 test.beforeEach(async({page})=>{await login(page.request,"demo049@modeva.test");});
-test("anonymous home keeps four real previews, honest payment copy and guarded collection links",async({page})=>{
+test("anonymous home keeps four real previews, compact footer and guarded collection links",async({page})=>{
  await page.context().clearCookies();await page.goto("/");
  await expect(page.locator("#bo-suu-tap, .novelty-collection")).toHaveCount(0);
  const featured=page.getByRole("region",{name:"Gợi ý đồ nam",exact:true});
@@ -12,7 +12,8 @@ test("anonymous home keeps four real previews, honest payment copy and guarded c
  expect(new Set(featuredIds).size).toBe(4);
  const footer=page.getByRole("contentinfo");
  await expect(footer).not.toContainText(/portfolio|dự án học tập|trạng thái demo|môi trường mô phỏng/i);
- await expect(footer).toContainText("chưa mở bán và không thu tiền thật");
+ await expect(footer).toContainText("Copyright © 2026 MODEVA. All rights reserved.");
+ await expect(footer.locator(".footer-disclosure")).toHaveCount(0);
  await expect(footer.getByRole("link",{name:"0989413460",exact:true})).toHaveAttribute("href","tel:+84989413460");
  await expect(footer).toContainText("7:00 – 22:00");await expect(footer).toContainText("6:30 – 23:00");
  await expect(page.locator(".stitch-hero>img")).toHaveCount(1);
@@ -37,7 +38,7 @@ test("Nam and Nu select matching collections while removed homepage previews sta
  const men=cats.find((c:{slug:string})=>c.slug==="thoi-trang-nam"),women=cats.find((c:{slug:string})=>c.slug==="thoi-trang-nu");
  await page.goto("/?selection=women#selection-title");await expect(page.getByRole("button",{name:"Nữ",exact:true})).toHaveAttribute("aria-pressed","true");await expect(page.getByRole("region",{name:"Gợi ý đồ nữ",exact:true}).locator("article")).toHaveCount(4);
  await page.goto("/");await expect(page.locator("#bo-suu-tap, .novelty-collection")).toHaveCount(0);const hero=await page.locator(".stitch-hero>img").evaluateAll(xs=>xs.map(x=>x.getAttribute("src")));
- for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:1000});for(const [name,category,opposite]of[["Nam",men,women],["Nữ",women,men]] as const){const button=page.getByRole("button",{name,exact:true});await button.focus();await button.press("Space");await expect(button).toHaveAttribute("aria-pressed","true");const region=page.getByRole("region",{name:`Gợi ý đồ ${name.toLowerCase()}`,exact:true});await expect(region.locator("article")).toHaveCount(4);await expect(page.locator("#bo-suu-tap, .novelty-collection")).toHaveCount(0);const ids=await region.locator("a").evaluateAll(xs=>xs.map(x=>x.getAttribute("href")!.split("/").at(-1)));for(const id of ids){const product=(await(await request.get(`/api/v1/catalogue/products/${id}`)).json()).data;expect(product.categoryIds).toContain(category.id);expect(product.categoryIds).not.toContain(opposite.id);}expect(new Set(ids).size).toBe(4);await decodedCards(page);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await page.locator(".stitch-hero>img").evaluateAll(xs=>xs.map(x=>x.getAttribute("src")))).toEqual(hero);if(width===390||width===1440)await page.locator("section[aria-labelledby=selection-title]").screenshot({path:`${evidence}/${name==="Nam"?"men":"women"}-${width}.png`});}}
+ for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:1000});for(const [name,category,opposite]of[["Nam",men,women],["Nữ",women,men]] as const){const button=page.getByRole("button",{name,exact:true});await button.focus();await button.press("Space");await expect(button).toHaveAttribute("aria-pressed","true");const region=page.getByRole("region",{name:`Gợi ý đồ ${name.toLowerCase()}`,exact:true});await expect(region.locator("article")).toHaveCount(4);await expect(page.locator("#bo-suu-tap, .novelty-collection")).toHaveCount(0);const ids=await region.locator("a").evaluateAll(xs=>xs.map(x=>x.getAttribute("href")!.split("/").at(-1)));for(const id of ids){const product=(await(await request.get(`/api/v1/catalogue/products/${id}`)).json()).data;expect(product.categoryIds).toContain(category.id);expect(product.categoryIds).not.toContain(opposite.id);}expect(new Set(ids).size).toBe(4);if(name==="Nữ"){const alts=await region.locator("img").evaluateAll(xs=>xs.map(x=>x.getAttribute("alt")));expect(alts).toHaveLength(4);expect(alts.every(x=>x?.includes("người mẫu AI"))).toBe(true);}await decodedCards(page);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await page.locator(".stitch-hero>img").evaluateAll(xs=>xs.map(x=>x.getAttribute("src")))).toEqual(hero);if(width===390||width===1440)await page.locator("section[aria-labelledby=selection-title]").screenshot({path:`${evidence}/${name==="Nam"?"men":"women"}-${width}.png`});}}
  await page.getByRole("link",{name:"Xem tất cả đồ nữ",exact:false}).click();await expect(page).toHaveURL(new RegExp(`categoryId=${women.id}`));await expect(page.getByRole("navigation",{name:"Bộ sưu tập Nam và Nữ"}).getByRole("link",{name:"Nữ",exact:true})).toHaveAttribute("aria-current","page");
 });
 test("ten original costumes are connected onesies with real variants and shared collection membership",async({page,request})=>{
@@ -50,4 +51,19 @@ test("ten original costumes are connected onesies with real variants and shared 
  expect(result.items.some((p:{name:string})=>p.name.includes("Gián"))).toBe(true);expect(result.items.some((p:{name:string})=>p.name.includes("Khủng long"))).toBe(true);expect(result.items.some((p:{name:string})=>p.name.includes("Siêu nhân"))).toBe(true);
  for(const width of [390,1440]){await page.setViewportSize({width,height:1000});await page.goto(`/san-pham?categoryId=${collection.id}`);await expect(page.locator(".catalogue-grid article")).toHaveCount(10);await decodedCards(page);await page.evaluate(()=>window.scrollTo(0,0));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`${evidence}/onesies-${width}.png`,fullPage:true});}
  const roach=result.items.find((p:{name:string})=>p.name.includes("Gián"));await page.goto(`/san-pham/${roach.id}`);await expect(page.getByRole("heading",{name:roach.name,exact:true})).toBeVisible();await expect(page.getByText(/áo nối liền hai ống quần/)).toBeVisible();await decodedCards(page);
+});
+
+
+test("catalogue previous and next pages preserve filters through reload and the last page",async({page,request})=>{
+ test.setTimeout(120000);
+ const cats=(await(await request.get("/api/v1/catalogue/categories?limit=50")).json()).data.items;
+ const category=cats.find((c:{slug:string})=>c.slug==="bo-lien-than-doc-la");
+ const cards=page.locator(".catalogue-grid article .product-card-link"),previous=page.getByRole("link",{name:"← Trang trước",exact:true}),next=page.getByRole("link",{name:"Trang tiếp theo →",exact:true});
+ const ids=()=>cards.evaluateAll(xs=>xs.map(x=>x.getAttribute("href")));
+ await page.goto(`/san-pham?categoryId=${category.id}&limit=4&sort=name_asc`);await expect(cards).toHaveCount(4);await expect(previous).toHaveCount(0);const first=await ids();
+ await next.click();await expect(page).toHaveURL(/cursor=/);await expect(cards).toHaveCount(4);const second=await ids();expect(second).not.toEqual(first);await expect(previous).toBeVisible();
+ await next.click();await expect(cards).toHaveCount(2);await expect(next).toHaveCount(0);await expect(previous).toBeVisible();await page.reload();await expect(cards).toHaveCount(2);
+ await previous.click();await expect(cards).toHaveCount(4);expect(await ids()).toEqual(second);
+ await previous.click();await expect(cards).toHaveCount(4);expect(await ids()).toEqual(first);await expect(previous).toHaveCount(0);
+ const query=new URL(page.url()).searchParams;expect(query.get("categoryId")).toBe(category.id);expect(query.get("limit")).toBe("4");expect(query.get("sort")).toBe("name_asc");expect(query.has("cursor")).toBe(false);
 });

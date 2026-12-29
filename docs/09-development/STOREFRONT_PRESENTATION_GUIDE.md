@@ -1,3 +1,41 @@
+## Đồng bộ logo, tương tác, ảnh và phân trang — 2026-12-29
+
+Theo sáu yêu cầu cùng đợt của chủ website:
+
+- Logo bỏ nền trắng ở mọi vị trí website. Hai PNG trong suốt cùng hình học
+  2400×960 giữ bản gốc; header overlay dùng chữ trắng và giữ xanh monogram,
+  các nền sáng dùng chữ tối. [Nguồn/hash](../../public/brand/logo-variants.json).
+  Dùng lại quy trình Python tách nền chủ đã duyệt, không resample hoặc vẽ lại logo.
+- Links, buttons, thẻ sản phẩm, form controls và các menu có phản hồi hover trên
+  thiết bị trỏ chuột; keyboard focus vẫn rõ và reduced-motion tắt chuyển động.
+- Bốn gợi ý Nữ dùng ảnh người mẫu của đúng binding/sản phẩm/màu primary đang có
+  SKU, qua productModelThumbnail; neutralSource dùng sheet nền ngà sẵn có.
+  Không đổi danh sách hay ảnh Nam. Binding hoặc màu không hợp lệ trả null/fallback
+  ảnh public gốc, không lấy ảnh người mẫu sản phẩm khác để lấp chỗ trống.
+- Bỏ đúng hai dòng disclosure footer theo yêu cầu mới; giữ liên hệ, giờ mở cửa,
+  copyright và các nội dung nguồn/thử nghiệm ở sản phẩm, thông tin, thanh toán.
+  Đây không phải thay đổi phương thức thu tiền hoặc trạng thái mở bán hệ thống.
+- CataloguePagination hiển thị Trang trước sau khi đã sang trang tiếp. Next
+  vẫn dùng cursor server hiện có; sessionStorage chỉ ghi cursor public trước
+  đó theo bộ lọc đã sắp xếp, tối đa50 mốc. Reload giữ đường quay lại, trang cuối
+  vẫn có Previous, đổi bộ lọc không dùng lịch sử khác. Deep link hoặc storage bị
+  chặn quay về trang đầu cùng bộ lọc. Đợi hydrate xong mới bật Previous để tránh
+  click nhầm fallback trong lúc đọc storage. Không mở endpoint/quyền mới hoặc
+  thay xác minh cursor/TTL phía server; URL luôn nằm trong /san-pham.
+- Mọi thẻ có khung ảnh3:4. Ảnh đơn được object-fit:cover trên thẻ, ảnh ngang
+  nhóm người căn65% để không còn dải trống cao/thấp. Gallery vẫn contain;
+  atlas nhiều ô tiếp tục crop đúng ô để không lẫn sản phẩm bên cạnh. Không kéo
+  méo, không resample asset gốc; next/image dùng kích thước đủ cho ảnh ngang.
+
+Tự rà: logo alpha và header/nền sáng, hover/focus/reduced-motion, Nữ đúng màu
+primary, khung ảnh và overflow320–1440px, footer không còn hai dòng cũ. Browser
+test mới đi ba trang có bộ lọc, reload trang cuối, Previous về đúng trang2 rồi1.
+TC-QA-110 chỉ cập nhật hash sau khi đọc assertion người mẫu mới; vẫn giữ category
+membership, keyboard, bốn mẫu, hero và responsive. Không ghi/seed/reset Atlas.
+Các mục cũ bên dưới là lịch sử, được yêu cầu mới thay thế ở đúng phạm vi này.
+
+---
+
 ## Tuyển chọn Lookbook và bản quyền footer — 2026-12-29
 
 Theo yêu cầu chủ website, đổi tên "Trang phục trong ảnh" thành "Tuyển chọn từ

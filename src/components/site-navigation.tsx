@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 
 /** Presentation only: links continue through the existing server auth guards. */
-export function SiteNavigation({ brand }: { brand: ReactNode }) {
+export function SiteNavigation({ brand, overlayBrand }: { brand: ReactNode; overlayBrand?: ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -17,7 +17,7 @@ export function SiteNavigation({ brand }: { brand: ReactNode }) {
     <div className="stitch-header-inner container">
       <button className="icon-button mobile-menu-toggle" type="button" aria-label={menuOpen ? "Đóng menu" : "Mở menu"} aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => { setMenuOpen(!menuOpen); setSearchOpen(false); }}><span aria-hidden="true">{menuOpen ? <X size={21} /> : <Menu size={21} />}</span></button>
       <nav className="stitch-desktop-nav" aria-label="Điều hướng chính"><Link href="/?selection=women#selection-title">Nữ</Link><Link href="/?selection=men#selection-title">Nam</Link><Link href="/san-pham">Bộ sưu tập</Link><Link href="/#cau-chuyen">Lookbook</Link></nav>
-      {brand}
+      {pathname === "/" ? overlayBrand ?? brand : brand}
       <div className="stitch-header-actions">
         <button className="icon-button search-toggle" type="button" aria-label={searchOpen ? "Đóng tìm kiếm" : "Mở tìm kiếm"} aria-expanded={searchOpen} aria-controls="site-search" onClick={() => { setSearchOpen(!searchOpen); setMenuOpen(false); }}><Search size={18} aria-hidden="true" /><span>Tìm kiếm</span></button>
         <Link href="/tai-khoan" className="account-link" aria-label="Tài khoản" onClick={close}><UserRound size={19} aria-hidden="true" /><span>Tài khoản</span></Link>

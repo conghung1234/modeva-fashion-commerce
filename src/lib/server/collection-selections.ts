@@ -2,6 +2,7 @@ import "server-only";
 import {getDatabase} from "../../../database/client";
 import {publicSearch} from "./catalogue";
 import {publicAssets} from "../assets";
+import {productModelThumbnail} from "../product-media";
 import type {CollectionChoice,CollectionSelections} from "../collection-ui";
 
 export async function loadCollectionSelections():Promise<CollectionSelections>{
@@ -22,7 +23,8 @@ export async function loadCollectionSelections():Promise<CollectionSelections>{
     if(!("media" in p)||!p.media.length)throw new Error("PUBLIC_MEDIA_REQUIRED");
     const media=p.media[0],asset=publicAssets[media.assetKey],prices=p.skus.flatMap(s=>"priceVnd" in s&&typeof s.priceVnd==="string"?[s.priceVnd]:[]);
     if(!asset||!prices.length||prices.length!==p.skus.length)throw new Error("PUBLIC_VARIANTS_REQUIRED");
-    return{id:p.id,name:p.name,priceVnd:prices.reduce((price,value)=>BigInt(value)<BigInt(price)?value:price),image:asset.src,panel:asset.panel,alt:media.alt};
+    const model=slug==="thoi-trang-nu"?productModelThumbnail(p):null;
+    return{id:p.id,name:p.name,priceVnd:prices.reduce((price,value)=>BigInt(value)<BigInt(price)?value:price),image:model?.src??asset.src,panel:model?.panel??asset.panel,alt:model?.alt??media.alt};
    })};
   };
   const [men,women,onesies]=await Promise.all([load("thoi-trang-nam",4,"thoi-trang-nu"),load("thoi-trang-nu",4,"thoi-trang-nam"),load("bo-lien-than-doc-la",4)]);

@@ -1,0 +1,23 @@
+{
+  "source": "/brand/modeva-logo.png",
+  "sourceSha256": "fb3532f2d26b5e39c71795d0573e5211c06c142eb9d2ef3ab0936cd960ba4c9c",
+  "method": "Owner-approved Python background-only workflow; white matte removed without resampling. Light header variant keeps the blue mark and uses white lettering for contrast. Original source preserved.",
+  "variants": [
+    {
+      "path": "/brand/modeva-logo-transparent.png",
+      "sha256": "72ebc4a6d3de4372c5ccd6becc2946440e07f81dfef62e665853ff81a1561d28",
+      "size": [
+        2400,
+        960
+      ]
+    },
+    {
+      "path": "/brand/modeva-logo-light.png",
+      "sha256": "2ebcb4064181fe14b43522b6b8e799f218aa78758b025052300595c703fa27db",
+      "size": [
+        2400,
+        960
+      ]
+    }
+  ]
+}

@@ -4514,7 +4514,8 @@
       "expected": [
         "Gợi ý đúng collection",
         "không suy giới tính hồ sơ",
-        "Hero giữ nguyên; không hiện khối nổi bật/bộ liền thân trên homepage"
+        "Hero giữ nguyên; không hiện khối nổi bật/bộ liền thân trên homepage",
+        "Nữ hiển thị đủ bốn ảnh người mẫu đúng binding màu primary đã công bố; các kiểm tra membership, keyboard và responsive giữ nguyên."
       ],
       "priority": "P2",
       "techniques": [
@@ -4527,7 +4528,7 @@
         "title": "Nam and Nu select matching collections while removed homepage previews stay absent",
         "report": "test-results/showcase-e2e.json",
         "command": "pnpm test:showcase",
-        "bodySha256": "d5c7baa410c63104202c67fea3c1c329e9e933f58073bdcf634c037f6e5b36fa"
+        "bodySha256": "7d3a899cba5e046f273f2d02737a6f70a33511e611ff0df6b69b5d9511188fad"
       },
       "blockedReason": null,
       "scopeSource": null

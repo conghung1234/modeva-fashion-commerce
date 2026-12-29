@@ -23,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="vi" className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable}`}><body><a className="skip-link" href="#noi-dung">Đến nội dung chính</a><SiteNavigation brand={<Brand />} /><main id="noi-dung">{children}</main><StitchFooter /></body></html>;
+  return <html lang="vi" className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable}`}><body><a className="skip-link" href="#noi-dung">Đến nội dung chính</a><SiteNavigation brand={<Brand />} overlayBrand={<Brand inverse />} /><main id="noi-dung">{children}</main><StitchFooter /></body></html>;
 }

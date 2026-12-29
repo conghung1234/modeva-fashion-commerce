@@ -19,7 +19,8 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   await page.getByRole("link", { name: "Mua sắm ngay" }).click();
   await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham");
   await page.goto("/");
-  await expect(page.getByRole("contentinfo")).toContainText("chưa mở bán và không thu tiền thật");
+  await expect(page.getByRole("contentinfo")).toContainText("Copyright © 2026 MODEVA. All rights reserved.");
+  await expect(page.locator(".footer-disclosure")).toHaveCount(0);
   const ready = await request.get("/api/health/ready");
   expect(ready.status()).toBe(200);
   expect(ready.headers()["cache-control"]).toBe("no-store");
@@ -55,6 +56,8 @@ test("desktop and mobile layout preserve the design system", async ({ page }) =>
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(page.locator(".stitch-hero")).toHaveCSS("color", "rgb(255, 255, 255)");
     await expect(page.locator(".stitch-header .brand img")).toHaveAttribute("alt", "MODEVA — Fashion & Everyday");
+    await expect(page.locator(".stitch-header .brand img")).toHaveAttribute("src", /modeva-logo-light/);
+    await expect(page.locator(".stitch-header .brand")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     if (width < 1024) {
       await page.getByRole("button", { name: "Mở menu", exact: true }).click();
       await expect(page.getByRole("navigation", { name: "Menu cửa hàng" })).toBeVisible();

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { atlasTile } from "../../src/lib/assets";
-import { productDescription, productImages, productThumbnail } from "../../src/lib/product-media";
+import { productDescription, productImages, productThumbnail, productModelThumbnail } from "../../src/lib/product-media";
 import type { Product } from "../../src/lib/catalogue-ui";
 import bindings from "../../src/lib/try-on-products.json";
 import atlases from "../../src/lib/try-on-atlases.json";
@@ -13,6 +13,12 @@ const penguin: Product = { id: "510000000000000000000063", version: "1", name: "
   skus: [{ id: "black-m", code: "BLK-M", sizeCode: "M", colorCode: "BLK", priceVnd: "1090000" }, { id: "brown-l", code: "BRN-L", sizeCode: "L", colorCode: "BRN", priceVnd: "1090000" }] };
 
 describe("published product color illustrations", () => {
+  it("uses a source-bound primary model preview only while that color and media remain public", () => {
+    expect(productModelThumbnail(penguin)).toMatchObject({kind:"model",colorCode:"BLK",panel:3});
+    expect(productModelThumbnail({...penguin,skus:penguin.skus.slice(1)})).toBeNull();
+    expect(productModelThumbnail({...penguin,id:"unbound"})).toBeNull();
+    expect(productModelThumbnail({...penguin,media:[]})).toBeNull();
+  });
   it("keeps the original and primary on-model photo, switches brown to its own photo and cart tile", () => {
     const black = productImages(penguin, "BLK");
     expect(black.map(m => m.kind)).toEqual(["original", "model"]);

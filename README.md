@@ -130,7 +130,7 @@ The ERD is a conceptual view; MongoDB uses the [canonical 24-collection model](d
 
 ## UI/UX preview
 
-Warm ivory surfaces, dark typography, fashion imagery and Vietnamese-capable Be Vietnam Pro/Lora fonts. Homepage spacing adapts to mobile and desktop; original garment colours are preserved. [Presentation scope](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md) · [Editorial outfits](docs/09-development/EDITORIAL_CATALOGUE.md) · [Colour imagery](docs/09-development/PRODUCT_COLOR_MEDIA.md).
+Warm ivory surfaces, dark typography, fashion imagery and Vietnamese-capable Be Vietnam Pro/Lora fonts. Transparent logo variants, pointer feedback, on-model women’s recommendations and uniform product frames support mobile and desktop. Catalogue pagination offers previous/next navigation; original garment colours are preserved. [Presentation scope](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md) · [Editorial outfits](docs/09-development/EDITORIAL_CATALOGUE.md) · [Colour imagery](docs/09-development/PRODUCT_COLOR_MEDIA.md).
 
 [Wireframes](designs/wireframes/customer-purchase/README.md) · [Prototype sources](designs/prototypes/README.md) · [Historical design reference](designs/brand/interface-selected.png).
 

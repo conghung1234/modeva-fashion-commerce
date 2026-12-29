@@ -130,7 +130,7 @@ ERD là góc nhìn khái niệm; MongoDB dùng [model chuẩn24collections](docs
 
 ## Xem UI/UX
 
-Nền ngà ấm, chữ đen, ảnh thời trang và font Be Vietnam Pro/Lora hỗ trợ tiếng Việt. Khoảng cách trang chính được cân đối cho điện thoại và máy tính; màu trang phục giữ nguyên. [Phạm vi giao diện](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md) · [Trang phục trong ảnh](docs/09-development/EDITORIAL_CATALOGUE.md) · [Ảnh theo màu](docs/09-development/PRODUCT_COLOR_MEDIA.md).
+Nền ngà ấm, chữ đen, ảnh thời trang và font Be Vietnam Pro/Lora hỗ trợ tiếng Việt. Logo trong suốt, hiệu ứng tương tác, ảnh người mẫu Nữ và khung ảnh sản phẩm đồng đều trên điện thoại/máy tính. Cửa hàng có nút trang trước/tiếp theo; màu trang phục giữ nguyên. [Phạm vi giao diện](docs/09-development/STOREFRONT_PRESENTATION_GUIDE.md) · [Trang phục trong ảnh](docs/09-development/EDITORIAL_CATALOGUE.md) · [Ảnh theo màu](docs/09-development/PRODUCT_COLOR_MEDIA.md).
 
 [Wireframes](designs/wireframes/customer-purchase/README.md) · [Nguồn prototype](designs/prototypes/README.md) · [Tham chiếu thiết kế lịch sử](designs/brand/interface-selected.png).
 
