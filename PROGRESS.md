@@ -23,6 +23,10 @@ dừng ở một ca accounts: đọc URL cũ qty=1 ngay sau fill(3), trong khi
 redirect đúng qty=3. Bài kiểm tra nay đợi URL có SKU và qty=3 trước khi
 làm hết hạn phiên; giữ kiểm tra khôi phục lựa chọn và không thêm giỏ/đơn.
 Đây là sửa đồng bộ bài kiểm tra, không đổi auth/runtime hay nới assertion.
+Run `52462998247` của `0a75e27` đạt 194 unit / 306 integration và
+193 trong 194 browser; ca phân trang mới đọc danh sách trang 2 quá sớm khi
+quay về trang 1 (cùng bốn thẻ). Chuyển sang chờ đúng toàn bộ ID sản phẩm
+ở mỗi bước; giữ ba trang, reload, bộ lọc và trạng thái nút. Không sửa runtime.
 Bốn unit regression kiểm lỗi connect/hello, initiation/election, sai set và
 hết lượt; CI/Render của commit sửa phải xác minh riêng sau công bố.
 Kiểm tra phân trang với tài khoản online còn chờ; browser CI có hành trình

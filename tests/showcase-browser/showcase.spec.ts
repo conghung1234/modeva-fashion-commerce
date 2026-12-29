@@ -61,9 +61,9 @@ test("catalogue previous and next pages preserve filters through reload and the 
  const cards=page.locator(".catalogue-grid article .product-card-link"),previous=page.getByRole("link",{name:"← Trang trước",exact:true}),next=page.getByRole("link",{name:"Trang tiếp theo →",exact:true});
  const ids=()=>cards.evaluateAll(xs=>xs.map(x=>x.getAttribute("href")));
  await page.goto(`/san-pham?categoryId=${category.id}&limit=4&sort=name_asc`);await expect(cards).toHaveCount(4);await expect(previous).toHaveCount(0);const first=await ids();
- await next.click();await expect(page).toHaveURL(/cursor=/);await expect(cards).toHaveCount(4);const second=await ids();expect(second).not.toEqual(first);await expect(previous).toBeVisible();
+ await next.click();await expect(page).toHaveURL(/cursor=/);await expect.poll(async()=>{const current=await ids();return current.length===4&&current.every(id=>!first.includes(id));}).toBe(true);const second=await ids();await expect(previous).toBeVisible();
  await next.click();await expect(cards).toHaveCount(2);await expect(next).toHaveCount(0);await expect(previous).toBeVisible();await page.reload();await expect(cards).toHaveCount(2);
- await previous.click();await expect(cards).toHaveCount(4);expect(await ids()).toEqual(second);
- await previous.click();await expect(cards).toHaveCount(4);expect(await ids()).toEqual(first);await expect(previous).toHaveCount(0);
+ await previous.click();await expect.poll(ids).toEqual(second);
+ await previous.click();await expect.poll(ids).toEqual(first);await expect(previous).toHaveCount(0);
  const query=new URL(page.url()).searchParams;expect(query.get("categoryId")).toBe(category.id);expect(query.get("limit")).toBe("4");expect(query.get("sort")).toBe("name_asc");expect(query.has("cursor")).toBe(false);
 });
