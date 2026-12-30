@@ -1,3 +1,19 @@
+# Cân đối tỷ lệ chữ, ảnh và thu gọn khoảng trắng toàn website — 2026-12-30
+
+Theo phản hồi của chủ website sau khi xem trên màn hình rộng:
+- **Mở rộng `.container` trên toàn bộ website** từ `1344px` (lề 96px) lên `1640px` (lề 64px),
+  giảm mạnh khoảng trắng thừa hai bên ở trang chủ và mọi trang con (`/san-pham`, `/san-pham/[id]`,
+  `/gio-hang`, `/dang-nhap`, `/dang-ky`, `/tai-khoan`, `/don-hang`, `/thong-tin/*`, `/van-hanh/*`).
+- **Tăng kích thước chữ & cân đối Hero + Header:** chữ nền `14px → 16px`, nav & hành động header `11px → 13px`,
+  logo header cân lại `184×41px` (giữ trong suốt), tiêu đề Hero `clamp(50px, 5.2vw, 88px)` và mô tả `17–21px`.
+- **Thu gọn khoảng trắng dọc & cân lưới hình ảnh – chữ trên tất cả trang:**
+  nhịp khoảng cách trang chủ `96px → 56px` desktop (`48px` tablet, `40px` mobile),
+  lưới `/san-pham` 4 cột trên desktop rộng, bộ lọc 4 cột gọn 2 hàng, `/van-hanh` 3 cột trên desktop rộng,
+  và giữ responsive sạch không tràn ngang từ `320px` đến `1920px`.
+- Không thay đổi nghiệp vụ, phân quyền, API hoặc dữ liệu Atlas.
+
+---
+
 # Tách ranh giới đăng nhập hợp lý trên giao diện chính — 2026-12-30
 
 Theo yêu cầu chủ website: không ép đăng nhập khi khách chỉ khám phá sản phẩm,

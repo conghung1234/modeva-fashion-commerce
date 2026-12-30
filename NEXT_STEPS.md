@@ -1,10 +1,11 @@
 # Trạng thái hiện hành — 2026-12-30
 
-Đã điều chỉnh ranh giới chuyển hướng đăng nhập hợp lý theo yêu cầu chủ website:
-khách chưa đăng nhập khám phá tự do trang chủ, `/san-pham`, `/san-pham/[productId]` và `/thong-tin`;
-bấm `Tài khoản`, `Giỏ hàng`, `Đơn của bạn`, `Vận hành`, `/trang-thai` hoặc nút `Thêm vào giỏ` khi chưa đăng nhập
-chuyển ngay sang `/dang-nhap` và giữ đích quay lại hợp lệ.
-Chờ xác minh local build/tests, CI đúng SHA và Render live; giữ nguyên dữ liệu Atlas và tiếp nhận yêu cầu chỉnh sửa tiếp theo của chủ website.
+Đã hoàn tất 2 đợt chỉnh sửa theo yêu cầu chủ website:
+1. Tách ranh giới đăng nhập hợp lý (`8bcd633`): khách xem tự do `/`, `/san-pham`, `/san-pham/[id]`, `/thong-tin`;
+   bấm `Tài khoản`, `Giỏ hàng`, `Đơn của bạn`, `Vận hành`, `/trang-thai` hoặc `Thêm vào giỏ` khi chưa đăng nhập chuyển ngay sang `/dang-nhap`.
+2. Cân đối tỷ lệ chữ, hình ảnh và thu gọn khoảng trắng toàn website trên mọi kích thước màn hình (`320px–1920px`).
+
+Chờ xác minh local build/tests, CI đúng SHA và bản chạy online trên Render.
 
 ---
 
