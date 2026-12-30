@@ -18,6 +18,8 @@ Nguồn ràng buộc trong đúng phạm vi: catalogue/FRD cho yêu cầu, matri
 
 ## Hướng dẫn đọc hiện hành — bổ sung 2026-12-21
 
+> **Bản SRS ứng dụng chi tiết theo biểu mẫu đồ án (2026-12-30):** Xem [SRS_APPLICATION_DEVELOPMENT.md](SRS_APPLICATION_DEVELOPMENT.md) (`DOC-SPEC-350`) và bản Word đầy đủ `exports/word/MODEVA_ApplicationDevelopment_SRS.docx` (gồm Sơ đồ Use Case tổng quát, 20 bảng đặc tả Use Case chính/thay thế, 20 Sơ đồ Activity phân làn, 20 Sơ đồ Sequence BCE và bảng đối chiếu 31/31 Core FR đã xây dựng).
+
 SRS giữ nguyên yêu cầu/ID và snapshot phân tích bước 04; các câu “chưa code/Not Run” trong nội dung lịch sử là trạng thái tại mốc đó. Trạng thái triển khai hiện hành theo [README](../../README.vi.md), từng [guide/contract triển khai](../09-development/IMPLEMENTATION_CONTRACT.md) và receipts bước 09. Không coi một bộ runtime test là mọi FR/NFR đã Passed.
 
 | Mục cấu trúc theo mẫu SRS tham khảo | Nơi có nội dung MODEVA / cách dùng |

@@ -1,3 +1,13 @@
+# Hoàn thiện tài liệu SRS chuẩn biểu mẫu đồ án (Use Case, Activity, Sequence) — 2026-12-30
+
+- Xác nhận CI `MODEVA application checks` run `52741849684` trên commit `7039639` **Passed 100%** (`15m49s`).
+- Xây dựng trọn bộ tài liệu đặc tả SRS theo đúng biểu mẫu tham khảo `N08_3_ApplicationDevelopment_SRS.docx`:
+  - Sinh **41 sơ đồ UML độ phân giải cao** (`docs/04-requirements-specification/srs-diagrams/`): 1 Sơ đồ Use Case tổng quát + 20 Sơ đồ Activity phân làn (Tác nhân | Hệ thống) + 20 Sơ đồ Sequence chuẩn BCE có khung `alt`.
+  - Xuất file Word sẵn sàng nộp tại `exports/word/MODEVA_ApplicationDevelopment_SRS.docx` (Times New Roman, bảng 2 cột Tác nhân | Hệ thống cho luồng chính/thay thế, tự giữ đầu mục kèm hình, đối chiếu đủ 41 FR & 31/31 Core FR đã build).
+  - Bổ sung bản Markdown đồng bộ `docs/04-requirements-specification/SRS_APPLICATION_DEVELOPMENT.md` (`DOC-SPEC-350`) và liên kết từ `docs/04-requirements-specification/SRS.md`.
+
+---
+
 # Khóa toàn bộ thao tác khách chưa đăng nhập chuyển ngay sang đăng nhập / đăng ký — 2026-12-30
 
 - Xác nhận CI `MODEVA application checks` run `52733547227` trên commit `bafdb15` **Passed 100%** (`16m18s`).
