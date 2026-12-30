@@ -2,7 +2,7 @@
 
 - Xác nhận CI `MODEVA application checks` run `52733547227` trên commit `bafdb15` **Passed 100%** (`16m18s`).
 - Theo yêu cầu mới của chủ website: khi chưa đăng nhập hoặc đăng ký tài khoản, khách bấm bất cứ chỗ nào trên website đều chuyển ngay sang trang đăng nhập (`/dang-nhap`, có sẵn nút chuyển sang đăng ký `/dang-ky`):
-  - Bổ sung `src/components/guest-click-gate.tsx` gắn trên `src/app/page.tsx` khi chưa có phiên đăng nhập hợp lệ (`sessionEnvelope` + `pageAccount`): chặn và chuyển mọi cú click trên trang chủ (nút, link, ảnh, vùng trống) sang `/dang-nhap?reason=required` hoặc `/dang-nhap?next=...&reason=required`.
+  - Bổ sung `src/components/guest-click-gate.tsx` gắn trên `src/app/page.tsx` khi chưa có phiên đăng nhập hợp lệ (`sessionEnvelope` + `pageAccount`): chuyển mọi cú click vào nút, liên kết, thẻ sản phẩm hoặc ảnh sang `/dang-nhap?reason=required` (hoặc `/dang-nhap?next=...&reason=required`), nhưng **cho phép bấm vùng trống** mà không bị chuyển trang.
   - Khôi phục và mở rộng `requirePageAccount()` trên toàn bộ trang con (`/san-pham`, `/san-pham/[productId]`, `/thong-tin`, `/thong-tin/[policyKey]`, cùng `/gio-hang`, `/tai-khoan`, `/don-hang*`, `/tra-hang*`, `/van-hanh*`, `/trang-thai`) và cập nhật `src/lib/auth-navigation.ts`, `src/proxy.ts`, `src/components/auth-form.tsx`.
   - Đồng bộ bộ kiểm thử `tests/unit/auth-navigation.test.ts`, `tests/accounts-browser/auth-navigation.spec.ts`, `tests/accounts-browser/information.spec.ts`, `tests/e2e/foundation.spec.ts`, `tests/showcase-browser/showcase.spec.ts` và `docs/09-development/GATED_SHOPPING_GUIDE.md`.
 

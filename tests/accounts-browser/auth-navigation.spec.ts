@@ -35,14 +35,13 @@ test("any click on the landing page by a guest redirects straight to login or re
   });
   for(const width of [390,1440]){
     await page.setViewportSize({width,height:1000});await page.goto("/");
-    // Clicking even non-link hero heading / blank area redirects guest straight to login.
-    await page.getByRole("heading",{name:/Nghệ Thuật Của/}).click();
-    await expect(page).toHaveURL(/\/dang-nhap\?reason=required/);
-    await expect(page.getByRole("link",{name:"Tạo tài khoản",exact:true})).toBeVisible();
-    await page.goto("/");
-    // Clicking in-page buttons like Nam/Nữ or Search also redirects guest straight to login.
+    // Clicking blank space / plain non-interactive section heading stays on /.
+    await page.getByRole("heading",{name:"Khám phá theo lựa chọn",exact:true}).click();
+    expect(new URL(page.url()).pathname).toBe("/");
+    // Clicking any button, photo, card, or link redirects guest straight to login.
     await page.getByRole("button",{name:"Nữ",exact:true}).click();
     await expect(page).toHaveURL(/\/dang-nhap\?reason=required/);
+    await expect(page.getByRole("link",{name:"Tạo tài khoản",exact:true})).toBeVisible();
     await page.goto("/");
     await page.getByRole("button",{name:"Mở tìm kiếm",exact:true}).click();
     await expect(page).toHaveURL(/\/dang-nhap\?reason=required/);

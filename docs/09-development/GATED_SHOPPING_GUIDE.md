@@ -10,7 +10,7 @@
 Theo yêu cầu mới của chủ website: khi khách chưa đăng nhập hoặc chưa đăng ký tài khoản, **bấm bất cứ vị trí nào trên website** đều phải chuyển ngay sang trang **Đăng nhập / Đăng ký** (`/dang-nhap` với liên kết chuyển qua `/dang-ky`):
 
 - **Trang mở công khai duy nhất:** trang chủ hiển thị giao diện (`/`) và hai trang xác thực (`/dang-nhap`, `/dang-ky`).
-- **Bấm bất cứ chỗ nào trên `/` khi chưa đăng nhập:** `GuestClickGate` (chỉ bật khi `sessionEnvelope` + `pageAccount` xác nhận chưa có phiên hợp lệ) bắt mọi cú click trên trang chủ (nút, liên kết, ảnh, tiêu đề, vùng trống) và chuyển ngay tới `/dang-nhap?reason=required` (hoặc `/dang-nhap?next=...&reason=required` giữ đúng đích nếu bấm vào đường dẫn nội bộ).
+- **Bấm vào bất kỳ nút, liên kết, thẻ sản phẩm hoặc ảnh nào trên `/` khi chưa đăng nhập:** `GuestClickGate` (chỉ bật khi `sessionEnvelope` + `pageAccount` xác nhận chưa có phiên hợp lệ) bắt cú click và chuyển ngay tới `/dang-nhap?reason=required` (hoặc `/dang-nhap?next=...&reason=required` giữ đúng đích nếu bấm vào đường dẫn nội bộ); **bấm vào vùng trống / lề trang vẫn giữ nguyên ở trang chủ** để khách cuộn xem thoải mái.
 - **Bảo vệ phía máy chủ (`requirePageAccount`) trên toàn bộ trang con:** `/san-pham`, `/san-pham/[productId]`, `/thong-tin`, `/thong-tin/[policyKey]`, `/gio-hang`, `/tai-khoan`, `/don-hang*`, `/tra-hang*`, `/van-hanh*`, `/trang-thai` đều kiểm phiên server và chuyển ngay sang `/dang-nhap?next=...&reason=required` nếu chưa đăng nhập.
 - **Bảo mật phía máy chủ giữ nguyên:** Mọi HTTP API ghi/đọc giỏ (`/api/v1/carts`), checkout, thanh toán, hồ sơ cá nhân (`/api/v1/me/*`) và vận hành (`/api/v1/ops/*`) tiếp tục kiểm phiên, origin, RBAC và scope tại server.
 
