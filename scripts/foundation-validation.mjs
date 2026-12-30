@@ -148,7 +148,7 @@ if (process.argv.includes("--check")) {
   const paymentReport = payments ? JSON.parse(fs.readFileSync(path.join(root, "test-results/payments-e2e.json"), "utf8")) : null;
   if (paymentReport && (paymentReport.stats.expected !== 20 || paymentReport.stats.unexpected || paymentReport.stats.skipped || paymentReport.stats.flaky)) throw new Error("PAYMENT_BROWSER_CASES_NOT_ALL_PASSED");
   const orderReport = orders ? JSON.parse(fs.readFileSync(path.join(root,"test-results/orders-e2e.json"),"utf8")) : null;
-  if (orderReport && (orderReport.stats.expected !== 12 || orderReport.stats.unexpected || orderReport.stats.skipped || orderReport.stats.flaky)) throw new Error("ORDER_BROWSER_CASES_NOT_ALL_PASSED");
+  if (orderReport && (orderReport.stats.expected !== 13 || orderReport.stats.unexpected || orderReport.stats.skipped || orderReport.stats.flaky)) throw new Error("ORDER_BROWSER_CASES_NOT_ALL_PASSED");
   const fulfillmentReport = fulfillment ? JSON.parse(fs.readFileSync(path.join(root,"test-results/fulfillment-e2e.json"),"utf8")) : null;
   if (fulfillmentReport && (fulfillmentReport.stats.expected !== 8 || fulfillmentReport.stats.unexpected || fulfillmentReport.stats.skipped || fulfillmentReport.stats.flaky)) throw new Error("FULFILLMENT_BROWSER_CASES_NOT_ALL_PASSED");
   const deliveryReport = delivery ? JSON.parse(fs.readFileSync(path.join(root,"test-results/delivery-e2e.json"),"utf8")) : null;
