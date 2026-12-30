@@ -1,15 +1,19 @@
 # Cân đối tỷ lệ chữ, ảnh và thu gọn khoảng trắng toàn website — 2026-12-30
 
-Theo phản hồi của chủ website sau khi xem trên màn hình rộng:
-- **Mở rộng `.container` trên toàn bộ website** từ `1344px` (lề 96px) lên `1640px` (lề 64px),
-  giảm mạnh khoảng trắng thừa hai bên ở trang chủ và mọi trang con (`/san-pham`, `/san-pham/[id]`,
-  `/gio-hang`, `/dang-nhap`, `/dang-ky`, `/tai-khoan`, `/don-hang`, `/thong-tin/*`, `/van-hanh/*`).
-- **Tăng kích thước chữ & cân đối Hero + Header:** chữ nền `14px → 16px`, nav & hành động header `11px → 13px`,
-  logo header cân lại `184×41px` (giữ trong suốt), tiêu đề Hero `clamp(50px, 5.2vw, 88px)` và mô tả `17–21px`.
+Theo phản hồi của chủ website sau khi xem trên laptop và màn hình rộng:
+- **Hero toàn màn hình laptop (`100svh`) & chữ to rõ nổi bật:**
+  tiêu đề Hero `clamp(56px, 6vw, 102px)`, mô tả `19–24px`, nút CTA `15px` đậm rõ,
+  header nav `14px` đậm rõ và logo `204×46px` (giữ nền trong suốt).
+- **Mở rộng `.container` sát khung trên toàn bộ website** lên `width: calc(100% - 48px); max-width: 1860px;`
+  (chỉ còn lề 24px mỗi bên trên laptop và 30px trên màn 1920px), bỏ các `max-width` hẹp thừa
+  ở `/san-pham`, `/san-pham/[id]`, `/gio-hang`, `/dang-nhap`, `/dang-ky`, `/tai-khoan`, `/don-hang`,
+  `/thong-tin/*`, `/van-hanh/*` và `/trang-thai`.
 - **Thu gọn khoảng trắng dọc & cân lưới hình ảnh – chữ trên tất cả trang:**
-  nhịp khoảng cách trang chủ `96px → 56px` desktop (`48px` tablet, `40px` mobile),
+  nhịp khoảng cách trang chủ `44px` desktop (`40px` tablet, `32px` mobile),
   lưới `/san-pham` 4 cột trên desktop rộng, bộ lọc 4 cột gọn 2 hàng, `/van-hanh` 3 cột trên desktop rộng,
   và giữ responsive sạch không tràn ngang từ `320px` đến `1920px`.
+- Sửa đồng bộ 1 ca kiểm thử `payments.spec.ts:122` chờ đúng `.notice-danger[role='alert']` sau lỗi mạng
+  thay vì khớp sớm `<next-route-announcer role='alert'>` trước khi POST hoàn tất (không đổi runtime hay nới assertion).
 - Không thay đổi nghiệp vụ, phân quyền, API hoặc dữ liệu Atlas.
 
 ---
