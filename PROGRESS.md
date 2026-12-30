@@ -1,3 +1,15 @@
+# Bỏ khối hướng dẫn chọn size và khối prelude phía trên footer — 2026-12-30
+
+- Xác nhận CI `MODEVA application checks` run `52716760429` trên commit `cbf2e13` **Passed**
+  (toàn bộ `verify:release`, tài liệu và browser/Docker smoke) và Render live đúng `cbf2e13`.
+- Theo yêu cầu mới của chủ website: xóa hoàn toàn hai khối chữ ở cuối trang
+  (`HƯỚNG DẪN CHỌN SIZE — Vừa vặn theo cách của bạn.` trên `src/app/page.tsx` và
+  `KHÁM PHÁ MODEVA` / `MODEVA MEMBERS` trong `src/components/stitch-footer.tsx`),
+  giữ gọn chân trang liên hệ/giờ mở cửa (`SiteFooter`) và bổ sung link `Vận hành` trong `.footer-links`.
+- Đồng bộ `tests/accounts-browser/auth-navigation.spec.ts` và `tests/showcase-browser/showcase.spec.ts`.
+
+---
+
 # Cân đối tỷ lệ chữ, ảnh và thu gọn khoảng trắng toàn website — 2026-12-30
 
 Theo phản hồi của chủ website sau khi xem trên laptop và màn hình rộng:

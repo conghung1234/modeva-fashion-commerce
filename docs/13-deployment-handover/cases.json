@@ -4557,7 +4557,7 @@
       "expected": [
         "Đủ10 bộ nối áo xuống quần;4SKU/mẫu",
         "category membership đúng",
-        "Liên kết chân trang mở tìm bộ liền thân trong cửa hàng, đủ 10 kết quả"
+        "Tìm kiếm và lọc bộ liền thân trong cửa hàng đủ 10 kết quả"
       ],
       "priority": "P2",
       "techniques": [
@@ -4570,7 +4570,7 @@
         "title": "ten original costumes are connected onesies with real variants and shared collection membership",
         "report": "test-results/showcase-e2e.json",
         "command": "pnpm test:showcase",
-        "bodySha256": "9aff7dddb44ad53057d540673039cb413da1fe304b9b6376815c36df402c9f10"
+        "bodySha256": "b80bbbd520a40a1244267bb2cdfda823eb75ff6a3fd1ddd5379fbf7fcece4f04"
       },
       "blockedReason": null,
       "scopeSource": null

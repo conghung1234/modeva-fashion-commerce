@@ -10,7 +10,7 @@ export function SiteHeader() {
 }
 export function SiteFooter() {
   return <footer className="site-footer"><div className="container footer-content">
-    <div className="footer-brand"><Brand /><p>Đơn giản tinh tế, chuẩn gu mỗi ngày.</p><div className="footer-links"><Link href="/thong-tin">Thông tin &amp; chính sách</Link><Link href="/thong-tin/privacy">Bảo mật &amp; thông tin cá nhân</Link><Link href="/don-hang">Đơn của bạn</Link><Link href="/thong-tin/contact">Liên hệ hỗ trợ</Link></div></div>
+    <div className="footer-brand"><Brand /><p>Đơn giản tinh tế, chuẩn gu mỗi ngày.</p><div className="footer-links"><Link href="/thong-tin">Thông tin &amp; chính sách</Link><Link href="/thong-tin/privacy">Bảo mật &amp; thông tin cá nhân</Link><Link href="/don-hang">Đơn của bạn</Link><Link href="/thong-tin/contact">Liên hệ hỗ trợ</Link><Link href="/van-hanh">Vận hành</Link></div></div>
     <section className="footer-contact" aria-labelledby="footer-contact-title"><h2 id="footer-contact-title">Liên hệ</h2><address className="footer-details">
       <p><MapPin size={20} strokeWidth={1.75} aria-hidden="true" /><span>{storeContact.address[0]},<br />{storeContact.address[1]}</span></p>
       <p><Phone size={20} strokeWidth={1.75} aria-hidden="true" /><a href={storeContact.phoneHref}>{storeContact.phone}</a></p>
