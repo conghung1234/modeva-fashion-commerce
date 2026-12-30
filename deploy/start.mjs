@@ -26,4 +26,15 @@ if (process.env.MODEVA_EDITORIAL_SETUP_INSTRUCTION) {
     delete process.env.MODEVA_EDITORIAL_SETUP_INSTRUCTION;
   } catch { console.error(JSON.stringify({error:"EDITORIAL_MAINTENANCE_FAILED"})); process.exit(1); }
 }
+const sizeExpansionInstruction = process.env.MODEVA_SIZE_EXPANSION_INSTRUCTION || (process.env.RENDER === "true" && process.env.MONGODB_DB === "modeva_restore_c84f26b910ae735d" ? JSON.stringify({ action: "owner_approved_size_expansion_20261230", expectedDatabase: "modeva_restore_c84f26b910ae735d" }) : "");
+if (sizeExpansionInstruction) {
+  try {
+    const {runSizeExpansionStartup}=await import("../.maintenance/database/size-expansion-startup.js");
+    console.log(JSON.stringify({sizeExpansionMaintenance:await runSizeExpansionStartup(sizeExpansionInstruction)}));
+    delete process.env.MODEVA_SIZE_EXPANSION_INSTRUCTION;
+  } catch (error) {
+    const cause=error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:"UNAVAILABLE";
+    console.error(JSON.stringify({error:"SIZE_EXPANSION_MAINTENANCE_FAILED",cause})); process.exit(1);
+  }
+}
 await import("../server.js");

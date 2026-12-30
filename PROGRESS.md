@@ -1,3 +1,14 @@
+# Mở rộng đủ 5 size (S, M, L, XL, XXL) và bảng đo cho toàn bộ sản phẩm — 2026-12-30
+
+Theo yêu cầu của chủ website: bổ sung đủ 5 size (`S`, `M`, `L`, `XL`, `XXL`) cùng bảng đo quy chuẩn theo nhóm trang phục cho toàn bộ sản phẩm quần áo đang mở bán.
+- **Thuần bổ sung, bảo toàn 100% dữ liệu Atlas:** chỉ thêm các size còn thiếu cho từng cặp `(sản phẩm, màu)` hiện có, giữ nguyên toàn bộ SKU cũ (`M`, `L`, `XL` sẵn có), tồn kho, lịch sử giao dịch, đơn hàng và `sourceRef` của các đợt nhập trước.
+- **Hạch toán tồn kho mô phỏng đồng bộ (`q = 10` mỗi SKU mới):** dùng bulk transaction (`skus`, `inventory`, `stockMovements` gồm `opening_zero` + `receive`, 1 `stockDocuments` receipt, `operations` idempotent, `auditLogs`), tự chạy 1 lần khi Render khởi động trên database live (`modeva_restore_c84f26b910ae735d`) và trả `AlreadyApplied` ở các lần khởi động sau; không kích hoạt trong local dev, CI hay Docker smoke.
+- **Bảng đo chuẩn 5 size (`S–XXL`, đơn vị `cm`):** tự phân nhóm theo trang phục (Áo/Bộ trang phục, Quần/Chân váy, Đầm, Bộ liền thân) đã kiểm theo Zod schema `guide`; gỡ câu ghi chú cũ `"Size M/L chưa có bảng đo riêng."` ở nhóm lookbook.
+- **Giao diện:** sắp xếp nút chọn biến thể theo thứ tự chuẩn `S → M → L → XL → XXL` theo từng màu trong `src/components/product-detail.tsx` và cập nhật gợi ý lọc size trên `/san-pham`.
+- **Kiểm thử mới:** bổ sung `tests/unit/size-expansion.test.ts` và `tests/integration/size-expansion.test.ts` (kiểm từ chối sai DB, chạy song song idempotent, cân bằng ledger, tương thích `editorial-import`, bảo toàn đặt giữ hàng khi chạy lại).
+
+---
+
 # Bỏ khối hướng dẫn chọn size và khối prelude phía trên footer — 2026-12-30
 
 - Xác nhận CI `MODEVA application checks` run `52716760429` trên commit `cbf2e13` **Passed**

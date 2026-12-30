@@ -6,10 +6,11 @@ import { formatVnd } from "@/lib/money";
 import { accountFetch } from "./account-api";
 import { AddToCart } from "./add-to-cart";
 import { productDescription, productImages } from "@/lib/product-media";
+import { sortSkusBySize } from "@/lib/size-expansion";
 import { ProductGallery } from "./product-gallery";
 
 export function ProductDetail({ product, initialSku = "", initialQuantity = 1, signedIn = true }: { product: Product; initialSku?: string; initialQuantity?: number; signedIn?: boolean }) {
-  const skus = product.skus as Sku[]; const [selected, setSelected] = useState(()=>skus.some(s=>s.id===initialSku)?initialSku:(skus.find(s=>s.availability==="in_stock")??skus[0])?.id??""); const [quantity, setQuantity] = useState(initialQuantity); const [stock, setStock] = useState(""); const [busy, setBusy] = useState(false);
+  const skus = sortSkusBySize(product.skus as Sku[]); const [selected, setSelected] = useState(()=>skus.some(s=>s.id===initialSku)?initialSku:(skus.find(s=>s.availability==="in_stock")??skus[0])?.id??""); const [quantity, setQuantity] = useState(initialQuantity); const [stock, setStock] = useState(""); const [busy, setBusy] = useState(false);
   function selection(id: string, qty: number) { setSelected(id); setQuantity(qty); setStock(""); const url = new URL(window.location.href); if(id) url.searchParams.set("sku",id); url.searchParams.set("qty",String(qty)); window.history.replaceState(null,"",url.pathname+url.search+url.hash); }
   const sku = skus.find(s => s.id === selected);
   async function refresh() { if (!sku) return; setBusy(true); try { const result = await accountFetch<{ availability: string }>(`catalogue/skus/${sku.id}/availability`); setStock(result.availability); } catch { setStock("error"); } finally { setBusy(false); } }

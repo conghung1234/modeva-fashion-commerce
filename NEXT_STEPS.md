@@ -1,11 +1,13 @@
 # Trạng thái hiện hành — 2026-12-30
 
-Đã hoàn tất 2 đợt chỉnh sửa theo yêu cầu chủ website:
+Đã hoàn tất 4 đợt chỉnh sửa theo yêu cầu chủ website:
 1. Tách ranh giới đăng nhập hợp lý (`8bcd633`): khách xem tự do `/`, `/san-pham`, `/san-pham/[id]`, `/thong-tin`;
    bấm `Tài khoản`, `Giỏ hàng`, `Đơn của bạn`, `Vận hành`, `/trang-thai` hoặc `Thêm vào giỏ` khi chưa đăng nhập chuyển ngay sang `/dang-nhap`.
-2. Cân đối tỷ lệ chữ, hình ảnh và thu gọn khoảng trắng toàn website trên mọi kích thước màn hình (`320px–1920px`).
+2. Cân đối tỷ lệ chữ, hình ảnh và thu gọn khoảng trắng toàn website trên mọi kích thước màn hình (`1699d47`, `cbf2e13`, CI `52716760429` Passed).
+3. Bỏ hai khối chữ phía trên chân trang (`39491b6`, Render live đã xác minh).
+4. Mở rộng đủ 5 size (`S`, `M`, `L`, `XL`, `XXL`), tồn kho mô phỏng đồng bộ và bảng đo chuẩn theo nhóm trang phục cho toàn bộ sản phẩm quần áo (thuần bổ sung, bảo toàn toàn bộ SKU/dữ liệu Atlas cũ).
 
-Chờ xác minh local build/tests, CI đúng SHA và bản chạy online trên Render.
+Tiếp theo: hoàn tất kiểm tra local, đẩy commit lên `main`, theo dõi CI đúng SHA và xác minh trực tiếp 5 size trên Render live.
 
 ---
 
