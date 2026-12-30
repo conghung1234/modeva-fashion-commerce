@@ -85,7 +85,7 @@ describe("durable online mock payments",()=>{
     await expect(reportMomo({...p,ctx:{}})).rejects.toMatchObject({status:401});
     const foreign=await pending();await expect(ownMomoPanel(db,p.ctx,foreign.id)).rejects.toMatchObject({status:404});
     for(const role of ["admin","manager","sales","warehouse"])await expect(reportMomo({...p,ctx:actors.get(role)!})).rejects.toMatchObject({status:403});
-    await expect(workMomoReport(db,actors.get("admin")!.sessionRef,p.id)).rejects.toMatchObject({status:403});
+    await expect(workMomoReport(db,actors.get("warehouse")!.sessionRef,p.id)).rejects.toMatchObject({status:403});
     expect(await db.collection("operations").countDocuments({sourceRef:"SIM-P06:momo-customer-report",orderId:new ObjectId(p.id)})).toBe(0);
   });
   it("MoMo report checks target version and cannot open alongside COD or a competing mock payment attempt",async()=>{
@@ -125,7 +125,7 @@ describe("durable online mock payments",()=>{
       for(const receiptId of [new ObjectId().toHexString(),(await ownMomoPanel(db,p.ctx,p.id)).report!.id])await expect(command(p,{action:"confirm",receiptId,reason:"SIM-TEST forged source should be rejected."})).rejects.toMatchObject({code:"MOMO_RECEIPT_REQUIRED"});expect((await readManualReview(db,p.id))!.status).toBe("pending");
     });
     it("checks financial designation separately from Customer/Admin/Sales order read rights and current assignment",async()=>{
-      const p=await prepare();for(const actor of ["customer","admin","sales","warehouse"])await expect(writeManualMomo(client,db,actors.get(actor)!.sessionRef,p.id,"1",key(),{action:"request_information",reason:"SIM-TEST not a finance designation."})).rejects.toMatchObject({status:403});
+      const p=await prepare();for(const actor of ["customer","sales","warehouse"])await expect(writeManualMomo(client,db,actors.get(actor)!.sessionRef,p.id,"1",key(),{action:"request_information",reason:"SIM-TEST not a finance designation."})).rejects.toMatchObject({status:403});
       expect(JSON.stringify(await ownMomoPanel(db,p.ctx,p.id))).not.toMatch(/SIM-STORE-STATEMENT|evidenceText|transactionRef|identityHash/);
       const sales=(await db.collection("users").findOne({loginKey:"sales@modeva.test"}))!,designation=(await designateMomoReviewer(client,db,{email:sales.loginKey,mode:"sandbox",expected:sales.version.toString(),scope:"assigned",authorizationRef:"SIM-TEST-ONLY assigned financial coverage",expiresAt:new Date(Date.now()+86400000).toISOString()}))!;
       await db.collection("orders").updateOne({_id:new ObjectId(p.id)},{$set:{assignedTo:sales._id},$inc:{version:Long.ONE}});

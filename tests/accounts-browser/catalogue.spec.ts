@@ -32,7 +32,7 @@ test("detail selects only real SKU and rechecks availability without fake stock 
 test("six-role catalogue routes and field projections are enforced on the server", async ({ playwright }) => {
   const guest = await playwright.request.newContext({ baseURL: origin }); expect((await guest.get("/api/v1/ops/catalogue/products")).status()).toBe(401); await guest.dispose();
   for (const role of ["Admin", "Store Manager", "Warehouse Staff", "Sales Staff", "Customer"]) {
-    const request = await playwright.request.newContext({ baseURL: origin }); await login(request, role); const res = await request.get("/api/v1/ops/catalogue/products"); expect(res.status()).toBe(["Store Manager", "Warehouse Staff"].includes(role) ? 200 : 403);
+    const request = await playwright.request.newContext({ baseURL: origin }); await login(request, role); const res = await request.get("/api/v1/ops/catalogue/products"); expect(res.status()).toBe(["Admin", "Store Manager", "Warehouse Staff"].includes(role) ? 200 : 403);
     if (role === "Warehouse Staff") expect(JSON.stringify(await res.json())).not.toMatch(/currentPriceVnd|rightsRef|459000/);
     await request.dispose();
   }

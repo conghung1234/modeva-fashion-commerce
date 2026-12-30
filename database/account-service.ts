@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { Long, ObjectId, type Db, type MongoClient, type ClientSession, type Document, type Filter } from "mongodb";
 import { requireCondition, staffRoles, type ContactInput, type GrantInput } from "./account-input";
 import { type Actor, type User } from "./account-policy";
-import { record, audit, fence, permits, validateGrants, authorityAvailable, activeGrants } from "./account-policy";
+import { record, audit, fence, permits, validateGrants, authorityAvailable, activeGrants, hasActiveAdminGrant } from "./account-policy";
 import { resolveActor, contactRecord } from "./account-auth";
 
 export function objectId(id: string) { requireCondition(/^[0-9a-f]{24}$/.test(id), 400, "BAD_REQUEST"); return new ObjectId(id); }
@@ -38,6 +38,7 @@ export async function listStaff(db: Db, actor: Actor, limit: number, after?: str
 }
 export async function assignedCustomerIds(db: Db, a: Actor, s?: ClientSession) {
   await requirePermission(db, a, "profile.read_scope", "assigned", s);
+  if (hasActiveAdminGrant(a.user)) return (await db.collection("customers").distinct("_id", {}, { session: s })) as ObjectId[];
   const sources = await db.collection("purchaseRequests").distinct("customerId", { assignedTo: a.user._id, outcome: "pending", customerId: { $ne: null } }, { session: s });
   const orders = await db.collection("orders").distinct("customerId", { assignedTo: a.user._id, state: { $in: ["Pending", "Confirmed", "Processing", "Shipping", "Delivered"] }, customerId: { $ne: null } }, { session: s });
   return [...sources, ...orders] as ObjectId[];

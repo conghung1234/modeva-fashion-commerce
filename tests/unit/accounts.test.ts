@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { strictJson, parseInput, registerInput, loginInput, addressesInput, versionHeader, passwordInput } from "../../database/account-input";
 import { authConfiguration } from "../../database/account-auth";
-import { defaultGrant, eligible, validateGrants } from "../../database/account-policy";
+import { defaultGrant, eligible, hasActiveAdminGrant, validateGrants, type User } from "../../database/account-policy";
 
 describe("account input and six-role boundaries", () => {
   it("normalizes email and name but keeps password whitespace/codepoints", () => {
@@ -27,6 +27,10 @@ describe("account input and six-role boundaries", () => {
   it("keeps Admin technical and Guest without an account grant", () => {
     expect(defaultGrant("Admin").capabilityCodes).toContain("role.manage_grant"); expect(defaultGrant("Admin").capabilityCodes).not.toContain("profile.read_scope");
     expect(eligible("Guest", "role.manage_grant")).toBe(false); expect(eligible("Warehouse Staff", "staff.manage_identity")).toBe(false);
+    const activeAdmin = { state: "active", personKey: "SIM-P:admin", identityEvidenceRef: "SIM-E", authHandle: "hash", grants: [defaultGrant("Admin")] } as unknown as User;
+    expect(hasActiveAdminGrant(activeAdmin)).toBe(true);
+    expect(hasActiveAdminGrant({ ...activeAdmin, state: "locked" } as unknown as User)).toBe(false);
+    expect(hasActiveAdminGrant({ ...activeAdmin, grants: [defaultGrant("Sales Staff")] } as unknown as User)).toBe(false);
   });
   it("denies empty/wildcard scope and capabilities forbidden for the role", () => {
     const base = defaultGrant("Sales Staff"); expect(() => validateGrants([{ ...base, scopeKeys: [] }])).toThrow();

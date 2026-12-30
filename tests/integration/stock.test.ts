@@ -25,9 +25,10 @@ describe("stock receipts, source ledger and isolation on MongoDB", () => {
     for (const c of credentials) actors.set(c.email.split("@")[0], await startSession(client, db, { loginEmail: c.email, password: c.password }));
   });
   afterAll(async () => { try { if (owned && db.databaseName === name && /^modeva_test_[a-f0-9]{16}$/.test(name)) await db.dropDatabase(); } finally { await client?.close(); } });
-  it("keeps missing balances unknown and denies business access to technical Admin and Customer", async () => {
+  it("keeps missing balances unknown and denies business access to Customer while Admin has full stock scope", async () => {
     expect(await stockView(db, a().actor, sku)).toMatchObject({ q: null, r: null, a: null, h: null, incoming: null, coverage: "unknown" });
-    for (const role of ["admin", "customer"]) { await expect(stockList(db, a(role).actor, 20)).rejects.toMatchObject({ status: 403 }); await expect(write("create", "new", createInput(`DENY-${role}`, "SIM-DENY"), null, role)).rejects.toMatchObject({ status: 403 }); }
+    expect((await stockList(db, a("admin").actor, 20)).items.length).toBeGreaterThan(0);
+    await expect(stockList(db, a("customer").actor, 20)).rejects.toMatchObject({ status: 403 }); await expect(write("create", "new", createInput("DENY-customer", "SIM-DENY"), null, "customer")).rejects.toMatchObject({ status: 403 });
     expect(await db.collection("inventory").countDocuments()).toBe(0);
   });
   it("opens zero only on explicit evidence, repeats without resetting and rejects changed source", async () => {

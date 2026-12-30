@@ -51,7 +51,7 @@ describe("physical count, supported drift and independent adjustment decisions",
   });
   afterAll(async () => { try { if (owned && db.databaseName === name && /^modeva_test_[a-f0-9]{16}$/.test(name)) await db.dropDatabase(); } finally { await client?.close(); } });
   it("denies non-inventory roles, keeps unknown opening unknown and captures book only on server", async () => {
-    for (const role of ["admin", "sales", "customer"]) await expect(write("inventory_count.create", "new", { reference: `DENY-${role}`, skuIds: [sku], reason: "Test" }, null, role)).rejects.toMatchObject({ status: 403 });
+    for (const role of ["sales", "customer"]) await expect(write("inventory_count.create", "new", { reference: `DENY-${role}`, skuIds: [sku], reason: "Test" }, null, role)).rejects.toMatchObject({ status: 403 });
     await expect(create([unknown])).rejects.toMatchObject({ status: 409 }); expect(await db.collection("inventory").findOne({ skuId: new ObjectId(unknown) })).toBeNull();
     const id = await create(); const d = await doc(id); expect(d.lines[0].qAtCount).toBe(10); expect(d.lines[0].countedQty).toBeNull(); expect((await inventoryDocumentView(d)).appliedOperationId).toBeNull();
     expect(await b()).toMatchObject({ q: 10, r: 0 });

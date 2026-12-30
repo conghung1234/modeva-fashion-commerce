@@ -1,4 +1,4 @@
-export const roleLabels: Record<string, string> = { Admin: "Quản trị kỹ thuật", "Store Manager": "Quản lý cửa hàng", "Sales Staff": "Nhân viên bán hàng", "Warehouse Staff": "Nhân viên kho", Customer: "Khách hàng", Guest: "Khách vãng lai" };
+export const roleLabels: Record<string, string> = { Admin: "Quản trị viên (Quyền cao nhất)", "Store Manager": "Quản lý cửa hàng", "Sales Staff": "Nhân viên bán hàng", "Warehouse Staff": "Nhân viên kho", Customer: "Khách hàng", Guest: "Khách vãng lai" };
 export type Contact = { name: string; phone: string | null; email: string | null };
 export type Address = { addressKey: string; recipient: Contact; addressText: string; isDefault: boolean };
 export type Profile = { id: string; version: string; contact: Contact & { verificationState: string }; identityState: string; addresses: Address[] };

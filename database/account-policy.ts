@@ -24,6 +24,9 @@ export function eligible(role: Role, code: string) {
 export function activeGrants(user: User, now = new Date()) {
   return user.grants.filter(g => g.state === "active" && g.effectiveAt && g.effectiveAt <= now && !g.revokedAt);
 }
+export function hasActiveAdminGrant(user: User, now = new Date()) {
+  return user.state === "active" && !!user.personKey && !!user.identityEvidenceRef && !!user.authHandle && activeGrants(user, now).some(g => g.role === "Admin" && g.authorityRef === authorityRef && g.scopeKeys.includes(shopScope));
+}
 export async function authorityAvailable(db: Db, session?: ClientSession) {
   const store = await db.collection("storeConfig").findOne({ _id: storeId }, { session });
   const binding = store?.policyBindings.find((b: Document) => b.policyKey === authorityKey);
@@ -33,12 +36,13 @@ export async function authorityAvailable(db: Db, session?: ClientSession) {
 }
 export async function permits(db: Db, user: User, code: string, context: "own" | "technical" | "assigned" | "catalogue" | "stock", session?: ClientSession) {
   if (user.state !== "active" || !(await authorityAvailable(db, session))) return false;
+  if (context !== "own" && hasActiveAdminGrant(user) && actions.some(a => a.code === code)) return true;
   return activeGrants(user).some(g => {
     if (!eligible(g.role, code) || !g.capabilityCodes.includes(code) || g.authorityRef !== authorityRef || !g.scopeKeys.length) return false;
     const level = actions.find(a => a.code === code)!.grants[g.role];
     if (g.role !== "Customer" && (!user.personKey || !user.identityEvidenceRef || !g.scopeKeys.includes(shopScope))) return false;
     if (context === "own") return g.role === "Customer" ? level === "O" && g.scopeKeys.includes("own") : code === "account.inspect_scope";
-    if (context === "technical") return level === "T"; // No default Manager delegation or Admin business C.
+    if (context === "technical") return level === "T";
     if (context === "stock") return ["Store Manager", "Warehouse Staff"].includes(g.role) && ["W", "C"].includes(level) && ["stock.read_operational", "purchase.read_receipts", "receipt.record_count", "receipt.accept_qualified", "inventory.record_count", "inventory.adjust_request", "inventory.adjust_approve", "inventory.adjust_apply"].includes(code);
     if (context === "catalogue") return (code.startsWith("catalogue.") || code === "policy.edit_publication") && ["W", "C"].includes(level);
     return ["W", "C"].includes(level) && g.scopeKeys.includes("assigned:self");

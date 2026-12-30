@@ -67,8 +67,9 @@ test("MoMo notification API keeps origin, strict inputs, target version and owne
 test("MoMo review reader follows current staff scope and provides no receipt confirmation command",async({request})=>{
   const o=await pending(request),report=await data<MomoReport>(await command(request,`orders/${o.id}/momo-transfer`,{},o.version)),path=`ops/orders/${o.id}/momo-transfer`;
   expect(await data<MomoReport>(await accounts.get("Store Manager")!.get(`/api/v1/${path}`))).toMatchObject({id:report.id,receiptConfirmed:false});
-  for(const role of ["Admin","Customer","Warehouse Staff"])expect((await accounts.get(role)!.get(`/api/v1/${path}`)).status()).toBe(403);
-  expect((await accounts.get("Sales Staff")!.get(`/api/v1/${path}`)).status()).toBe(404);
+  expect(await data<MomoReport>(await accounts.get("Admin")!.get(`/api/v1/${path}`))).toMatchObject({id:report.id,receiptConfirmed:false});
+  expect(await data<MomoReport>(await accounts.get("Sales Staff")!.get(`/api/v1/${path}`))).toMatchObject({id:report.id,receiptConfirmed:false});
+  for(const role of ["Customer","Warehouse Staff"])expect((await accounts.get(role)!.get(`/api/v1/${path}`)).status()).toBe(403);
   expect((await command(accounts.get("Store Manager")!,path,{confirmed:true},o.version)).status()).toBe(404);
 });
 
@@ -128,7 +129,8 @@ test("manual MoMo finance UI confirms independent receipt and recovers a committ
 test("manual MoMo API enforces financial role, source, exact amount and strict HTTP boundary",async({request})=>{
  const o=await pending(request);await data(await command(request,`orders/${o.id}/momo-transfer`,{},o.version));const path=`ops/orders/${o.id}/momo-review`,manager=accounts.get("Store Manager")!;
  expect((await manager.post(`/api/v1/${path}`,{data:{action:"prepare",merchantOrderEvidence:""}})).status()).toBe(403);
- for(const role of ["Admin","Customer","Sales Staff","Warehouse Staff"])expect((await accounts.get(role)!.get(`/api/v1/${path}`)).status()).toBe(403);
+ for(const role of ["Customer","Sales Staff","Warehouse Staff"])expect((await accounts.get(role)!.get(`/api/v1/${path}`)).status()).toBe(403);
+ expect((await accounts.get("Admin")!.get(`/api/v1/${path}`)).status()).toBe(200);
  expect((await manager.post(`/api/v1/${path}`,{headers:{...headers,"X-Modeva-Momo-Mode":"live","If-Match":`"v${o.version}"`,"Idempotency-Key":crypto.randomUUID()},data:{action:"prepare",merchantOrderEvidence:""}})).status()).toBe(409);
  expect((await manager.get(`/api/v1/${path}?paid=true`)).status()).toBe(400);expect((await command(manager,path,{action:"prepare",merchantOrderEvidence:""})).status()).toBe(428);
  expect((await command(manager,path,{action:"prepare",merchantOrderEvidence:"",paid:true},o.version)).status()).toBe(422);await data(await command(manager,path,{action:"prepare",merchantOrderEvidence:""},o.version));

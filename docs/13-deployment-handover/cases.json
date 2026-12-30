@@ -169,7 +169,7 @@
         "title": "all five authenticated roles enforce server routes; Guest remains without a role grant",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "fa8f286d9ec9ecb8f60128f20677f87236d783dba344f1fa04c0544c0e104a0c"
+        "bodySha256": "cc3c2992ec025b78ef349b93870a0b3d8ef41e29e14bf145ca39e5162f39b233"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -579,7 +579,7 @@
         "title": "six-role catalogue routes and field projections are enforced on the server",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "000a2230cdd4beecd83a5ef606b6bd6cb7af2a06d80c5741622d769748eb2b8c"
+        "bodySha256": "b50ae0104dadb7210fd739a15ab4035b2687a10fa0b4fba20c83e89bfab4eb06"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -783,7 +783,7 @@
         "title": "reports enforce current six-role scope for summary and drilldown",
         "report": "test-results/accounts-e2e.json",
         "command": "pnpm test:accounts",
-        "bodySha256": "82d6e22e99e0338d603267968f996cbda907b84c52bde87a13a97825c6376f9e"
+        "bodySha256": "645c738d8437a20c56ab1e1fd2433bb202c951e43e553129940a59376a84522f"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -1325,7 +1325,7 @@
         "title": "Manager cannot approve their own proposal and unrelated Sales cannot read its budget",
         "report": "test-results/aftersales-e2e.json",
         "command": "pnpm test:aftersales",
-        "bodySha256": "f08de792af8766f1d04d517ea5d239cdac0d94bf658847ba1578c60a579f9ca8"
+        "bodySha256": "9c7e1adeda4d21c4e9a0aced61f067362e67e2a86d5cbc53e81443509de9a3a3"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -1445,7 +1445,7 @@
         "title": "strict HTTP uses order/root/promotion versions and current roles without force flags",
         "report": "test-results/cancellations-e2e.json",
         "command": "pnpm test:cancellations",
-        "bodySha256": "82fbbf3c2ce40867835415c5ffa99afbf236b9981e8922558871471bc4876437"
+        "bodySha256": "dbf900169b3c0d9d2c5d16f625e6dafc849b7b461778f94ed079aaf070b2cc0b"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -2925,7 +2925,7 @@
         "title": "six-role inventory access and wrong-kind/unsafe commands are checked on the server",
         "report": "test-results/inventory-e2e.json",
         "command": "pnpm test:inventory",
-        "bodySha256": "162df6b3e07ff8fe67a8e35bc1dc23138e4b0a8941d8d551645723f0c2716c38"
+        "bodySha256": "a5efed2fe2098fd0ad064fd025a82a751a4d26d412ad6585dd04ac7428ee4092"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -3822,7 +3822,7 @@
         "title": "Guest and six-role stock routes enforce current server scope and receipt kind",
         "report": "test-results/stock-e2e.json",
         "command": "pnpm test:stock",
-        "bodySha256": "ab36be98c5493709503d8d821c2e1e0640da2812fc2477cefb63573f5f63d0a5"
+        "bodySha256": "a9847997752de7078ac696e7ca0830fe7aebf0524807ac12746b9b18e8c6ef7e"
       },
       "blockedReason": null,
       "scopeSource": null
@@ -4611,7 +4611,7 @@
         "title": "all five staff and a generated customer can sign in while report rights stay separate",
         "report": "test-results/showcase-e2e.json",
         "command": "pnpm test:showcase",
-        "bodySha256": "c8831fe8bfcc7e2924708d1b54c31d7b43946675503245cdd6e02f0ae5724e76"
+        "bodySha256": "dd663456b62c04497ed88135b22a7b6383cb2237b8240bc969eb285fec7fdbd4"
       },
       "blockedReason": null,
       "scopeSource": null

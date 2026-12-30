@@ -59,10 +59,11 @@ describe("Catalogue MongoDB transactions and published discovery", () => {
       await expect(publicProduct(db, linenId.toHexString())).rejects.toMatchObject({ status: 404 });
     } finally { await products.updateOne({ _id: linenId }, { $set: { media: original } }); }
   });
-  it("keeps Admin, Sales and Customer out of catalogue master, and masks Warehouse price/media", async () => {
-    for (const role of ["admin", "sales", "customer"]) await expect(workProducts(db, a(role).actor)).rejects.toMatchObject({ status: 403 });
+  it("keeps Sales and Customer out of catalogue master, gives Admin full authority, and masks Warehouse price/media", async () => {
+    for (const role of ["sales", "customer"]) await expect(workProducts(db, a(role).actor)).rejects.toMatchObject({ status: 403 });
+    expect((await workProducts(db, a("admin").actor)).items.length).toBeGreaterThan(0);
     const view = await workProducts(db, a("warehouse").actor); expect(JSON.stringify(view)).not.toMatch(/currentPriceVnd|rightsRef|description|459000/);
-    for (const role of ["admin", "warehouse", "sales", "customer"]) await expect(write("productCreate", "new", { name: "Mẫu", slug: "mau-moi", categoryIds: ["100000000000000000000001"], description: "Mô phỏng", reason: "Test" }, null, role)).rejects.toMatchObject({ status: 403 });
+    for (const role of ["warehouse", "sales", "customer"]) await expect(write("productCreate", "new", { name: "Mẫu", slug: "mau-moi", categoryIds: ["100000000000000000000001"], description: "Mô phỏng", reason: "Test" }, null, role)).rejects.toMatchObject({ status: 403 });
   });
   it("stores a Warehouse proposal and audit without changing master or inventory", async () => {
     const before = await db.collection("products").countDocuments(); const r = await write("proposal", "new", { productId: null, proposedName: "Mẫu đề xuất", proposedSkuCode: "SIM-NEW-M", reason: "Mô phỏng đề xuất" }, null, "warehouse");
@@ -80,7 +81,7 @@ describe("Catalogue MongoDB transactions and published discovery", () => {
     const current = await db.collection("storeConfig").findOne({ _id: storeId }); await write("publication", "new", { ...input, title: "Phiên bản hai" }, current!.version.toString());
     expect((await publicPolicy(db, "about")).version).toBe("2"); expect(await db.collection("policies").countDocuments({ policyKey: "about" })).toBe(2);
     expect(await catalogueOperation(db, a().actor, first.operation.id)).toMatchObject({ kind: "catalogue" });
-    await expect(write("publication", "new", input, "1", "admin")).rejects.toMatchObject({ status: 403 });
+    await expect(write("publication", "new", input, "1", "sales")).rejects.toMatchObject({ status: 403 });
   });
   let productId: string; let skuId: string;
   const productInput = { name: "Mẫu kiểm thử mô phỏng", slug: "mau-test", categoryIds: ["100000000000000000000001"], description: "Chưa công bố", reason: "Kiểm thử" };

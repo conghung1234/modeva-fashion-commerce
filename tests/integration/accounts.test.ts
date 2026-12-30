@@ -64,8 +64,8 @@ describe("MongoDB account lifecycle and authorization", () => {
     await expect(startSession(client, db, { loginEmail: u.loginKey, password: credentials.find(c => c.email === u.loginKey)!.password })).rejects.toMatchObject({ status: 401 });
     await db.collection("users").updateOne({ _id: u._id }, { $set: { state: "active" } });
   });
-  it("keeps Admin technical, and denies staff/Customer cross-role access", async () => {
-    expect(await permits(db, actor("admin").actor.user, "profile.read_scope", "assigned")).toBe(false);
+  it("keeps Admin highest authority over staff/ops, and denies staff/Customer cross-role access", async () => {
+    expect(await permits(db, actor("admin").actor.user, "profile.read_scope", "assigned")).toBe(true);
     await expect(ownProfile(db, actor("admin").actor)).rejects.toMatchObject({ status: 403 });
     for (const role of ["customer", "sales", "warehouse", "manager"]) await expect(listStaff(db, actor(role).actor, 20)).rejects.toMatchObject({ status: 403 });
     expect((await listStaff(db, actor("admin").actor, 20))).toHaveLength(4);

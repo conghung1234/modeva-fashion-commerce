@@ -29,7 +29,7 @@ export async function smokeDeployment(infra,fixtureFile,evidence,image){
    const r=await playwrightRequest.newContext({baseURL:origin,ignoreHTTPSErrors:true});
    try{const login=await r.post("/api/v1/auth/session",{headers,data:{loginEmail:a.email,password:a.password}});expect(login.status()).toBe(200);const cookie=(await r.storageState()).cookies.find(c=>c.name==="__Host-modeva_session");expect(cookie&&{secure:cookie.secure,httpOnly:cookie.httpOnly,sameSite:cookie.sameSite,path:cookie.path,domain:cookie.domain}).toEqual({secure:true,httpOnly:true,sameSite:"Lax",path:"/",domain:"localhost"});const text=await(await r.get("/api/v1/me/account")).text();expect(text).not.toMatch(/authHandle|lookupVerifier/);
     if(role==="Store Manager"||role==="Customer"||role==="Admin"){
-     const q=new URLSearchParams({start:fixture.start,end:fixture.end,asOf:new Date().toISOString(),channel:"web",definitionVersion:"SIM-COM-1"}),response=await r.get(`/api/v1/ops/reports/RPT-03?${q}`);expect(response.status()).toBe(role==="Store Manager"?200:403);if(role==="Store Manager")expect((await response.json()).data.value.count).toBe("300");
+     const q=new URLSearchParams({start:fixture.start,end:fixture.end,asOf:new Date().toISOString(),channel:"web",definitionVersion:"SIM-COM-1"}),response=await r.get(`/api/v1/ops/reports/RPT-03?${q}`);expect(response.status()).toBe(role==="Store Manager"||role==="Admin"?200:403);if(role==="Store Manager"||role==="Admin")expect((await response.json()).data.value.count).toBe("300");
     }
    }finally{await r.dispose();}
   }

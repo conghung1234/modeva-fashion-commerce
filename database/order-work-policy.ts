@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { BSON,Long,ObjectId,type Db,type ClientSession,type Document,type MongoClient } from "mongodb";
 import { storeId } from "./common";
-import { record,fence,audit,activeGrants,authorityAvailable,shopScope,type User } from "./account-policy";
+import { record,fence,audit,activeGrants,authorityAvailable,hasActiveAdminGrant,shopScope,type User } from "./account-policy";
 import { requireCondition } from "./account-input";
 import { objectId } from "./account-service";
 export const orderWorkPolicyId=new ObjectId("90000000000000000000000a"),orderWorkPolicyKey="commerce.order-work";
@@ -12,6 +12,7 @@ export async function orderWorkPolicy(db:Db,s?:ClientSession){const store=await 
 export async function orderScope(db:Db,u:User,codes:string[],s?:ClientSession):Promise<"domain"|"assigned"|null>{
   if(u.state!=="active"||!u.personKey||!u.identityEvidenceRef||!u.authHandle||!await authorityAvailable(db,s))return null;
   const store=await db.collection("storeConfig").findOne({_id:storeId},{session:s});if(!store?.policyBindings.some((b:Document)=>b.policyKey===orderWorkPolicyKey))return null;await orderWorkPolicy(db,s);const allowed=["work.read_handoff","request.intake","order.read_scope",...orderDelegatedCodes];if(!codes.length||!codes.every(c=>allowed.includes(c)))return null;
+  if(hasActiveAdminGrant(u))return "domain";
   for(const g of activeGrants(u)){if(!["Store Manager","Sales Staff"].includes(g.role)||g.authorityRef!=="SIM-FND-1"||!g.scopeKeys.includes(shopScope)||!codes.every(c=>g.capabilityCodes.includes(c)))continue;
     if(g.role==="Sales Staff"){if(g.scopeKeys.includes("assigned:self"))return "assigned";continue;}
     const conditional=codes.filter(c=>orderDelegatedCodes.includes(c));if(!conditional.length)return "domain";

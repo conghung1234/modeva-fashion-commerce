@@ -37,7 +37,7 @@ test.afterAll(async () => { for (const context of contexts.values()) await conte
 
 test("six-role inventory access and wrong-kind/unsafe commands are checked on the server", async ({ page, request }) => {
   expect((await request.get("/api/v1/ops/stock-documents?kind=count")).status()).toBe(401); await page.goto("/van-hanh/kiem-ke"); await expect(page).toHaveURL(/\/dang-nhap(?:\?|$)/);
-  for (const role of ["Admin", "Customer", "Sales Staff", "Warehouse Staff", "Store Manager"]) for (const kind of ["count", "adjustment"]) expect((await ctx(role).get(`/api/v1/ops/stock-documents?kind=${kind}`)).status()).toBe(["Warehouse Staff", "Store Manager"].includes(role) ? 200 : 403);
+  for (const role of ["Admin", "Customer", "Sales Staff", "Warehouse Staff", "Store Manager"]) for (const kind of ["count", "adjustment"]) expect((await ctx(role).get(`/api/v1/ops/stock-documents?kind=${kind}`)).status()).toBe(["Admin", "Warehouse Staff", "Store Manager"].includes(role) ? 200 : 403);
   const input = { reference: "SIM-UNSAFE", skuIds: [sku], reason: "Test" };
   expect((await ctx().post("/api/v1/ops/stock-documents/counts", { data: input })).status()).toBe(403); expect((await post("ops/stock-documents/counts", { ...input, qAtCount: 99 })).status()).toBe(422);
   expect((await post("ops/stock-documents/000000000000000000000001/approve-adjustment", { reason: "Test" }, "1")).status()).toBe(403);

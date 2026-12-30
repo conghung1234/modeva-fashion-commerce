@@ -2,7 +2,7 @@ import { ObjectId,type Db, type MongoClient, type Document, type ClientSession }
 import { z } from "zod";
 import { parseInput, requireCondition } from "./account-input";
 import { resolveActor } from "./account-auth";
-import { activeGrants, authorityAvailable, shopScope,type User } from "./account-policy";
+import { activeGrants, authorityAvailable, hasActiveAdminGrant, shopScope,type User } from "./account-policy";
 import { storeId } from "./common";
 
 export const metricNames = ["Tiền hàng trước giảm", "Doanh thu thuần quản trị", "Đơn tạo trong kỳ", "Tỷ lệ hủy theo cohort tạo", "Tỷ lệ trả theo cohort giao", "AOV lúc ghi nhận ban đầu", "SKU bán ròng", "Tồn kho tại mốc", "Khách quay lại có nhận diện", "Khuyến mãi — mô tả"];
@@ -21,7 +21,7 @@ export function reportQuery(metric:string,p:URLSearchParams,now=new Date()) {
 export async function reportActor(db:Db,ref:string|undefined,s?:ClientSession){
  const a=await resolveActor(db,ref,s);requireCondition(await canReadReports(db,a.user,s),403,"FORBIDDEN");return a;
 }
-export async function canReadReports(db:Db,user:User,s?:ClientSession){return user.state==="active"&&await authorityAvailable(db,s)&&!!user.personKey&&!!user.identityEvidenceRef&&activeGrants(user).some(g=>g.role==="Store Manager"&&g.authorityRef==="SIM-FND-1"&&g.scopeKeys.includes(shopScope)&&g.capabilityCodes.includes("report.view_drilldown"));}
+export async function canReadReports(db:Db,user:User,s?:ClientSession){return user.state==="active"&&await authorityAvailable(db,s)&&!!user.personKey&&!!user.identityEvidenceRef&&(hasActiveAdminGrant(user)||activeGrants(user).some(g=>g.role==="Store Manager"&&g.authorityRef==="SIM-FND-1"&&g.scopeKeys.includes(shopScope)&&g.capabilityCodes.includes("report.view_drilldown")));}
 export type ReportFacts={orders:Document[];sales:Document[];adjustments:Document[];cancellations:Document[];deliveries:Document[];returns:Document[];stock:Document[];complete:boolean};
 export function calculateReport(metric:string,q:ReportQuery,d:ReportFacts){
  const as=Date.parse(q.asOf),start=Date.parse(q.start),end=Date.parse(q.end),known=(x:Document)=>Date.parse(x.recordedAt)<=as&&Date.parse(x.occurredAt)<=as,period=(x:Document)=>known(x)&&Date.parse(x.occurredAt)>=start&&Date.parse(x.occurredAt)<end;

@@ -66,7 +66,7 @@ test("all five authenticated roles enforce server routes; Guest remains without 
     const request = await playwright.request.newContext({ baseURL: origin });
     const account = await login(request, role); expect(account.roles).toEqual([role]);
     expect((await request.get("/api/v1/ops/staff")).status()).toBe(role === "Admin" ? 200 : 403);
-    expect((await request.get("/api/v1/ops/customers")).status()).toBe(["Store Manager", "Sales Staff"].includes(role) ? 200 : 403);
+    expect((await request.get("/api/v1/ops/customers")).status()).toBe(["Admin", "Store Manager", "Sales Staff"].includes(role) ? 200 : 403);
     const profile = await request.get("/api/v1/me/profile"); expect(profile.status()).toBe(role === "Customer" ? 200 : 403);
     const self = await request.get("/api/v1/me/account"); expect(self.headers()["cache-control"]).toBe("no-store");
     expect(await self.text()).not.toMatch(/authHandle|personKey|lookupVerifier|sessionRef|identityEvidenceRef/);

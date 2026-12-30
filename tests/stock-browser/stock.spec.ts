@@ -33,8 +33,8 @@ test.afterAll(async () => { for (const context of contexts.values()) await conte
 test("Guest and six-role stock routes enforce current server scope and receipt kind", async ({ request }) => {
   expect((await request.get("/api/v1/ops/stock")).status()).toBe(401);
   for (const role of ["Admin", "Customer", "Sales Staff", "Warehouse Staff", "Store Manager"]) {
-    const res = await ctx(role).get("/api/v1/ops/stock"); expect(res.status()).toBe(["Admin", "Customer"].includes(role) ? 403 : 200);
-    const docs = await ctx(role).get("/api/v1/ops/stock-documents?kind=receipt"); expect(docs.status()).toBe(["Warehouse Staff", "Store Manager"].includes(role) ? 200 : 403);
+    const res = await ctx(role).get("/api/v1/ops/stock"); expect(res.status()).toBe(role === "Customer" ? 403 : 200);
+    const docs = await ctx(role).get("/api/v1/ops/stock-documents?kind=receipt"); expect(docs.status()).toBe(["Admin", "Warehouse Staff", "Store Manager"].includes(role) ? 200 : 403);
   }
   expect((await ctx().get("/api/v1/ops/stock-documents")).status()).toBe(400);
   expect((await ctx().get("/api/v1/ops/stock-documents?kind=count")).status()).toBe(200);
