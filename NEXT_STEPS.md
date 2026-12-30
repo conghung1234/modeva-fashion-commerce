@@ -7,9 +7,10 @@
 3. Bỏ hai khối chữ phía trên chân trang (`39491b6`, Render live đã xác minh).
 4. Mở rộng đủ 5 size (`S`, `M`, `L`, `XL`, `XXL`), tồn kho mô phỏng đồng bộ và bảng đo chuẩn theo nhóm trang phục cho toàn bộ sản phẩm quần áo (`03cd87b`).
 5. Gỡ sản phẩm `Áo khoác be cài nút và áo len kem` (`71000000000000000000000b`) bằng `state: "retired"` (`378d6bc`, CI `52723425436` Passed, Render live đã xác minh).
-6. Đồng bộ nền kiến trúc đá vôi Địa Trung Hải cho 160 sản phẩm chưa có nền kiến trúc (40 sheet người mẫu mặc thử trên hành lang cột đá vôi + 21 sheet ảnh phẳng trên mặt đá travertine, giữ nguyên 12 mẫu Lookbook), hiển thị đồng nhất trên `/san-pham`.
+6. Đồng bộ nền kiến trúc đá vôi Địa Trung Hải cho 160 sản phẩm chưa có nền kiến trúc (`c7774ea`, CI `52726928731` Passed 100%, Render live đã xác minh).
+7. Sửa lỗi hiệu năng N+1 MongoDB queries ở `database/catalogue.ts` & `src/lib/server/collection-selections.ts` (giảm độ trễ trang chủ và `/san-pham`), đồng bộ ảnh người mẫu cho mục Nam trên trang chủ và sửa lỗi thiếu khoảng trắng trong `src/components/own-orders.tsx`.
 
-Tiếp theo: hoàn tất kiểm tra local, đẩy commit lên `main`, theo dõi CI đúng SHA và xác minh trên Render live.
+Tiếp theo: kiểm tra local, đẩy commit lên `main`, theo dõi CI đúng SHA và chạy lại kiểm thử trình duyệt headless + đo tốc độ trực tiếp trên Render live.
 
 ---
 

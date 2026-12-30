@@ -1,3 +1,14 @@
+# Kiểm thử toàn diện live và sửa lỗi N+1 query / giao diện — 2026-12-30
+
+- Kiểm thử tổng thể trực tiếp trên `https://modeva-demo.onrender.com` phát hiện lỗi hiệu năng nghiêm trọng **N+1 MongoDB queries** sau khi mở rộng lên 5 size (`S–XXL`):
+  - Trang chủ `/` mất **33,26 giây** (~1.500 truy vấn tuần tự trên Atlas M0 WAN) và `/san-pham` mất **11,61 giây** (~240 truy vấn tuần tự), đôi lúc gây rớt kết nối (`ERR_CONNECTION_CLOSED`) khi điều hướng liên tiếp.
+- **Khắc phục:**
+  - `database/catalogue.ts`: gộp truy vấn SKU và tồn kho theo lô (`batchProductViews`, `availabilityMap` dùng `$in`) cho `productView`, `searchProducts` và `workProducts` — giảm số truy vấn mỗi trang từ ~240–600 xuống chỉ **3 truy vấn**, giữ nguyên 100% logic phân trang, kiểm tra quyền và kết quả trả về.
+  - `src/lib/server/collection-selections.ts`: giảm kích thước lô nạp từ `50` xuống `16` và bật `productModelThumbnail(p)` đồng nhất cho cả **Nam** và **Nữ** trên trang chủ.
+  - `src/components/own-orders.tsx`: sửa 4 lỗi dính chữ thiếu khoảng trắng (`số lượng`, `giảm SP`, `giảm mã`, `SKU`).
+
+---
+
 # Đồng bộ nền kiến trúc đá vôi Địa Trung Hải cho toàn bộ sản phẩm còn lại — 2026-12-30
 
 - Xác nhận CI `MODEVA application checks` run `52723425436` trên commit `378d6bc` **Passed** (bao gồm integration test mở rộng 5 size `S–XXL`, gỡ sản phẩm `71000000000000000000000b`, toàn bộ unit/Playwright và Docker HTTPS smoke) và Render live đã xác minh đủ 172 sản phẩm 5 size + ẩn mẫu đã gỡ.

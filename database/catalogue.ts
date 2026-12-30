@@ -17,23 +17,50 @@ export async function catalogueAccess(db: Db, a: Actor, write = false, s?: Clien
 function base(d: Document) { return { id: d._id.toHexString() as string, version: d.version.toString() as string, name: String(d.name), slug: String(d.slug) }; }
 export function categoryView(d: Document) { return { ...base(d), parentId: d.parentId?.toHexString() ?? null, state: String(d.state) }; }
 function validMedia(m: Document) { return !!publicAssets[m.assetKey] && ((m.rightsRef === assetRights && [assetCredit, legacyAssetCredit].includes(m.credit)) || (m.rightsRef === editorialRights && m.credit === editorialCredit && editorialProducts.some(p=>p.assetKey===m.assetKey))) && !!m.alt; }
-export async function availability(db: Db, skuId: ObjectId, s?: ClientSession) {
-  const balance = await db.collection("inventory").findOne({ skuId }, { session: s });
-  return !balance || balance.coverage !== "known" ? "unknown" : balance.q > balance.r ? "in_stock" : "out_of_stock";
+function availabilityFromBalance(balance?: Document | null) {
+  return !balance || balance.coverage !== "known" ? "unknown" as const : balance.q > balance.r ? "in_stock" as const : "out_of_stock" as const;
 }
-export async function productView(db: Db, p: Document, mode: "public" | "master" | "identity", s?: ClientSession) {
-  const rows = await db.collection("skus").find({ productId: p._id, ...(mode === "public" ? { state: "active" } : {}) }, { session: s }).sort({ _id: 1 }).limit(101).toArray();
+export async function availability(db: Db, skuId: ObjectId, s?: ClientSession) {
+  return availabilityFromBalance(await db.collection("inventory").findOne({ skuId }, { projection: { coverage: 1, q: 1, r: 1 }, session: s }));
+}
+async function availabilityMap(db: Db, skuIds: ObjectId[], s?: ClientSession) {
+  const map = new Map<string, "unknown" | "in_stock" | "out_of_stock">();
+  if (!skuIds.length) return map;
+  const rows = await db.collection("inventory").find({ skuId: { $in: skuIds } }, { projection: { skuId: 1, coverage: 1, q: 1, r: 1 }, session: s }).toArray();
+  for (const row of rows) map.set((row.skuId as ObjectId).toHexString(), availabilityFromBalance(row));
+  return map;
+}
+function formatProductView(p: Document, rows: Document[], mode: "public" | "master" | "identity", avail: Map<string, "unknown" | "in_stock" | "out_of_stock">) {
   requireCondition(rows.length <= 100, 422, "VALIDATION_FAILED");
-  const skus = await Promise.all(rows.map(async sku => {
+  const skus = rows.map(sku => {
     const identity = { id: sku._id.toHexString(), version: sku.version.toString(), code: sku.code as string, sizeCode: sku.sizeCode as string, colorCode: sku.colorCode as string, state: sku.state as string };
     if (mode === "identity") return identity;
     if (mode === "master") return { identity, currentPriceVnd: sku.currentPriceVnd.toString() as string };
-    return { id: identity.id, code: identity.code, sizeCode: identity.sizeCode, colorCode: identity.colorCode, priceVnd: sku.currentPriceVnd.toString() as string, availability: await availability(db, sku._id, s) };
-  }));
+    return { id: identity.id, code: identity.code, sizeCode: identity.sizeCode, colorCode: identity.colorCode, priceVnd: sku.currentPriceVnd.toString() as string, availability: avail.get(identity.id) ?? ("unknown" as const) };
+  });
   const shared = { ...base(p), categoryIds: p.categoryIds.map((x: ObjectId) => x.toHexString()) as string[], sizeGuide: p.sizeGuide ?? null, skus };
   if (mode === "identity") return { ...shared, view: "identity", state: p.state };
   const media = p.media.filter((m: Document) => mode !== "public" || m.state === "published" && validMedia(m)).map((m: Document) => mode === "public" ? { assetKey: m.assetKey, path: publicAssets[m.assetKey].src, alt: m.alt, credit: m.rightsRef === editorialRights ? editorialCredit : assetCredit } : { assetKey: m.assetKey, alt: m.alt, credit: m.credit, rightsRef: m.rightsRef, state: m.state });
   return mode === "public" ? { ...shared, description: p.description as string, media } : { ...shared, view: "master", state: p.state, description: p.description, media };
+}
+async function batchProductViews(db: Db, products: Document[], mode: "public" | "master" | "identity", s?: ClientSession) {
+  if (!products.length) return [];
+  const productIds = products.map(p => p._id);
+  const allRows = await db.collection("skus").find({ productId: { $in: productIds }, ...(mode === "public" ? { state: "active" } : {}) }, { session: s }).sort({ _id: 1 }).toArray();
+  const byProduct = new Map<string, Document[]>();
+  for (const row of allRows) {
+    const key = (row.productId as ObjectId).toHexString();
+    const list = byProduct.get(key) ?? [];
+    list.push(row);
+    byProduct.set(key, list);
+  }
+  const avail = mode === "public" ? await availabilityMap(db, allRows.map(r => r._id as ObjectId), s) : new Map<string, "unknown" | "in_stock" | "out_of_stock">();
+  return products.map(p => formatProductView(p, byProduct.get(p._id.toHexString()) ?? [], mode, avail));
+}
+export async function productView(db: Db, p: Document, mode: "public" | "master" | "identity", s?: ClientSession) {
+  const rows = await db.collection("skus").find({ productId: p._id, ...(mode === "public" ? { state: "active" } : {}) }, { session: s }).sort({ _id: 1 }).limit(101).toArray();
+  const avail = mode === "public" ? await availabilityMap(db, rows.map(r => r._id as ObjectId), s) : new Map<string, "unknown" | "in_stock" | "out_of_stock">();
+  return formatProductView(p, rows, mode, avail);
 }
 export type PublicProduct = Awaited<ReturnType<typeof publicProduct>>;
 export async function publicProduct(db: Db, id: string, s?: ClientSession) {
@@ -56,21 +83,22 @@ export async function searchProducts(db: Db, query: inputs.Search, after?: After
     pipeline.push({ $match: { $or: [{ [field]: { [op]: val } }, { [field]: val, _id: { [op]: objectId(after.id) } }] } });
   }
   pipeline.push({ $sort: { [field]: direction, ...(field !== "_id" ? { _id: direction } : {}) } });
-  // Consume until one extra eligible product, including across unpublished media rows.
-  const items: PublicProduct[] = []; let last: After | undefined;
+  // Consume until one extra eligible product, including across unpublished media rows, then batch SKU/stock reads.
+  const eligible: Document[] = []; let last: After | undefined; let hasMore = false;
   const cursor = db.collection("products").aggregate(pipeline);
   try { for await (const p of cursor) {
     if (!p.media.some((m: Document) => m.state === "published" && validMedia(m))) continue;
-    if (items.length === query.limit) return { items, after: last! };
-    items.push(await publicProduct(db, p._id.toHexString())); last = { id: p._id.toHexString(), value: String(p[field]) };
+    if (eligible.length === query.limit) { hasMore = true; break; }
+    eligible.push(p); last = { id: p._id.toHexString(), value: String(p[field]) };
   } } finally { await cursor.close(); }
-  return { items, after: null };
+  const items = await batchProductViews(db, eligible, "public");
+  return { items, after: hasMore ? last! : null };
 }
 export async function workProducts(db: Db, a: Actor, limit = 20, after?: string) {
   requireCondition(await catalogueAccess(db, a), 403, "FORBIDDEN");
   const master = await catalogueAccess(db, a, true);
   const rows = await db.collection("products").find(after ? { _id: { $gt: objectId(after) } } : {}).sort({ _id: 1 }).limit(limit + 1).toArray();
-  return { items: await Promise.all(rows.slice(0, limit).map(p => productView(db, p, master ? "master" : "identity"))), after: rows.length > limit ? rows[limit - 1]._id.toHexString() : null };
+  return { items: await batchProductViews(db, rows.slice(0, limit), master ? "master" : "identity"), after: rows.length > limit ? rows[limit - 1]._id.toHexString() : null };
 }
 export async function writeCatalogue(client: MongoClient, db: Db, ref: string, intent: Omit<Parameters<typeof mutate>[3], "kind">) {
   const action = intent.action; const target = intent.target;

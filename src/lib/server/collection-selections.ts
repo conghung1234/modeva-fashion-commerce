@@ -16,14 +16,14 @@ export async function loadCollectionSelections():Promise<CollectionSelections>{
    const categoryId=category._id.toHexString(),items:Awaited<ReturnType<typeof publicSearch>>["items"]=[];
    let cursor:string|null=null;
    do{
-    const result:Awaited<ReturnType<typeof publicSearch>>=await publicSearch(new URLSearchParams({categoryId,limit:"50",sort:"name_asc",...(cursor?{cursor}:{})}));
+    const result:Awaited<ReturnType<typeof publicSearch>>=await publicSearch(new URLSearchParams({categoryId,limit:"16",sort:"name_asc",...(cursor?{cursor}:{})}));
     items.push(...result.items.filter(p=>!excluded||!p.categoryIds.includes(excluded._id.toHexString())));cursor=result.nextCursor;
    }while(cursor&&items.length<limit);
    return{categoryId,items:items.slice(0,limit).map(p=>{
     if(!("media" in p)||!p.media.length)throw new Error("PUBLIC_MEDIA_REQUIRED");
     const media=p.media[0],asset=publicAssets[media.assetKey],prices=p.skus.flatMap(s=>"priceVnd" in s&&typeof s.priceVnd==="string"?[s.priceVnd]:[]);
     if(!asset||!prices.length||prices.length!==p.skus.length)throw new Error("PUBLIC_VARIANTS_REQUIRED");
-    const model=slug==="thoi-trang-nu"?productModelThumbnail(p):null;
+    const model=productModelThumbnail(p);
     return{id:p.id,name:p.name,priceVnd:prices.reduce((price,value)=>BigInt(value)<BigInt(price)?value:price),image:model?.src??asset.src,panel:model?.panel??asset.panel,alt:model?.alt??media.alt};
    })};
   };
