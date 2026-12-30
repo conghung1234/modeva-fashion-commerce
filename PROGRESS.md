@@ -1,3 +1,22 @@
+# Tách ranh giới đăng nhập hợp lý trên giao diện chính — 2026-12-30
+
+Theo yêu cầu chủ website: không ép đăng nhập khi khách chỉ khám phá sản phẩm,
+chỉ chuyển ngay sang `/dang-nhap` ở đúng các điểm cần tài khoản/nghiệp vụ.
+
+- **Mở công khai (không bắt đăng nhập):** Trang chủ (`/`), Bộ sưu tập & Tìm kiếm (`/san-pham`),
+  Chi tiết sản phẩm (`/san-pham/[productId]` gồm chọn màu/size/số lượng, xem bảng size và kiểm tra tình trạng hàng),
+  cùng `/thong-tin/*`.
+- **Chuyển thẳng `/dang-nhap?next=...&reason=required` khi chưa đăng nhập:**
+  `Tài khoản` (`/tai-khoan`), `Giỏ hàng` (`/gio-hang`), `Đơn của bạn` (`/don-hang*`, `/tra-hang*`),
+  `Vận hành` (`/van-hanh*`), `/trang-thai`, và hành động bấm **`Thêm vào giỏ`** trên trang chi tiết sản phẩm
+  (giữ nguyên `sku` và `qty` đã chọn để quay lại sau khi đăng nhập, không tự thêm giỏ ngầm).
+- Giữ nguyên toàn bộ kiểm tra phiên, origin, RBAC và scope phía API/server; không chạm dữ liệu Atlas.
+- Đồng bộ `src/lib/auth-navigation.ts`, `src/proxy.ts`, `src/components/add-to-cart.tsx`, `src/components/account-api.ts`,
+  tài liệu [GATED_SHOPPING_GUIDE.md](docs/09-development/GATED_SHOPPING_GUIDE.md) và các bộ test liên quan.
+  Kiểm tra local, CI đúng SHA và Render live được ghi riêng sau khi chạy.
+
+---
+
 # Tiếp tục xác minh giao diện và sửa khởi động CI - 2026-12-29
 
 Sáu chỉnh sửa giao diện đã công bố ở `59910d4`; Render deployment

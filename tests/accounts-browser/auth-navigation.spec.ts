@@ -17,16 +17,16 @@ async function signIn(page:Page){
 async function expire(page:Page){const user=(await(await page.request.get("/api/v1/me/account")).json()).data;await ownedDatabase(db=>db.collection("sessions").updateMany({userId:new ObjectId(user.id)},{$set:{expiresAt:new Date(Date.now()-1000)}}));}
 test.beforeEach(async()=>{await ownedDatabase(db=>db.collection("auditLogs").deleteMany({subjectType:"auth_bucket"}));});
 
-test("Guest direct shopping routes and shopping APIs require login while public pages remain accessible",async({page,request})=>{
+test("Guest private routes and shopping APIs require login while public browsing pages remain accessible",async({page,request})=>{
   test.setTimeout(90000);
-  for(const path of ["/san-pham?sort=price_asc",`/san-pham/${product}`,"/gio-hang","/tai-khoan","/don-hang","/don-hang/000000000000000000000001","/tra-hang/000000000000000000000001","/van-hanh","/van-hanh/tai-khoan","/trang-thai"]){await page.goto(path);await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe(path);await expect(page.getByText(/Vui lòng đăng nhập để tiếp tục mua sắm/)).toBeVisible();}
-  for(const path of ["/","/dang-nhap","/dang-ky","/thong-tin"]){await page.goto(path);expect(new URL(page.url()).pathname).toBe(path);}
+  for(const path of ["/gio-hang","/tai-khoan","/don-hang","/don-hang/000000000000000000000001","/tra-hang/000000000000000000000001","/van-hanh","/van-hanh/tai-khoan","/trang-thai"]){await page.goto(path);await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe(path);await expect(page.getByText(/Vui lòng đăng nhập để tiếp tục mua sắm/)).toBeVisible();}
+  for(const path of ["/","/san-pham?sort=price_asc",`/san-pham/${product}`,"/dang-nhap","/dang-ky","/thong-tin"]){await page.goto(path);expect(new URL(page.url()).pathname).toBe(path.split("?")[0]);}
   const counts=()=>ownedDatabase(db=>Promise.all(["carts","orders","payments"].map(name=>db.collection(name).countDocuments())));const before=await counts();
   for(const path of ["carts","checkouts","orders/000000000000000000000001/online-payments"]){const response=await request.post(`/api/v1/${path}`,{headers:{...headers,"Idempotency-Key":crypto.randomUUID()},data:{}});expect(response.status()).toBe(401);expect(response.headers()["set-cookie"]).toBeUndefined();}
   expect(await counts()).toEqual(before);
 });
 
-test("homepage preview toggles remain public and desktop or mobile shopping navigation returns through login",async({page})=>{
+test("homepage browsing stays public while account, cart, orders, workspace and add-to-cart redirect immediately to login",async({page})=>{
   test.setTimeout(120000);
   // The compact accounts fixture predates the Nam/Nu catalogue. Add only two
   // category memberships in this owned DB so this test exercises real links.
@@ -38,11 +38,23 @@ test("homepage preview toggles remain public and desktop or mobile shopping navi
   for(const width of [390,1440]){
     await page.setViewportSize({width,height:1000});await page.goto("/");
     const choice=page.getByRole("group",{name:"Lựa chọn Nam hoặc Nữ"});
-    for(const gender of ["Nữ","Nam"]){await choice.getByRole("button",{name:gender,exact:true}).click();expect(new URL(page.url()).pathname).toBe("/");const link=page.getByRole("link",{name:new RegExp(`Xem tất cả đồ ${gender.toLowerCase()}`)});const target=await link.getAttribute("href");await link.click();await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe(target);await page.goto("/");}
-    for(const [index,link] of [()=>page.getByRole("banner").getByRole("link",{name:"Giỏ hàng",exact:true}),()=>page.getByRole("banner").getByRole("link",{name:"Tài khoản",exact:true}),()=>page.getByRole("navigation",{name:width<1024?"Menu cửa hàng":"Điều hướng chính"}).getByRole("link",{name:"Bộ sưu tập",exact:true}),()=>page.locator('.recommendation-card').first(),()=>page.getByRole('link',{name:'Mua sắm ngay',exact:true})].entries()){if(index===2&&width<1024)await page.getByRole("button",{name:"Mở menu",exact:true}).click();const current=link(),target=await current.getAttribute("href");await current.click();await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe(target);await page.goto("/");}
-    await page.getByRole("button",{name:"Mở tìm kiếm",exact:true}).click();await page.getByLabel("Tìm nhanh sản phẩm").fill("linen");await page.getByRole("button",{name:"Tìm kiếm →",exact:true}).click();await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(new URL(page.url()).searchParams.get("next")!,origin).searchParams.get("q")).toBe("linen");
+    for(const gender of ["Nữ","Nam"]){await choice.getByRole("button",{name:gender,exact:true}).click();expect(new URL(page.url()).pathname).toBe("/");const link=page.getByRole("link",{name:new RegExp(`Xem tất cả đồ ${gender.toLowerCase()}`)});const target=await link.getAttribute("href");await link.click();await expect(page).toHaveURL(origin+target!);await page.goto("/");}
+    for(const [index,link] of [()=>page.getByRole("navigation",{name:width<1024?"Menu cửa hàng":"Điều hướng chính"}).getByRole("link",{name:"Bộ sưu tập",exact:true}),()=>page.locator('.recommendation-card').first(),()=>page.getByRole('link',{name:'Mua sắm ngay',exact:true})].entries()){if(index===0&&width<1024)await page.getByRole("button",{name:"Mở menu",exact:true}).click();const current=link(),target=await current.getAttribute("href");await current.click();await expect(page).toHaveURL(origin+target!);await page.goto("/");}
+    await page.getByRole("button",{name:"Mở tìm kiếm",exact:true}).click();await page.getByLabel("Tìm nhanh sản phẩm").fill("linen");await page.getByRole("button",{name:"Tìm kiếm →",exact:true}).click();await expect(page).toHaveURL(/\/san-pham\?q=linen/);await page.goto("/");
+    for(const link of [()=>page.getByRole("banner").getByRole("link",{name:"Giỏ hàng",exact:true}),()=>page.getByRole("banner").getByRole("link",{name:"Tài khoản",exact:true}),()=>page.getByRole("contentinfo").getByRole("link",{name:"Đơn của bạn",exact:true}),()=>page.getByRole("navigation",{name:"Khám phá cửa hàng"}).getByRole("link",{name:"Vận hành",exact:true})]){const current=link(),target=await current.getAttribute("href");await current.click();await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe(target);await page.goto("/");}
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
+  await page.goto(`/san-pham/${product}`);
+  await page.getByRole("button",{name:"M / Kem",exact:true}).click();await page.getByLabel("Số lượng sản phẩm",{exact:true}).fill("2");
+  const expectedTarget=`/san-pham/${product}?sku=${sku}&qty=2`;
+  await expect(page).toHaveURL(origin+expectedTarget);
+  await page.getByRole("button",{name:"Thêm vào giỏ",exact:true}).click();
+  await expect(page).toHaveURL(/\/dang-nhap\?/);
+  expect(new URL(page.url()).searchParams.get("next")).toBe(expectedTarget);
+  expect(new URL(page.url()).searchParams.get("reason")).toBe("required");
+  await signIn(page);await expect(page).toHaveURL(origin+expectedTarget);
+  await expect(page.getByRole("button",{name:"M / Kem",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByLabel("Số lượng sản phẩm",{exact:true})).toHaveValue("2");
 });
 
 test("login retains query and fragment destinations, rejects external redirects and preserves the registration detour",async({page})=>{
@@ -55,7 +67,7 @@ test("login retains query and fragment destinations, rejects external redirects 
 });
 
 test("expired sessions preserve the chosen SKU and quantity without adding or ordering automatically",async({page})=>{
-  await page.goto(`/san-pham/${product}`);await signIn(page);await expect(page).toHaveURL(`${origin}/san-pham/${product}`);
+  await page.goto(`/dang-nhap?${new URLSearchParams({next:`/san-pham/${product}`})}`);await signIn(page);await expect(page).toHaveURL(`${origin}/san-pham/${product}`);
   await page.getByRole("button",{name:"M / Kem",exact:true}).click();await page.getByLabel("Số lượng sản phẩm",{exact:true}).fill("3");
   const target=`/san-pham/${product}?sku=${sku}&qty=3`;
   // Wait for the input handler's history update before expiring the session

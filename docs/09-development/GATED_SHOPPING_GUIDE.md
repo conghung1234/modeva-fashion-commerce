@@ -5,7 +5,19 @@
 | Document ID | DOC-SPEC-283 |
 | Nguồn | Prompt 3 được người dùng giao ngày 2026-12-23; DEC-160 |
 
-## Phạm vi hiện hành
+## Cập nhật ranh giới đăng nhập hợp lý — 2026-12-30
+
+Theo yêu cầu chủ website, tách rõ phần **khám phá công khai** với phần **riêng tư/mua sắm cần đăng nhập**:
+
+- **Công khai (khách chưa đăng nhập xem trực tiếp, không ép sang `/dang-nhap`):** Trang chủ (`/`), tìm kiếm & danh mục (`/san-pham`), chi tiết sản phẩm (`/san-pham/[productId]` gồm ảnh theo màu, chọn size/màu/số lượng, kiểm tra tình trạng hàng và bảng size), `/thong-tin` và các trang chính sách con, `/dang-nhap`, `/dang-ky`.
+- **Chuyển ngay sang `/dang-nhap?next=...&reason=required` khi chưa đăng nhập:**
+  - Header: **Tài khoản** (`/tai-khoan`), **Giỏ hàng** (`/gio-hang`).
+  - Footer & Menu di động: **Đơn của bạn** (`/don-hang`, `/don-hang/[orderId]`, `/tra-hang/[caseId]`), **Vận hành** (`/van-hanh` và toàn bộ `/van-hanh/*`).
+  - Trang kỹ thuật nội bộ: `/trang-thai`.
+  - Nút **Thêm vào giỏ** trên `/san-pham/[productId]` khi chưa có phiên đăng nhập (giữ đúng `?sku=...&qty=...` để quay lại sau khi đăng nhập, không tự thêm giỏ/đặt đơn ngầm).
+- **Bảo mật phía máy chủ giữ nguyên:** Mọi HTTP API ghi/đọc giỏ (`/api/v1/carts`), checkout, thanh toán, hồ sơ cá nhân (`/api/v1/me/*`) và vận hành (`/api/v1/ops/*`) tiếp tục kiểm phiên, origin, RBAC và scope tại server.
+
+## Phạm vi lịch sử (mốc 2026-12-23)
 
 Khách chưa đăng nhập xem trang chủ, nội dung xem trước và chuyển Nam/Nữ tại
 chỗ. Đăng nhập, đăng ký, `/thong-tin` và các trang con liên hệ/chính sách vẫn

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { requiresLogin, resumeLogin } from "@/lib/auth-navigation";
+import { safeReturnTo, resumeLogin } from "@/lib/auth-navigation";
 
 export class ApiError extends Error {
   constructor(message: string, public status = 0, public fields: { field: string; message: string }[] = [], public code = "") { super(message); }
@@ -12,7 +12,7 @@ export async function accountFetch<T>(path: string, options: RequestInit = {}): 
   if (response.status === 204) return undefined as T;
   const result = await response.json();
   if (!response.ok) {
-    if (response.status === 401 && !path.startsWith("auth/") && requiresLogin(window.location.pathname)) {
+    if (response.status === 401 && !path.startsWith("auth/") && Boolean(safeReturnTo(window.location.pathname))) {
       window.dispatchEvent(new Event("modeva:session-expired"));
       resumeLogin();
     }

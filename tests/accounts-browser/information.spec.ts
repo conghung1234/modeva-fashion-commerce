@@ -55,7 +55,7 @@ test("information navigation, anchors and guarded shopping links work across pho
   await expect(page).toHaveURL(/#returns-2$/);
   await page.goto("/thong-tin/shopping");
   await page.getByRole("navigation", { name: "Tiếp tục cùng MODEVA", exact: true }).getByRole("link", { name: "Khám phá bộ sưu tập", exact: false }).click();
-  await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham");
+  await expect(page).toHaveURL(/\/san-pham$/);
   await page.goto("/thong-tin/privacy");
   await page.getByRole("navigation", { name: "Tiếp tục cùng MODEVA", exact: true }).getByRole("link", { name: "Mở tài khoản của bạn", exact: false }).click();
   await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe("/tai-khoan");

@@ -1,3 +1,13 @@
+# Trạng thái hiện hành — 2026-12-30
+
+Đã điều chỉnh ranh giới chuyển hướng đăng nhập hợp lý theo yêu cầu chủ website:
+khách chưa đăng nhập khám phá tự do trang chủ, `/san-pham`, `/san-pham/[productId]` và `/thong-tin`;
+bấm `Tài khoản`, `Giỏ hàng`, `Đơn của bạn`, `Vận hành`, `/trang-thai` hoặc nút `Thêm vào giỏ` khi chưa đăng nhập
+chuyển ngay sang `/dang-nhap` và giữ đích quay lại hợp lệ.
+Chờ xác minh local build/tests, CI đúng SHA và Render live; giữ nguyên dữ liệu Atlas và tiếp nhận yêu cầu chỉnh sửa tiếp theo của chủ website.
+
+---
+
 # Điểm tiếp tục xác minh sáu chỉnh sửa - 2026-12-29
 
 Giao diện `59910d4` đã Live và rà ảnh Nữ/font/logo/footer/responsive online.

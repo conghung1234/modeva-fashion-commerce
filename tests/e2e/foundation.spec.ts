@@ -17,7 +17,7 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   expect(linen.skus.some((s:{priceVnd:string})=>s.priceVnd==="459000")).toBe(true);
   expect(linen.description).toMatch(/Sản phẩm và mức giá mô phỏng/);
   await page.getByRole("link", { name: "Mua sắm ngay" }).click();
-  await expect(page).toHaveURL(/\/dang-nhap\?/); expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham");
+  await expect(page).toHaveURL(/\/san-pham$/);
   await page.goto("/");
   await expect(page.getByRole("contentinfo")).toContainText("Copyright © 2026 MODEVA. All rights reserved.");
   await expect(page.locator(".footer-disclosure")).toHaveCount(0);
@@ -31,8 +31,11 @@ test("home reads the seeded catalogue, navigation and disclosure work", async ({
   await page.getByRole("button", { name: "Mở tìm kiếm", exact: true }).click();
   await page.getByLabel("Tìm nhanh sản phẩm").fill("linen");
   await page.getByRole("button", { name: "Tìm kiếm →", exact: true }).click();
+  await expect(page).toHaveURL(/\/san-pham\?q=linen$/);
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("link", { name: "Tài khoản", exact: true }).click();
   await expect(page).toHaveURL(/\/dang-nhap\?/);
-  expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham?q=linen");
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/tai-khoan");
   expect(errors).toEqual([]);
 });
 

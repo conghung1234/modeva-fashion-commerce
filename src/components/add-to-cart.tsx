@@ -2,14 +2,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { CartView } from "../../database/cart";
+import { resumeLogin } from "@/lib/auth-navigation";
 import { useAccountMutation } from "./account-api";
 import { AccountFeedback } from "./account-feedback";
-export function AddToCart({ skuId, quantity = 1 }: { skuId?: string; quantity?: number }) {
+export function AddToCart({ skuId, quantity = 1, signedIn = true }: { skuId?: string; quantity?: number; signedIn?: boolean }) {
   const create = useAccountMutation(), replace = useAccountMutation(); const [notice, setNotice] = useState("");
   const [pending, setPending] = useState<{ cart: CartView; skuId: string; quantity: number } | null>(null);
   useEffect(() => { if (replace.error?.status && replace.error.status !== 503) setPending(null); }, [replace.error]);
   async function add() {
-    if (!skuId) return; setNotice("");
+    if (!skuId) return;
+    if (!signedIn) { resumeLogin(false); return; }
+    setNotice("");
     const job = pending ?? { cart: await create.submit<CartView>("carts", "POST", {}), skuId, quantity }; if (!job.cart) return;
     setPending({ cart: job.cart, skuId: job.skuId, quantity: job.quantity }); const found = job.cart.lines.find(l => l.skuId === job.skuId);
     const lines = found ? job.cart.lines.map(l => l.skuId === job.skuId ? { ...l, qty: l.qty + job.quantity } : l) : [...job.cart.lines, { skuId: job.skuId, qty: job.quantity }];

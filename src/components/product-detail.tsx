@@ -8,7 +8,7 @@ import { AddToCart } from "./add-to-cart";
 import { productDescription, productImages } from "@/lib/product-media";
 import { ProductGallery } from "./product-gallery";
 
-export function ProductDetail({ product, initialSku = "", initialQuantity = 1 }: { product: Product; initialSku?: string; initialQuantity?: number }) {
+export function ProductDetail({ product, initialSku = "", initialQuantity = 1, signedIn = true }: { product: Product; initialSku?: string; initialQuantity?: number; signedIn?: boolean }) {
   const skus = product.skus as Sku[]; const [selected, setSelected] = useState(()=>skus.some(s=>s.id===initialSku)?initialSku:(skus.find(s=>s.availability==="in_stock")??skus[0])?.id??""); const [quantity, setQuantity] = useState(initialQuantity); const [stock, setStock] = useState(""); const [busy, setBusy] = useState(false);
   function selection(id: string, qty: number) { setSelected(id); setQuantity(qty); setStock(""); const url = new URL(window.location.href); if(id) url.searchParams.set("sku",id); url.searchParams.set("qty",String(qty)); window.history.replaceState(null,"",url.pathname+url.search+url.hash); }
   const sku = skus.find(s => s.id === selected);
@@ -18,7 +18,7 @@ export function ProductDetail({ product, initialSku = "", initialQuantity = 1 }:
     <fieldset className="variant-options"><legend>Chọn size và màu</legend>{skus.map(s => <button key={s.id} type="button" aria-pressed={selected === s.id} onClick={() => selection(s.id,quantity)}>{s.sizeCode} / {colorName(s.colorCode)}</button>)}</fieldset>
     <label>Số lượng<input aria-label="Số lượng sản phẩm" type="number" min={1} max={99} value={quantity} onChange={event => { const qty=Number(event.target.value); if(Number.isInteger(qty)&&qty>=1&&qty<=99) selection(selected,qty); }} /></label>
     <div className="stock-note" aria-live="polite">{sku ? <><strong>Đang chọn: Size {sku.sizeCode} · {colorName(sku.colorCode)}</strong><p>{status === "in_stock" ? "Còn hàng tại thời điểm kiểm tra" : status === "out_of_stock" ? "Tạm hết hàng" : status === "error" ? "Chưa kiểm tra được. Vui lòng thử lại." : "Chưa xác định được tồn kho"}</p><button className="text-button" type="button" disabled={busy} onClick={refresh}>{busy ? "Đang kiểm tra…" : "Kiểm tra lại tình trạng hàng"}</button></> : "Chọn một tổ hợp size/màu để xem thông tin."}</div>
-    <AddToCart skuId={sku?.id} quantity={quantity} /><p className="muted">Chọn đúng size và màu bạn thích. Giỏ và báo giá chưa giữ hàng.</p>
+    <AddToCart skuId={sku?.id} quantity={quantity} signedIn={signedIn} /><p className="muted">Chọn đúng size và màu bạn thích. Giỏ và báo giá chưa giữ hàng.</p>
     <details className="size-guide"><summary>Hướng dẫn chọn size</summary>{product.sizeGuide ? <><p>{product.sizeGuide.method}</p><div className="table-scroll"><table><caption>Số đo theo mẫu — đơn vị cm</caption><thead><tr><th>Size</th><th>Thông số</th><th>Số đo</th></tr></thead><tbody>{product.sizeGuide.rows.map((r, i) => <tr key={i}><td>{r.sizeCode}</td><td>{r.label}</td><td>{r.valueText} {r.unit}</td></tr>)}</tbody></table></div><p className="muted">Nguồn: {product.sizeGuide.creditRef}</p></> : <p>Bảng size của mẫu này đang được chuẩn bị.</p>}</details>
   </div></div>;
 }

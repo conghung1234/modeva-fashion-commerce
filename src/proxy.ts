@@ -8,4 +8,4 @@ export function proxy(request: NextRequest) {
   headers.set("x-modeva-page-target", target.pathname + target.search);
   return NextResponse.next({ request: { headers } });
 }
-export const config = { matcher: ["/san-pham/:path*", "/gio-hang/:path*", "/tai-khoan/:path*", "/don-hang/:path*", "/tra-hang/:path*", "/van-hanh/:path*", "/trang-thai/:path*"] };
+export const config = { matcher: ["/gio-hang/:path*", "/tai-khoan/:path*", "/don-hang/:path*", "/tra-hang/:path*", "/van-hanh/:path*", "/trang-thai/:path*"] };
