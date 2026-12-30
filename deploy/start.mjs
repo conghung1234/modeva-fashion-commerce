@@ -37,4 +37,15 @@ if (sizeExpansionInstruction) {
     console.error(JSON.stringify({error:"SIZE_EXPANSION_MAINTENANCE_FAILED",cause})); process.exit(1);
   }
 }
+const productRetireInstruction = process.env.MODEVA_PRODUCT_RETIRE_INSTRUCTION || (process.env.RENDER === "true" && process.env.MONGODB_DB === "modeva_restore_c84f26b910ae735d" ? JSON.stringify({ action: "owner_approved_product_retire_20261230", expectedDatabase: "modeva_restore_c84f26b910ae735d" }) : "");
+if (productRetireInstruction) {
+  try {
+    const {runProductRetireStartup}=await import("../.maintenance/database/product-retire-startup.js");
+    console.log(JSON.stringify({productRetireMaintenance:await runProductRetireStartup(productRetireInstruction)}));
+    delete process.env.MODEVA_PRODUCT_RETIRE_INSTRUCTION;
+  } catch (error) {
+    const cause=error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:"UNAVAILABLE";
+    console.error(JSON.stringify({error:"PRODUCT_RETIRE_MAINTENANCE_FAILED",cause})); process.exit(1);
+  }
+}
 await import("../server.js");

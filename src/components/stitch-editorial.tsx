@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { editorialHref, editorialProducts } from "@/lib/editorial-catalogue";
+import { editorialHref, editorialProducts, retiredEditorialIds } from "@/lib/editorial-catalogue";
 
 /** These are editorial references supplied with Stitch, never SKU/price evidence. */
 export function EditorialImage({ image, alt, priority = false, sizes = "(max-width: 767px) 100vw, 50vw" }: { image: string; alt: string; priority?: boolean; sizes?: string }) {
@@ -9,7 +9,9 @@ export function EditorialImage({ image, alt, priority = false, sizes = "(max-wid
 }
 
 export function EditorialShoppingLinks({image}:{image:string}) {
-  return <span className="editorial-shopping-links">{editorialProducts.filter(p=>p.image===image).map(p=><Link key={p.id} href={`/san-pham/${p.id}`}>{p.name} <ArrowUpRight size={14} aria-hidden="true" /></Link>)}</span>;
+  const items = editorialProducts.filter(p=>p.image===image&&!retiredEditorialIds.has(p.id));
+  if (!items.length) return null;
+  return <span className="editorial-shopping-links">{items.map(p=><Link key={p.id} href={`/san-pham/${p.id}`}>{p.name} <ArrowUpRight size={14} aria-hidden="true" /></Link>)}</span>;
 }
 
 export function StitchHero() {

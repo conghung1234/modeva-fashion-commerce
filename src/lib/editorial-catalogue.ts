@@ -17,4 +17,5 @@ export const editorialProducts = [
   { image:"image_11.png", name:"Bộ trench coat nam màu cát", color:"SND", audience:"men", price:1890000, detail:"Trench coat màu cát, áo cổ cao kem và quần âu đen." },
   { image:"editorial-coat.jpg", name:"Bộ áo khoác camel và quần be", color:"CAM", audience:"women", price:1690000, detail:"Áo khoác camel hai hàng nút, áo cổ cao và quần màu be." }
 ].map((p,i)=>({...p,id:`710000000000000000${(i+1).toString(16).padStart(6,"0")}`,assetKey:`EDITORIAL-${i+1}`,slug:`lookbook-${i+1}`,sizes:["M","L"] as const}));
-export function editorialHref(image:string){const p=editorialProducts.find(p=>p.image===image);return p?`/san-pham/${p.id}`:"/san-pham";}
+export const retiredEditorialIds = new Set<string>(["71000000000000000000000b"]);
+export function editorialHref(image:string){const p=editorialProducts.find(p=>p.image===image&&!retiredEditorialIds.has(p.id));return p?`/san-pham/${p.id}`:"/san-pham";}

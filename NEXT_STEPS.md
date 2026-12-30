@@ -5,9 +5,10 @@
    bấm `Tài khoản`, `Giỏ hàng`, `Đơn của bạn`, `Vận hành`, `/trang-thai` hoặc `Thêm vào giỏ` khi chưa đăng nhập chuyển ngay sang `/dang-nhap`.
 2. Cân đối tỷ lệ chữ, hình ảnh và thu gọn khoảng trắng toàn website trên mọi kích thước màn hình (`1699d47`, `cbf2e13`, CI `52716760429` Passed).
 3. Bỏ hai khối chữ phía trên chân trang (`39491b6`, Render live đã xác minh).
-4. Mở rộng đủ 5 size (`S`, `M`, `L`, `XL`, `XXL`), tồn kho mô phỏng đồng bộ và bảng đo chuẩn theo nhóm trang phục cho toàn bộ sản phẩm quần áo (thuần bổ sung, bảo toàn toàn bộ SKU/dữ liệu Atlas cũ).
+4. Mở rộng đủ 5 size (`S`, `M`, `L`, `XL`, `XXL`), tồn kho mô phỏng đồng bộ và bảng đo chuẩn theo nhóm trang phục cho toàn bộ sản phẩm quần áo (`03cd87b`).
+5. Gỡ sản phẩm `Áo khoác be cài nút và áo len kem` (`71000000000000000000000b`) bằng `state: "retired"` và bỏ liên kết mua sản phẩm đó trên trang chủ (bảo toàn toàn bộ lịch sử/ledger Atlas).
 
-Tiếp theo: hoàn tất kiểm tra local, đẩy commit lên `main`, theo dõi CI đúng SHA và xác minh trực tiếp 5 size trên Render live.
+Tiếp theo: hoàn tất kiểm tra local, đẩy commit lên `main`, theo dõi CI đúng SHA và xác minh cả 5 size lẫn việc gỡ sản phẩm trên Render live.
 
 ---
 

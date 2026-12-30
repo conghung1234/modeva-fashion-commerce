@@ -1,3 +1,13 @@
+# Gỡ sản phẩm "Áo khoác be cài nút và áo len kem" theo yêu cầu chủ website — 2026-12-30
+
+- Chủ website gửi ảnh sản phẩm `Áo khoác be cài nút và áo len kem` (`id: 71000000000000000000000b`, `slug: lookbook-11`) và yêu cầu xóa khỏi website.
+- Áp dụng đúng quy chuẩn vòng đời sản phẩm MODEVA (không hard-delete phá vỡ lịch sử/ledger/đơn hàng):
+  - Bổ sung `database/product-retire.ts` và `database/product-retire-startup.ts` (transaction, idempotent) chuyển `state: "retired"` cho sản phẩm `71000000000000000000000b` và toàn bộ SKU thuộc sản phẩm đó khi Render khởi động trên database live, giúp sản phẩm biến mất hoàn toàn khỏi `/san-pham`, tìm kiếm và trả `404` nếu truy cập trực tiếp.
+  - Cập nhật `src/lib/editorial-catalogue.ts` (`retiredEditorialIds`) và `src/components/stitch-editorial.tsx` để gỡ liên kết mua sản phẩm này khỏi trang chủ (không còn link gãy), vẫn giữ nguyên cấu trúc lịch sử của `editorialProducts`.
+  - Cập nhật `tests/unit/editorial-media.test.ts` và thêm `tests/integration/product-retire.test.ts`.
+
+---
+
 # Mở rộng đủ 5 size (S, M, L, XL, XXL) và bảng đo cho toàn bộ sản phẩm — 2026-12-30
 
 Theo yêu cầu của chủ website: bổ sung đủ 5 size (`S`, `M`, `L`, `XL`, `XXL`) cùng bảng đo quy chuẩn theo nhóm trang phục cho toàn bộ sản phẩm quần áo đang mở bán.
