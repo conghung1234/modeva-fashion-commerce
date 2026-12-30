@@ -6,9 +6,10 @@
 2. Cân đối tỷ lệ chữ, hình ảnh và thu gọn khoảng trắng toàn website trên mọi kích thước màn hình (`1699d47`, `cbf2e13`, CI `52716760429` Passed).
 3. Bỏ hai khối chữ phía trên chân trang (`39491b6`, Render live đã xác minh).
 4. Mở rộng đủ 5 size (`S`, `M`, `L`, `XL`, `XXL`), tồn kho mô phỏng đồng bộ và bảng đo chuẩn theo nhóm trang phục cho toàn bộ sản phẩm quần áo (`03cd87b`).
-5. Gỡ sản phẩm `Áo khoác be cài nút và áo len kem` (`71000000000000000000000b`) bằng `state: "retired"` và bỏ liên kết mua sản phẩm đó trên trang chủ (bảo toàn toàn bộ lịch sử/ledger Atlas).
+5. Gỡ sản phẩm `Áo khoác be cài nút và áo len kem` (`71000000000000000000000b`) bằng `state: "retired"` (`378d6bc`, CI `52723425436` Passed, Render live đã xác minh).
+6. Đồng bộ nền kiến trúc đá vôi Địa Trung Hải cho 160 sản phẩm chưa có nền kiến trúc (40 sheet người mẫu mặc thử trên hành lang cột đá vôi + 21 sheet ảnh phẳng trên mặt đá travertine, giữ nguyên 12 mẫu Lookbook), hiển thị đồng nhất trên `/san-pham`.
 
-Tiếp theo: hoàn tất kiểm tra local, đẩy commit lên `main`, theo dõi CI đúng SHA và xác minh cả 5 size lẫn việc gỡ sản phẩm trên Render live.
+Tiếp theo: hoàn tất kiểm tra local, đẩy commit lên `main`, theo dõi CI đúng SHA và xác minh trên Render live.
 
 ---
 

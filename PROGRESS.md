@@ -1,3 +1,13 @@
+# Đồng bộ nền kiến trúc đá vôi Địa Trung Hải cho toàn bộ sản phẩm còn lại — 2026-12-30
+
+- Xác nhận CI `MODEVA application checks` run `52723425436` trên commit `378d6bc` **Passed** (bao gồm integration test mở rộng 5 size `S–XXL`, gỡ sản phẩm `71000000000000000000000b`, toàn bộ unit/Playwright và Docker HTTPS smoke) và Render live đã xác minh đủ 172 sản phẩm 5 size + ẩn mẫu đã gỡ.
+- Theo yêu cầu mới của chủ website: áp dụng nền kiến trúc đá vôi Địa Trung Hải cùng tông với bộ Lookbook cho tất cả các sản phẩm chưa có nền kiến trúc (giữ nguyên toàn bộ 12 mẫu Lookbook `public/stitch/*` và panel 0 của `everyday-collection.png`):
+  - Lưu 2 tấm nền kiến trúc gốc tại `scripts/assets/backdrop-gallery.jpg` (hành lang cột đá vôi có ánh nắng) và `scripts/assets/backdrop-travertine.jpg` (mặt đá travertine ấm có ánh nắng).
+  - Nâng cấp `scripts/neutral-backgrounds.py` ghép 40 sheet ảnh người mẫu mặc thử (`try-on/*.webp`) vào hành lang cột đá vôi (có xử lý hốc tay/khe chân, khử viền xanh và giữ bóng đổ dưới chân), ghép 21 sheet ảnh sản phẩm phẳng (`collections/*.png`, `demo/*.png`, `everyday-collection.png` panel 1–2) lên mặt đá travertine ấm, đồng thời giảm tổng dung lượng `public/media/neutral/` từ `37,67 MB` xuống `9,85 MB` và cập nhật đủ 61 mã băm trong `public/media/neutral/manifest.json`.
+  - Cập nhật thẻ sản phẩm trên `/san-pham` (`src/app/san-pham/page.tsx`) ưu tiên hiển thị ảnh người mẫu mặc thử trong hành lang cột đá vôi (`productModelThumbnail(p)`) nếu sản phẩm có ảnh người mẫu, dự phòng về ảnh phẳng trên đá travertine; không thay đổi dữ liệu Atlas hay đường dẫn asset gốc.
+
+---
+
 # Gỡ sản phẩm "Áo khoác be cài nút và áo len kem" theo yêu cầu chủ website — 2026-12-30
 
 - Chủ website gửi ảnh sản phẩm `Áo khoác be cài nút và áo len kem` (`id: 71000000000000000000000b`, `slug: lookbook-11`) và yêu cầu xóa khỏi website.
