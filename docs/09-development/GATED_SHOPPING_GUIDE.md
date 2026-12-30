@@ -5,16 +5,13 @@
 | Document ID | DOC-SPEC-283 |
 | Nguồn | Prompt 3 được người dùng giao ngày 2026-12-23; DEC-160 |
 
-## Cập nhật ranh giới đăng nhập hợp lý — 2026-12-30
+## Cập nhật toàn trang yêu cầu đăng nhập / đăng ký — 2026-12-30
 
-Theo yêu cầu chủ website, tách rõ phần **khám phá công khai** với phần **riêng tư/mua sắm cần đăng nhập**:
+Theo yêu cầu mới của chủ website: khi khách chưa đăng nhập hoặc chưa đăng ký tài khoản, **bấm bất cứ vị trí nào trên website** đều phải chuyển ngay sang trang **Đăng nhập / Đăng ký** (`/dang-nhap` với liên kết chuyển qua `/dang-ky`):
 
-- **Công khai (khách chưa đăng nhập xem trực tiếp, không ép sang `/dang-nhap`):** Trang chủ (`/`), tìm kiếm & danh mục (`/san-pham`), chi tiết sản phẩm (`/san-pham/[productId]` gồm ảnh theo màu, chọn size/màu/số lượng, kiểm tra tình trạng hàng và bảng size), `/thong-tin` và các trang chính sách con, `/dang-nhap`, `/dang-ky`.
-- **Chuyển ngay sang `/dang-nhap?next=...&reason=required` khi chưa đăng nhập:**
-  - Header: **Tài khoản** (`/tai-khoan`), **Giỏ hàng** (`/gio-hang`).
-  - Footer & Menu di động: **Đơn của bạn** (`/don-hang`, `/don-hang/[orderId]`, `/tra-hang/[caseId]`), **Vận hành** (`/van-hanh` và toàn bộ `/van-hanh/*`).
-  - Trang kỹ thuật nội bộ: `/trang-thai`.
-  - Nút **Thêm vào giỏ** trên `/san-pham/[productId]` khi chưa có phiên đăng nhập (giữ đúng `?sku=...&qty=...` để quay lại sau khi đăng nhập, không tự thêm giỏ/đặt đơn ngầm).
+- **Trang mở công khai duy nhất:** trang chủ hiển thị giao diện (`/`) và hai trang xác thực (`/dang-nhap`, `/dang-ky`).
+- **Bấm bất cứ chỗ nào trên `/` khi chưa đăng nhập:** `GuestClickGate` (chỉ bật khi `sessionEnvelope` + `pageAccount` xác nhận chưa có phiên hợp lệ) bắt mọi cú click trên trang chủ (nút, liên kết, ảnh, tiêu đề, vùng trống) và chuyển ngay tới `/dang-nhap?reason=required` (hoặc `/dang-nhap?next=...&reason=required` giữ đúng đích nếu bấm vào đường dẫn nội bộ).
+- **Bảo vệ phía máy chủ (`requirePageAccount`) trên toàn bộ trang con:** `/san-pham`, `/san-pham/[productId]`, `/thong-tin`, `/thong-tin/[policyKey]`, `/gio-hang`, `/tai-khoan`, `/don-hang*`, `/tra-hang*`, `/van-hanh*`, `/trang-thai` đều kiểm phiên server và chuyển ngay sang `/dang-nhap?next=...&reason=required` nếu chưa đăng nhập.
 - **Bảo mật phía máy chủ giữ nguyên:** Mọi HTTP API ghi/đọc giỏ (`/api/v1/carts`), checkout, thanh toán, hồ sơ cá nhân (`/api/v1/me/*`) và vận hành (`/api/v1/ops/*`) tiếp tục kiểm phiên, origin, RBAC và scope tại server.
 
 ## Phạm vi lịch sử (mốc 2026-12-23)

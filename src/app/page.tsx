@@ -2,12 +2,18 @@ import { Suspense } from "react";
 import { ShieldCheck, PackageCheck, Ruler } from "lucide-react";
 import { CollectionRecommendations } from "@/components/collection-recommendations";
 import { EditorialCollection } from "@/components/editorial-collection";
+import { GuestClickGate } from "@/components/guest-click-gate";
 import { StitchHero, StitchCategoryStories, StitchEditorial, StitchStyleStory, StitchLookbook } from "@/components/stitch-editorial";
+import { pageAccount, sessionEnvelope } from "@/lib/server/accounts";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export default async function HomePage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
   const query=await searchParams, selection=query.selection==="women"?"women":"men";
-  return <div className="stitch-home"><StitchHero /><StitchCategoryStories />
+  const signedIn = await sessionEnvelope().then(async s => {
+    if (!s.sessionRef) return false;
+    try { await pageAccount(); return true; } catch { return false; }
+  }).catch(() => false);
+  return <div className="stitch-home">{!signedIn && <GuestClickGate />}<StitchHero /><StitchCategoryStories />
     <StitchEditorial /><StitchStyleStory />
     <Suspense fallback={<section className="container collection-discovery" aria-busy="true"><p>Đang tải gợi ý phong cách…</p></section>}><CollectionRecommendations initialSelection={selection}/></Suspense>
 

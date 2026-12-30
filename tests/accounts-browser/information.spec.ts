@@ -1,10 +1,16 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
+import { ensureBuyer } from "../support/buyer";
 
+const origin = "http://127.0.0.1:3200";
 const evidence = process.env.MODEVA_CATALOGUE_EVIDENCE ?? "docs/09-development/evidence/p09-03";
 const keys = ["about", "contact", "shopping", "shipping", "returns", "payment", "privacy"];
 
-test("seven information pages are public, preserve approved exchange terms and describe actual shopping and payment limits", async ({ page, request }) => {
+test("seven information pages require login for guests, preserve approved exchange terms and describe actual shopping and payment limits", async ({ page, request }) => {
+  await page.goto("/thong-tin");
+  await expect(page).toHaveURL(/\/dang-nhap\?/);
+  expect(new URL(page.url()).searchParams.get("next")).toBe("/thong-tin");
+  await ensureBuyer(page.request, origin);
   await page.goto("/thong-tin");
   await expect(page.getByRole("heading", { name: "Thông tin & chính sách", exact: true })).toBeVisible();
   const cards = page.locator(".information-grid > a");
@@ -41,6 +47,7 @@ test("seven information pages are public, preserve approved exchange terms and d
 
 test("information navigation, anchors and guarded shopping links work across phone and desktop widths", async ({ page }) => {
   test.setTimeout(90000);fs.mkdirSync(evidence, { recursive: true });
+  await ensureBuyer(page.request, origin);
   const errors: string[] = [];page.on("pageerror", error => errors.push(error.message));
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -58,7 +65,7 @@ test("information navigation, anchors and guarded shopping links work across pho
   await expect(page).toHaveURL(/\/san-pham$/);
   await page.goto("/thong-tin/privacy");
   await page.getByRole("navigation", { name: "Tiếp tục cùng MODEVA", exact: true }).getByRole("link", { name: "Mở tài khoản của bạn", exact: false }).click();
-  await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe("/tai-khoan");
+  await expect(page).toHaveURL(/\/tai-khoan$/);
   await page.goto("/thong-tin/khong-ton-tai");
   await expect(page.getByRole("heading", { name: "Một lối rẽ khác.", exact: true })).toBeVisible();
   await expect(page.locator(".information-article")).toHaveCount(0);

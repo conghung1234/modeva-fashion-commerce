@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { loadInformation } from "@/lib/server/storefront-information";
 import { informationUpdatedAt } from "@/lib/storefront-information";
 import { InformationNavigation, InformationSupport } from "@/components/information-support";
@@ -8,6 +9,7 @@ import { RefreshButton } from "@/components/refresh-button";
 export const metadata = { title: "Thông tin từ MODEVA" };
 export const dynamic = "force-dynamic";
 export default async function PolicyPage({ params }: { params: Promise<{ policyKey: string }> }) {
+  await requirePageAccount();
   const page = await loadInformation((await params).policyKey);
   if (!page) notFound();
   const definition = page.definition;

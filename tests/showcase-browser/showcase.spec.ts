@@ -18,11 +18,9 @@ test("anonymous home keeps four real previews, compact footer and guarded collec
  await expect(footer).toContainText("7:00 – 22:00");await expect(footer).toContainText("6:30 – 23:00");
  await expect(page.locator(".stitch-hero>img")).toHaveCount(1);
  await page.getByRole("button",{name:"Nữ",exact:true}).click();
- await expect(page.getByRole("region",{name:"Gợi ý đồ nữ",exact:true}).locator("article")).toHaveCount(4);
- const allWomen=page.getByRole("link",{name:"Xem tất cả đồ nữ",exact:false}),destination=await allWomen.getAttribute("href");
- await allWomen.click();await expect(page).toHaveURL(origin+destination!);
+ await expect(page).toHaveURL(/\/dang-nhap\?reason=required/);
  await page.goto("/");await page.getByRole("link",{name:"Mua sắm ngay",exact:true}).click();
- await expect(page).toHaveURL(/\/san-pham$/);
+ await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe("/san-pham");
  await page.goto("/");await page.getByRole("banner").getByRole("link",{name:"Giỏ hàng",exact:true}).click();
  await expect(page).toHaveURL(/\/dang-nhap\?/);expect(new URL(page.url()).searchParams.get("next")).toBe("/gio-hang");
 });

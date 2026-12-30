@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Ruler } from "lucide-react";
+import { requirePageAccount } from "@/lib/server/account-pages";
 import { informationPages } from "@/lib/storefront-information";
 import { loadInformation } from "@/lib/server/storefront-information";
 import { InformationSupport } from "@/components/information-support";
 export const metadata = { title: "Thông tin & chính sách" };
 export const dynamic = "force-dynamic";
 export default async function InformationPage() {
+  await requirePageAccount();
   const pages = await Promise.all(informationPages.map(page => loadInformation(page.key)));
   return <section className="container catalogue-page information-page">
     <header className="information-heading"><p className="eyebrow">CÙNG MODEVA</p><h1>Thông tin &amp; chính sách</h1><p>Từ chọn size đến theo dõi đơn, tìm điều bạn cần để mỗi lựa chọn đều rõ ràng hơn.</p></header>
